@@ -3,6 +3,9 @@
   "functions": {
     "api/chat.mjs": {
       "maxDuration": 30
+    },
+    "api/catalogue.mjs": {
+      "maxDuration": 15
     }
   }
 }

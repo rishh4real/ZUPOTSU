@@ -49,6 +49,70 @@ const parseCompletion = (content) => {
   return { answer: cleanAnswer(cleaned.replace(/<followups>[\s\S]*?<\/followups>/i, '')), followUps };
 };
 
+const canonicalName = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const safeGraphType = (value) => {
+  const types = new Set(['organisation', 'person', 'team', 'athlete', 'league', 'event', 'brand', 'location', 'topic', 'campaign', 'other']);
+  return types.has(value) ? value : 'topic';
+};
+const supabaseRequest = async (path, options = {}) => {
+  const url = `${process.env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${path}`;
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      'Accept-Profile': 'knowledge',
+      'Content-Profile': 'knowledge',
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok) throw new Error(`Supabase graph write failed (${response.status}).`);
+  return response.status === 204 ? null : response.json();
+};
+
+const extractGraph = async ({ query, answer }) => {
+  const extractionPrompt = `Extract a compact knowledge graph from this sports-marketing research. Return JSON only with this exact shape: {"entities":[{"name":"","type":"organisation|person|team|athlete|league|event|brand|location|topic|campaign|other","description":""}],"relationships":[{"source":"entity name","target":"entity name","type":"UPPER_SNAKE_CASE","evidence":"short supported evidence","confidence":0.0}]}. Include only entities and relationships directly supported by the research. Limit to 12 entities and 18 relationships.\n\nQuestion: ${query}\n\nResearch synthesis: ${answer}`;
+  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+    body: JSON.stringify({ model: process.env.GROQ_GRAPH_MODEL || process.env.GROQ_MODEL || 'openai/gpt-oss-20b', messages: [{ role: 'system', content: 'You extract factual knowledge graphs. Output valid JSON only.' }, { role: 'user', content: extractionPrompt }], temperature: 0.1, max_completion_tokens: 900, response_format: { type: 'json_object' } })
+  });
+  if (!response.ok) throw new Error('Graph extraction failed.');
+  const data = await response.json();
+  const graph = JSON.parse(data.choices?.[0]?.message?.content || '{}');
+  return { entities: Array.isArray(graph.entities) ? graph.entities.slice(0, 12) : [], relationships: Array.isArray(graph.relationships) ? graph.relationships.slice(0, 18) : [] };
+};
+
+const persistResearchGraph = async ({ query, answer, options }) => {
+  if (!process.env.SUPABASE_URL || !(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)) return;
+  const [run] = await supabaseRequest('research_runs', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ query, answer, status: 'processing', metadata: { web: options.web !== false, research: true, graph_version: 1 } }) });
+  const [source] = await supabaseRequest('sources', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ canonical_url: `zupotsu://research/${run.id}`, title: 'Zupotsu AI research synthesis', publisher: 'Zupotsu AI', content: answer, metadata: { research_run_id: run.id } }) });
+  const graph = await extractGraph({ query, answer });
+  const entityIds = new Map();
+  for (const item of graph.entities) {
+    const name = String(item?.name || '').trim();
+    if (!name) continue;
+    const type = safeGraphType(item?.type);
+    const [entity] = await supabaseRequest('entities?on_conflict=entity_type,canonical_name', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify({ entity_type: type, name, canonical_name: canonicalName(name), description: String(item?.description || '').trim() || null }) });
+    entityIds.set(canonicalName(name), entity.id);
+    await supabaseRequest('entity_mentions', { method: 'POST', body: JSON.stringify({ run_id: run.id, source_id: source.id, entity_id: entity.id, mention_text: name, confidence: 0.85 }) });
+  }
+  const edges = graph.relationships.map((item) => ({
+    run_id: run.id,
+    source_entity_id: entityIds.get(canonicalName(item?.source)),
+    target_entity_id: entityIds.get(canonicalName(item?.target)),
+    relation_type: String(item?.type || 'RELATED_TO').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 80),
+    evidence: String(item?.evidence || '').trim().slice(0, 2000) || null,
+    source_id: source.id,
+    confidence: Math.max(0, Math.min(1, Number(item?.confidence) || 0.75))
+  })).filter((edge) => edge.source_entity_id && edge.target_entity_id && edge.source_entity_id !== edge.target_entity_id);
+  if (edges.length) await supabaseRequest('relationships?on_conflict=source_entity_id,target_entity_id,relation_type,source_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify(edges) });
+  await supabaseRequest(`research_runs?id=eq.${run.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'complete', completed_at: new Date().toISOString(), metadata: { web: options.web !== false, research: true, graph_version: 1, entity_count: entityIds.size, relationship_count: edges.length } }) });
+};
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
 
@@ -103,6 +167,10 @@ export default async function handler(req, res) {
 
     if (!response.ok) return json(res, response.status, { error: data.error?.message || 'The AI provider returned an error.' });
     const completion = parseCompletion(data.choices?.[0]?.message?.content);
+    if (options.research === true) {
+      try { await persistResearchGraph({ query: latest.at(-1).content, answer: completion.answer, options }); }
+      catch (graphError) { console.error('Knowledge graph persistence failed:', graphError.message); }
+    }
     return json(res, 200, { answer: completion.answer || 'I could not produce an answer for that yet.', followUps: completion.followUps, sources: [] });
   } catch (error) {
     return json(res, 500, { error: 'Something went wrong while contacting Zupotsu AI.' });

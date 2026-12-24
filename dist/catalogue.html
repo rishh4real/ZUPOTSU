@@ -48,7 +48,7 @@
   </style>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="index.html"><img src="zupotsu-logo-clean.png" alt="Zupotsu"></a><nav class="nav"><a href="index.html">Home</a><a href="index.html#team">Team</a><a class="active" href="catalogue.html">Catalogue</a><a class="shortlist-link" href="#enquire">Shortlist <b class="shortlist-count" id="shortlist-count">0</b></a><a class="ai" href="ai.html">Zupotsu AI</a><a href="index.html#contact">Contact</a></nav></header>
+  <header class="site-header"><a class="brand" href="index.html"><img src="zupotsu-logo-clean.png" alt="Zupotsu"></a><nav class="nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="team.html">Team</a><a class="active" aria-current="page" href="catalogue.html">Catalogue</a><a href="faq.html">FAQ</a></nav><div class="site-actions"><a class="shortlist-link" href="#enquire" aria-hidden="true"><b class="shortlist-count" id="shortlist-count">0</b></a><a class="ai" href="ai.html"><img src="zupotsu-ai-logo.png" alt="">Zupotsu AI</a><a class="contact" href="index.html#contact">Get in touch <b>↗</b></a></div></header>
   <section class="catalogue-hero"><div><div class="eyebrow">Zupotsu catalogue</div><h1>Explore talent.<br><em>Build relevance.</em></h1><p>Verified athlete profiles, high-attention sports properties and campaign-ready content—organised to make your next partnership easier to discover, compare and shortlist.</p></div><div class="hero-stats"><div class="hero-stat"><b id="profile-total">14</b><span>athlete profiles<br>available to explore</span></div><div class="hero-stat"><b>3</b><span>sports-led opportunity<br>routes in one place</span></div><div class="hero-stat"><b>Live</b><span>shortlist, compare<br>and brief workflows</span></div></div></section>
   <section class="tools"><button class="filter" id="filter-toggle">Filters +</button><div class="right"><input class="search" id="search" type="search" placeholder="Try “youth fan campaign”"><select id="sort"><option value="featured">Sort: featured</option><option value="name">Sort: A–Z</option><option value="sport">Sort: sport</option></select><button class="reset" id="reset">× Reset</button></div></section>
   <div class="filter-backdrop" id="filter-backdrop"></div><section class="filters" id="filters" aria-label="Catalogue filters"><button class="filter-close" id="filter-close" aria-label="Close filters">×</button><h3>Refine your search</h3><p>Find opportunities by sport, asset type and campaign direction.</p><div class="filter-group"><strong>Asset type</strong><button class="chip active" data-filter="all">All opportunities</button><button class="chip" data-filter="athlete">Athletes</button><button class="chip" data-filter="content">Content</button></div><div class="filter-group"><strong>Sport</strong><button class="chip" data-filter="cricket">Cricket</button><button class="chip" data-filter="kabaddi">Kabaddi</button></div><div class="filter-group"><strong>Campaign fit</strong><button class="chip" data-filter="fan">Fan engagement</button><button class="chip" data-filter="digital">Digital storytelling</button><button class="chip" data-filter="rising">Rising talent</button></div></section>
@@ -104,7 +104,7 @@
     function close(){document.querySelector('#modal').classList.remove('show')}
     let selectedAsset=null;
     function setShortlistButton(a){const button=document.querySelector('#shortlist'),saved=shortlist(),has=saved.includes(a.name);button.classList.toggle('active',has);button.textContent=has?'Shortlisted ✓':'Add to shortlist +'}
-    document.addEventListener('click',function(e){const instagram=e.target.closest('.card .instagram');if(instagram&&instagram.getAttribute('href')!=='#')return;if(instagram)e.preventDefault();const c=e.target.closest('.card');if(!c)return;const a=assets[c.dataset.type][c.dataset.index];selectedAsset=a;const content=a.tags.includes('content'),pic=document.querySelector('#modal-pic');pic.style.setProperty('--tone',a.tone);pic.querySelectorAll('img,b').forEach(function(n){n.remove()});pic.insertAdjacentHTML('beforeend',visual(a,content));document.querySelector('#modal-card').classList.toggle('content',content);document.querySelector('#modal-name').textContent=a.name;document.querySelector('#modal-type').textContent=a.sport+' · '+(content?'Content opportunity':'Athlete profile');document.querySelector('#modal-desc').textContent=content?a.sub+'. Explore this content opportunity with Zupotsu.':a.sub+'. A Zupotsu curated athlete profile.';document.querySelector('#facts').innerHTML=content?'':'<div class="fact"><span>Profile</span><b>'+(a.identity||a.sport)+'</b></div><div class="fact"><span>Age</span><b>'+(a.age||'Available on request')+'</b></div><div class="fact"><span>Role</span><b>'+(a.role||'Athlete')+'</b></div><div class="fact"><span>Instagram</span><b>'+(a.handle||'Ask Zupotsu')+'</b></div>';const details=profileDetails(a);document.querySelector('#profile-extra').innerHTML=content?'':'<div class="signal"><span>League</span><b>'+details.league+'</b></div><div class="signal"><span>Team & rights</span><b>'+details.team+'</b></div><div class="signal reach"><span>Audience reach</span><b>'+details.audience+'</b></div><div class="fit"><span class="fit-label">Best for</span><div class="fit-chips">'+details.fits.map(function(f){return '<span>'+f+'</span>'}).join('')+'</div></div>';const insta=document.querySelector('#modal-insta');insta.href=a.instagram||'#';insta.setAttribute('aria-label',a.instagram?'Open '+a.name+' on Instagram':'Instagram details available on request');insta.innerHTML=instagramIcon()+(a.instagram?'':'<span>Ask us</span>');const kit=document.querySelector('#media-kit');kit.href='data:text/plain;charset=utf-8,'+encodeURIComponent(mediaKit(a));kit.download=a.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-zupotsu-profile.txt';document.querySelector('#ask').textContent=content?'Want to explore this opportunity?':'Want to know more about '+a.name+'?';document.querySelector('#modal-ai').href='ai.html?ask='+encodeURIComponent(content?'Tell me about '+a.name:'Tell me more about '+a.name+' and their sports profile.');setShortlistButton(a);document.querySelector('#modal').classList.add('show')});document.querySelector('#shortlist').onclick=function(){if(!selectedAsset)return;const saved=shortlist(),index=saved.indexOf(selectedAsset.name);if(index===-1)saved.push(selectedAsset.name);else saved.splice(index,1);localStorage.setItem('zupotsu-shortlist',JSON.stringify(saved));setShortlistButton(selectedAsset)};document.querySelector('#close').onclick=close;document.querySelector('#modal').onclick=function(e){if(e.target===this)close()};document.onkeydown=function(e){if(e.key==='Escape')close()};
+    document.addEventListener('click',function(e){const instagram=e.target.closest('.card .instagram');if(instagram&&instagram.getAttribute('href')!=='#')return;if(instagram)e.preventDefault();const c=e.target.closest('.card');if(!c)return;const a=assets[c.dataset.type][c.dataset.index];selectedAsset=a;const content=a.tags.includes('content'),pic=document.querySelector('#modal-pic');pic.style.setProperty('--tone',a.tone);pic.querySelectorAll('img,b').forEach(function(n){n.remove()});pic.insertAdjacentHTML('beforeend',visual(a,content));document.querySelector('#modal-card').classList.toggle('content',content);document.querySelector('#modal-name').textContent=a.name;document.querySelector('#modal-type').textContent=a.sport+' · '+(content?'Content opportunity':'Athlete profile');document.querySelector('#modal-desc').textContent=a.about||(content?a.sub+'. Explore this content opportunity with Zupotsu.':a.sub+'. A Zupotsu curated athlete profile.');document.querySelector('#facts').innerHTML=content?'':'<div class="fact"><span>Profile</span><b>'+(a.identity||a.sport)+'</b></div><div class="fact"><span>Age</span><b>'+(a.age||'Available on request')+'</b></div><div class="fact"><span>Role</span><b>'+(a.role||'Athlete')+'</b></div><div class="fact"><span>Instagram</span><b>'+(a.handle||'Ask Zupotsu')+'</b></div>';const details=profileDetails(a);document.querySelector('#profile-extra').innerHTML=content?'':'<div class="signal"><span>League</span><b>'+details.league+'</b></div><div class="signal"><span>Team & rights</span><b>'+details.team+'</b></div><div class="signal reach"><span>Audience reach</span><b>'+details.audience+'</b></div><div class="fit"><span class="fit-label">Best for</span><div class="fit-chips">'+details.fits.map(function(f){return '<span>'+f+'</span>'}).join('')+'</div></div>';const insta=document.querySelector('#modal-insta');insta.href=a.instagram||'#';insta.setAttribute('aria-label',a.instagram?'Open '+a.name+' on Instagram':'Instagram details available on request');insta.innerHTML=instagramIcon()+(a.instagram?'':'<span>Ask us</span>');const kit=document.querySelector('#media-kit');kit.href='data:text/plain;charset=utf-8,'+encodeURIComponent(mediaKit(a));kit.download=a.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-zupotsu-profile.txt';document.querySelector('#ask').textContent=content?'Want to explore this opportunity?':'Want to know more about '+a.name+'?';document.querySelector('#modal-ai').href='ai.html?ask='+encodeURIComponent(content?'Tell me about '+a.name:'Tell me more about '+a.name+' and their sports profile.');setShortlistButton(a);document.querySelector('#modal').classList.add('show')});document.querySelector('#shortlist').onclick=function(){if(!selectedAsset)return;const saved=shortlist(),index=saved.indexOf(selectedAsset.name);if(index===-1)saved.push(selectedAsset.name);else saved.splice(index,1);localStorage.setItem('zupotsu-shortlist',JSON.stringify(saved));setShortlistButton(selectedAsset)};document.querySelector('#close').onclick=close;document.querySelector('#modal').onclick=function(e){if(e.target===this)close()};document.onkeydown=function(e){if(e.key==='Escape')close()};
   </script>
   <script>
     (function(){
@@ -175,5 +175,73 @@
       document.addEventListener('keydown',function(event){if(event.key==='Escape'){closeFilters();closeCompare()}});
     })();
   </script>
+  <script>
+    /* Live catalogue data stays server-side: the browser only talks to our own /api/catalogue route. */
+    (function(){
+      const escapeHtml=function(value){return String(value==null?'':value).replace(/[&<>'"]/g,function(character){return {'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]})};
+      const titleCase=function(value){return String(value||'Sports').replace(/\b\w/g,function(letter){return letter.toUpperCase()})};
+      const tones=['linear-gradient(135deg,#e20b18,#f06b31)','linear-gradient(135deg,#1d529c,#e20b18)','linear-gradient(135deg,#59294f,#e20b18)','linear-gradient(135deg,#e20b18,#9d1d53)'];
+      const toCard=function(record,index){
+        const sport=escapeHtml(record.sport||'Sports');
+        const opportunity=Array.isArray(record.opportunities)&&record.opportunities[0];
+        const type=String(record.sport||'').toLowerCase();
+        const isCricket=type.indexOf('cricket')>-1;
+        const isKabaddi=type.indexOf('kabaddi')>-1;
+        return {
+          id:escapeHtml(record.id),
+          name:escapeHtml(record.name),
+          sport:sport,
+          sub:escapeHtml(record.headline||opportunity&&opportunity.name||'Verified sports opportunity'),
+          about:escapeHtml(record.about||''),
+          mark:escapeHtml(record.mark||'ZU'),
+          photo:typeof record.photo==='string'&&/^(https?:\/\/|\/)/i.test(record.photo)?record.photo:'',
+          tone:tones[index%tones.length],
+          tags:[isCricket?'cricket':isKabaddi?'kabaddi':'athlete','athlete','live'].filter(function(item,index,list){return list.indexOf(item)===index}),
+          identity:escapeHtml(record.organisation||titleCase(record.sport)+' profile'),
+          role:escapeHtml(opportunity&&opportunity.type||record.headline||'Sports opportunity'),
+          opportunity:opportunity?escapeHtml(opportunity.name):'',
+          live:true
+        };
+      };
+      const groupFor=function(record){
+        const sport=String(record.sport||'').toLowerCase();
+        if(sport.indexOf('kabaddi')>-1)return 'kabaddi';
+        if(sport.indexOf('cricket')>-1)return 'cricket';
+        return 'cricket';
+      };
+      fetch('/api/catalogue',{headers:{Accept:'application/json'}})
+        .then(function(response){if(!response.ok)throw new Error('Catalogue unavailable');return response.json()})
+        .then(function(payload){
+          if(!Array.isArray(payload.assets)||!payload.assets.length)return;
+          const live={cricket:[],kabaddi:[],content:[]};
+          payload.assets.forEach(function(record,index){live[groupFor(record)].push(toCard(record,index))});
+          if(live.cricket.length)assets.cricket=live.cricket;
+          if(live.kabaddi.length)assets.kabaddi=live.kabaddi;
+          const total=live.cricket.length+live.kabaddi.length+live.content.length;
+          document.querySelector('#profile-total').textContent=total;
+          render();
+          update();
+          document.documentElement.dataset.catalogueSource='supabase';
+        })
+        .catch(function(){document.documentElement.dataset.catalogueSource='curated'});
+    })();
+  </script>
+  <style>
+    /* Client palette: red #e20b18 and white only. */
+    :root{--red:#e20b18;--ink:#e20b18;--paper:#fff;--line:rgba(226,11,24,.22);--muted:#e20b18;--blue:#e20b18;--green:#e20b18}body,.catalogue-hero,.tools,.filters,.modal-card,.compare-panel{background:#fff!important;color:#e20b18!important}.site-header{background:#fff!important;border-color:rgba(226,11,24,.22)!important}.nav,.nav a,.nav .ai,.copy p,.desc,.hero-stat span,.catalogue-hero p,.opportunity p,.filters p,.chip,.search,select{color:#e20b18!important}.nav .ai,.search,select,.chip,.card,.opportunity,.hero-stats,.signal,.fact,.modal-actions .shortlist{border-color:rgba(226,11,24,.34)!important;background:#fff!important}.card,.opportunity{box-shadow:none!important}.meta,.meta span:last-child,.meta span:last-child:before,.compare-cell.name:before{color:#e20b18!important;background-color:#e20b18!important}.signal-row span,.fact,.signal,.compare-cell.label{background:rgba(226,11,24,.07)!important;color:#e20b18!important}.help.enquiry{background:#e20b18!important}.enquiry input,.enquiry textarea{background:#fff!important;color:#e20b18!important;border-color:#fff!important}.enquiry input::placeholder,.enquiry textarea::placeholder{color:rgba(226,11,24,.65)!important}.modal,.compare-modal,.filter-backdrop{background:rgba(226,11,24,.52)!important}.compare-bar,.nav .shortlist-link{background:#e20b18!important;color:#fff!important}.compare-bar .clear-compare{color:#fff!important}.modal-actions .zuai{background:#e20b18!important}.close{background:#e20b18!important;border-color:#fff!important}.portrait:after{background:linear-gradient(180deg,transparent 50%,rgba(226,11,24,.22))!important}.content-visual{background:#e20b18!important}.content-visual:before{border-color:#fff!important;box-shadow:0 0 0 20px rgba(255,255,255,.16)!important}
+  </style>
+  <style>
+    /* Shared navigation: black by default, brand red only for the current page. */
+    .site-header .nav > a:not(.shortlist-link):not(.ai){color:#111!important}
+    .site-header .nav > a.active{color:#e20b18!important}
+  </style>
+  <style>
+    /* Shared navigation, matching the Support page. */
+    .site-header{height:70px!important;padding:7px clamp(22px,4vw,66px)!important;border-color:rgba(17,17,17,.12)!important}.site-header .brand img{width:98px!important;height:54px!important;filter:none!important}.site-header .nav{margin-left:auto;gap:27px!important;color:#111!important;font-size:10px!important;font-weight:800!important;letter-spacing:.075em;text-transform:uppercase}.site-header .nav>a{color:#111!important}.site-header .nav>a.active,.site-header .nav>a:hover{color:#e20b18!important}.site-header .nav .active:after{bottom:-12px!important;background:#e20b18!important}.site-actions{display:flex;align-items:center;gap:10px;margin-left:clamp(10px,3vw,42px);font-size:10px;font-weight:800;letter-spacing:.075em;text-transform:uppercase}.site-actions .shortlist-link{display:none!important}.site-actions .ai,.site-actions .contact{min-height:40px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center}.site-actions .ai{border:1px solid #e20b18!important;border-radius:0!important;background:#fff!important;color:#111!important}.site-actions .ai img{width:32px;height:32px;margin-right:8px;object-fit:contain}.site-actions .contact{min-width:140px;background:#e20b18;color:#fff!important}.site-actions .contact b{margin-left:9px;font-size:14px}@media(max-width:720px){.site-header .nav{display:none}.site-actions{margin-left:auto}.site-actions .contact{display:none}.site-actions .ai{font-size:9px;padding:0 10px}.site-actions .ai img{width:25px;height:25px;margin-right:5px}}
+  </style>
+  <style>
+    /* Restore the black/red hierarchy: red highlights actions, black carries content. */
+    body,.catalogue-hero,.tools,.filters,.modal-card,.compare-panel{color:#111!important}.catalogue-hero h1,.catalogue-hero p,.copy p,.desc,.hero-stat span,.opportunity p,.filters p,.chip,.search,select{color:#111!important}.catalogue-hero h1 span,.type,.meta,.meta span:last-child{color:#e20b18!important}.catalogue-hero,.tools,.filters,.modal-card,.compare-panel,.card,.opportunity{background:#fff!important}.signal-row span,.fact,.signal,.compare-cell.label{color:#111!important;background:rgba(226,11,24,.07)!important}.enquiry input,.enquiry textarea{color:#111!important;border-color:rgba(17,17,17,.22)!important}.enquiry input::placeholder,.enquiry textarea::placeholder{color:rgba(17,17,17,.55)!important}.site-header .nav>a{color:#111!important}.site-header .nav>a.active{color:#e20b18!important}
+  </style>
 </body>
 </html>
