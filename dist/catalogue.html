@@ -128,11 +128,14 @@
   <script>
     const assets={
       cricket:[
-        {name:'Ashutosh Sharma',sport:'Cricket',sub:'Indian cricketer · Batter',mark:'AS',tone:'linear-gradient(135deg,#e42f2f,#f2a02c)',tags:['cricket','athlete','rising'],photo:'https://documents.iplt20.com/ipl/IPLHeadshot2026/3109.png',identity:'Indian cricketer',age:'28',role:'Batter',instagram:'https://www.instagram.com/sharma.ashu007/',handle:'@sharma.ashu007'},
+        {name:'Ashutosh Sharma',sport:'Cricket',sub:'Indian cricketer · Batter',mark:'AS',tone:'linear-gradient(135deg,#e42f2f,#f2a02c)',tags:['cricket','athlete','rising'],photo:'catalogue-ashutosh.webp',identity:'Indian cricketer',age:'28',role:'Batter',instagram:'https://www.instagram.com/sharma.ashu007/',handle:'@sharma.ashu007'},
+        {name:'Harpreet Brar',sport:'Cricket',sub:'Indian cricketer · Spin bowler',tags:['cricket','athlete'],photo:'catalogue-harpreet.webp'},
+        {name:'Jitesh Sharma',sport:'Cricket',sub:'Indian cricketer · Wicketkeeper-batter',tags:['cricket','athlete'],photo:'catalogue-jitesh.webp'},
+        {name:'Prasidh Krishna',sport:'Cricket',sub:'Indian cricketer · Fast bowler',mark:'PK',tone:'linear-gradient(135deg,#192d4b,#d8e8ed)',tags:['cricket','athlete'],photo:'catalogue-prasidh.webp',identity:'Indian cricketer',age:'30',role:'Fast bowler',instagram:'https://www.instagram.com/skiddyy/',handle:'@skiddyy'},
+        {name:'Mohammed Shami',sport:'Cricket',sub:'Indian cricketer · Fast bowler',tags:['cricket','athlete'],photo:'catalogue-shami.webp'},
+        {name:'Rahul Chahar',sport:'Cricket',sub:'Indian cricketer · Leg spinner',mark:'RC',tone:'linear-gradient(135deg,#c42a29,#1e1e20)',tags:['cricket','athlete'],photo:'catalogue-chahar.webp',identity:'Indian cricketer',age:'27',role:'Leg spinner',instagram:'https://www.instagram.com/rdchahar1/',handle:'@rdchahar1'},
         {name:'Sai Kishore',sport:'Cricket',sub:'Indian cricketer · Left-arm spinner',mark:'SK',tone:'linear-gradient(135deg,#1f7e9a,#ec5c52)',tags:['cricket','athlete'],photo:'https://www.gujarattitansipl.com/static-assets/images/players/66438.png?v=5.91',identity:'Indian cricketer',age:'30',role:'Left-arm spinner'},
-        {name:'Prasidh Krishna',sport:'Cricket',sub:'Indian cricketer · Fast bowler',mark:'PK',tone:'linear-gradient(135deg,#192d4b,#d8e8ed)',tags:['cricket','athlete'],photo:'https://documents.iplt20.com/ipl/IPLHeadshot2026/150.png',identity:'Indian cricketer',age:'30',role:'Fast bowler',instagram:'https://www.instagram.com/skiddyy/',handle:'@skiddyy'},
         {name:'Rahul Tripathi',sport:'Cricket',sub:'Indian cricketer · Batter',mark:'RT',tone:'linear-gradient(135deg,#2c70b9,#5dd1d7)',tags:['cricket','athlete'],photo:'https://www.kkr.in/static-assets/images/players/41229.png?v=112.13',identity:'Indian cricketer',age:'35',role:'Batter',instagram:'https://www.instagram.com/tripathirahul52/',handle:'@tripathirahul52'},
-        {name:'Rahul Chahar',sport:'Cricket',sub:'Indian cricketer · Leg spinner',mark:'RC',tone:'linear-gradient(135deg,#c42a29,#1e1e20)',tags:['cricket','athlete'],photo:'https://www.punjabkingsipl.in/static-assets/images/players/66823.png?v=6.68',identity:'Indian cricketer',age:'27',role:'Leg spinner',instagram:'https://www.instagram.com/rdchahar1/',handle:'@rdchahar1'},
         {name:'Prabhsimran Singh',sport:'Cricket',sub:'Indian cricketer · Wicketkeeper-batter',mark:'PS',tone:'linear-gradient(135deg,#c8252c,#f0d84d)',tags:['cricket','athlete'],photo:'https://documents.iplt20.com/ipl/IPLHeadshot2025/137.png',identity:'Indian cricketer',age:'26',role:'Wicketkeeper-batter'},
         {name:'Mahipal Lomror',sport:'Cricket',sub:'Indian cricketer · All-rounder',mark:'ML',tone:'linear-gradient(135deg,#1d529c,#ef3d27)',tags:['cricket','athlete'],photo:'https://www.gujarattitansipl.com/static-assets/images/players/65432.png?v=5.92',identity:'Indian cricketer',age:'27',role:'All-rounder',instagram:'https://www.instagram.com/mahipal_lomror/',handle:'@mahipal_lomror'}
       ],
@@ -163,6 +166,7 @@
       ]
     };
     const rows={cricket:document.querySelector('#cricket-row'),women:document.querySelector('#women-row'),football:document.querySelector('#football-row'),kabaddi:document.querySelector('#kabaddi-row'),content:document.querySelector('#content-row'),other:document.querySelector('#other-row')};let active='all';
+    const featuredCricket=assets.cricket.slice(0,6);
     const featuredMen=[
       {name:'Virat Kohli',sport:'Cricket',sub:'India’s modern batting icon',mark:'VK',tone:'linear-gradient(135deg,#1b4f9c,#ef3a2f)',tags:['cricket','athlete','featured'],photo:'catalogue-virat.webp',identity:'Indian cricketer',role:'Batter'},
       {name:'Rohit Sharma',sport:'Cricket',sub:'India’s explosive opening batter',mark:'RS',tone:'linear-gradient(135deg,#2d5da8,#e8a332)',tags:['cricket','athlete','featured'],photo:'catalogue-rohit.webp',identity:'Indian cricketer',role:'Batter'}
@@ -186,7 +190,7 @@
       return '<article class="card" data-type="'+type+'" data-index="'+index+'" data-tags="'+asset.tags.join(' ')+'" data-search="'+search+'">'+
         (content?'':'<button class="compare-toggle" type="button" aria-label="Compare '+asset.name+'">+</button>')+
         '<div class="meta"><span>'+asset.sport+'</span><span>'+(content?'Opportunity':'Athlete')+'</span></div>'+
-        '<div class="'+(content?'content-visual':'portrait')+'">'+visual(asset,(type==='cricket'||type==='football')&&index<2)+'</div>'+
+        '<div class="'+(content?'content-visual':'portrait')+'">'+visual(asset,(type==='cricket'&&index<featuredCricket.length)||(type==='football'&&index<2))+'</div>'+
         '<div class="copy"><h3>'+asset.name+'</h3><p>'+asset.sub+'</p></div>'+
         '<div class="actions"><button class="view-more" type="button" aria-label="View '+asset.name+' profile">View profile <span aria-hidden="true">↗</span></button></div></article>';
     }
@@ -200,7 +204,17 @@
           template.innerHTML=markup;
           const element=template.content.firstElementChild;
           element.catalogueMarkup=markup;
-          if(current[index])current[index].replaceWith(element);
+          const previous=current[index];
+          const previousImage=previous?.querySelector('.portrait img');
+          const nextImage=element.querySelector('.portrait img');
+          if(previousImage&&nextImage&&previousImage.getAttribute('src')===nextImage.getAttribute('src')&&
+            previous.querySelector('h3').textContent===element.querySelector('h3').textContent){
+            Object.assign(previous.dataset,element.dataset);
+            previous.catalogueMarkup=markup;
+            for(const selector of ['.meta','.copy','.actions']){
+              previous.querySelector(selector).replaceWith(element.querySelector(selector));
+            }
+          }else if(previous)previous.replaceWith(element);
           else track.append(element);
         });
         while(track.children.length>assets[type].length)track.lastElementChild.remove();
@@ -471,7 +485,6 @@
             if(record.name.toLowerCase()==='rohit kumar'&&/ka(?:bb?ad|bad)d?i/i.test(record.headline||''))record.sport='Kabaddi';
             live[groupFor(record)].push(toCard(record,index));
           });
-          if(live.cricket.length)assets.cricket=live.cricket;
           if(live.women.length)assets.women=live.women;
           if(live.football.length){
             const localPhotos=new Map(assets.football.map(item=>[item.name.toLowerCase(),item.photo]));
@@ -484,16 +497,18 @@
           if(live.kabaddi.length)assets.kabaddi=live.kabaddi;
           if(live.content.length)assets.content=live.content;
           if(live.other.length)assets.other=live.other;
-          const preferred=['Ashutosh Sharma','Harpreet Brar','Jitesh Sharma','Prasidh Krishna','Mohammed Shami','Rahul Chahar'];
           const liveByName=new Map(live.cricket.map(item=>[item.name.toLowerCase(),item]));
           const publishedByName=new Map(Object.values(live).flat().map(item=>[item.name.toLowerCase(),item]));
           for(const featured of featuredPicks){
             const saved=publishedByName.get(featured.name.toLowerCase());
             if(saved)Object.assign(featured,{details:saved.details,athlete:saved.athlete,socials:saved.socials});
           }
-          const ordered=preferred.map(function(name){return liveByName.get(name.toLowerCase())}).filter(Boolean);
+          const ordered=featuredCricket.flatMap(item=>{
+            const liveItem=liveByName.get(item.name.toLowerCase());
+            return liveItem?[{...liveItem,photo:item.photo}]:[];
+          });
           const excluded=new Set([...featuredMen,...ordered].map(item=>item.name.toLowerCase()));
-          assets.cricket=[...ordered,...live.cricket.filter(item=>!excluded.has(item.name.toLowerCase()))];
+          if(live.cricket.length)assets.cricket=[...ordered,...live.cricket.filter(item=>!excluded.has(item.name.toLowerCase()))];
           const aslam=live.kabaddi.find(item=>item.name==='Aslam Inamdar');
           const csk=live.other.find(item=>item.name==='Chennai Super Kings');
           assets.content=[

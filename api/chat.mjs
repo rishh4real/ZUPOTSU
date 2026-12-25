@@ -1,5 +1,8 @@
+import { cleanAnswer, parseCompletion } from '../dist/ai-answer.mjs';
 const json = (res, status, body) => {
-  res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8').send(JSON.stringify(body));
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.end(JSON.stringify(body));
 };
 
 const systemPrompt = (web) => `
@@ -15,10 +18,11 @@ How to answer:
 - Be specific, commercially useful, and concise. Prefer bullets over long paragraphs. Never use markdown tables.
 - Do not pretend to have access to Zupotsu's private catalogue, pricing, availability, clients, contracts, or campaign data. Offer a useful framework instead.
 - Never invent figures, partnerships, current rosters, availability, news, or sources.
+- Omit source lists, citations, and internal tool references from the answer.
 - When web research is off, do not name sports properties, organisations, rights packages, budgets, audience figures, or partnership availability unless the user supplied them. Use clear categories and say what needs validation.
-- End every answer with exactly three highly relevant next questions inside this hidden handoff format: <followups>\n- Question one\n- Question two\n- Question three\n</followups>. The questions must build on the visitor's specific question and answer; never use generic repeat questions. Put any Sources section before this handoff.
+- End every answer with exactly three highly relevant next questions inside this hidden handoff format: <followups>\n- Question one\n- Question two\n- Question three\n</followups>. The questions must build on the visitor's specific question and answer; never use generic repeat questions.
 ${web
-  ? '- Web research is available. You must use it for current, numerical, time-sensitive, or claim-heavy questions. Cite only sources you actually used in a compact “Sources” list at the end.'
+  ? '- Web research is available. You must use it for current, numerical, time-sensitive, or claim-heavy questions. Use web findings to inform the answer.'
   : '- Web research is off. Say when a time-sensitive detail needs verification rather than guessing.'}
 `.trim();
 
@@ -33,50 +37,30 @@ const cleanMessages = (messages) => (Array.isArray(messages) ? messages : [])
   .map((message) => ({ role: message.role, content: message.content.trim().slice(0, 12000) }))
   .filter((message) => message.content);
 
-const cleanAnswer = (answer) => String(answer || '')
-  .replace(/\s*[【〖]\s*\d+\s*†\s*L?\d+(?:\s*[–—-]\s*L?\d+)?\s*[】〗]?/gu, '')
-  .replace(/\n{3,}/g, '\n\n')
-  .trim();
-
-const parseCompletion = (content) => {
-  const cleaned = cleanAnswer(content);
-  const match = cleaned.match(/<followups>\s*([\s\S]*?)\s*<\/followups>/i);
-  const followUps = match ? match[1]
-    .split(/\r?\n/)
-    .map((item) => item.replace(/^\s*[-•\d.)]+\s*/, '').trim())
-    .filter(Boolean)
-    .slice(0, 3) : [];
-  return { answer: cleanAnswer(cleaned.replace(/<followups>[\s\S]*?<\/followups>/i, '')), followUps };
-};
-
 const canonicalName = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const knowledgeConfigured = () => Boolean(process.env.SUPABASE_URL && (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY));
 const safeGraphType = (value) => {
   const types = new Set(['organisation', 'person', 'team', 'athlete', 'league', 'event', 'brand', 'location', 'topic', 'campaign', 'other']);
   return types.has(value) ? value : 'topic';
 };
-const supabaseRequest = async (path, options = {}) => {
-  const url = `${process.env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${path}`;
+const callResearchRpc = async (name, body, signal) => {
+  const url = `${process.env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/${name}`;
   const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   const response = await fetch(url, {
-    ...options,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      'Accept-Profile': 'knowledge',
-      'Content-Profile': 'knowledge',
-      ...(options.headers || {})
-    }
+    method: 'POST',
+    signal,
+    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
   });
-  if (!response.ok) throw new Error(`Supabase graph write failed (${response.status}).`);
-  return response.status === 204 ? null : response.json();
+  if (!response.ok) throw new Error(`Supabase ${name} failed (${response.status}).`);
+  return response.json();
 };
 
-const extractGraph = async ({ query, answer }) => {
+const extractGraph = async ({ query, answer, signal }) => {
   const extractionPrompt = `Extract a compact knowledge graph from this sports-marketing research. Return JSON only with this exact shape: {"entities":[{"name":"","type":"organisation|person|team|athlete|league|event|brand|location|topic|campaign|other","description":""}],"relationships":[{"source":"entity name","target":"entity name","type":"UPPER_SNAKE_CASE","evidence":"short supported evidence","confidence":0.0}]}. Include only entities and relationships directly supported by the research. Limit to 12 entities and 18 relationships.\n\nQuestion: ${query}\n\nResearch synthesis: ${answer}`;
   const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
+    signal,
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
     body: JSON.stringify({ model: process.env.GROQ_GRAPH_MODEL || process.env.GROQ_MODEL || 'openai/gpt-oss-20b', messages: [{ role: 'system', content: 'You extract factual knowledge graphs. Output valid JSON only.' }, { role: 'user', content: extractionPrompt }], temperature: 0.1, max_completion_tokens: 900, response_format: { type: 'json_object' } })
   });
@@ -86,31 +70,58 @@ const extractGraph = async ({ query, answer }) => {
   return { entities: Array.isArray(graph.entities) ? graph.entities.slice(0, 12) : [], relationships: Array.isArray(graph.relationships) ? graph.relationships.slice(0, 18) : [] };
 };
 
-const persistResearchGraph = async ({ query, answer, options }) => {
-  if (!process.env.SUPABASE_URL || !(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)) return;
-  const [run] = await supabaseRequest('research_runs', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ query, answer, status: 'processing', metadata: { web: options.web !== false, research: true, graph_version: 1 } }) });
-  const [source] = await supabaseRequest('sources', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ canonical_url: `zupotsu://research/${run.id}`, title: 'Zupotsu AI research synthesis', publisher: 'Zupotsu AI', content: answer, metadata: { research_run_id: run.id } }) });
-  const graph = await extractGraph({ query, answer });
-  const entityIds = new Map();
+const findReusableAnswer = async (query, web, browserId) => {
+  const [result] = await callResearchRpc('zupotsu_find_research', {
+    research_query: query, research_web: web, research_browser_id: browserId
+  }, AbortSignal.timeout(1200));
+  const answer = cleanAnswer(result?.answer);
+  return answer ? { answer, followUps: result.follow_ups || [], sources: [] } : null;
+};
+
+const persistResearchGraph = async ({ query, answer, followUps, web, browserId }) => {
+  const signal = AbortSignal.timeout(7500);
+  let graph = { entities: [], relationships: [] };
+  try {
+    graph = await extractGraph({ query, answer, signal });
+  } catch (error) {
+    console.warn('Knowledge graph extraction failed:', error.message);
+    browserId = null;
+  }
+  const entities = new Map();
   for (const item of graph.entities) {
     const name = String(item?.name || '').trim();
-    if (!name) continue;
-    const type = safeGraphType(item?.type);
-    const [entity] = await supabaseRequest('entities?on_conflict=entity_type,canonical_name', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify({ entity_type: type, name, canonical_name: canonicalName(name), description: String(item?.description || '').trim() || null }) });
-    entityIds.set(canonicalName(name), entity.id);
-    await supabaseRequest('entity_mentions', { method: 'POST', body: JSON.stringify({ run_id: run.id, source_id: source.id, entity_id: entity.id, mention_text: name, confidence: 0.85 }) });
+    const canonical = canonicalName(name);
+    if (!canonical || entities.has(canonical)) continue;
+    entities.set(canonical, {
+      name, canonical_name: canonical,
+      entity_type: safeGraphType(item?.type),
+      description: String(item?.description || '').trim() || null
+    });
   }
-  const edges = graph.relationships.map((item) => ({
-    run_id: run.id,
-    source_entity_id: entityIds.get(canonicalName(item?.source)),
-    target_entity_id: entityIds.get(canonicalName(item?.target)),
-    relation_type: String(item?.type || 'RELATED_TO').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 80),
-    evidence: String(item?.evidence || '').trim().slice(0, 2000) || null,
-    source_id: source.id,
-    confidence: Math.max(0, Math.min(1, Number(item?.confidence) || 0.75))
-  })).filter((edge) => edge.source_entity_id && edge.target_entity_id && edge.source_entity_id !== edge.target_entity_id);
-  if (edges.length) await supabaseRequest('relationships?on_conflict=source_entity_id,target_entity_id,relation_type,source_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify(edges) });
-  await supabaseRequest(`research_runs?id=eq.${run.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'complete', completed_at: new Date().toISOString(), metadata: { web: options.web !== false, research: true, graph_version: 1, entity_count: entityIds.size, relationship_count: edges.length } }) });
+
+  const relationships = new Map();
+  for (const item of graph.relationships) {
+    const source = entities.get(canonicalName(item?.source));
+    const target = entities.get(canonicalName(item?.target));
+    if (!source || !target || source === target) continue;
+    const type = String(item?.type || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 80) || 'RELATED_TO';
+    const confidence = Number(item?.confidence ?? 0.75);
+    relationships.set(JSON.stringify([source.canonical_name, target.canonical_name, type]), {
+      source_type: source.entity_type, source_name: source.canonical_name,
+      target_type: target.entity_type, target_name: target.canonical_name,
+      relation_type: type,
+      evidence: String(item?.evidence || '').trim().slice(0, 2000) || null,
+      confidence: Number.isFinite(confidence) ? Math.min(1, Math.max(0, confidence)) : 0.75
+    });
+  }
+
+  await callResearchRpc('zupotsu_save_research', {
+    research_query: query,
+    research_answer: answer,
+    research_metadata: { web, research: true, graph_version: 1, browser_id: browserId, follow_ups: followUps },
+    graph_entities: [...entities.values()],
+    graph_relationships: [...relationships.values()]
+  }, AbortSignal.timeout(2500));
 };
 
 export default async function handler(req, res) {
@@ -129,9 +140,21 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const { messages, options = {} } = body;
+    const { messages } = body;
+    const options = body.options || {};
     const latest = cleanMessages(messages);
     if (!latest.length || latest.at(-1).role !== 'user') return json(res, 400, { error: 'Please send a question.' });
+    const query = latest.at(-1).content;
+    const web = options.web !== false;
+    const persist = options.research === true && knowledgeConfigured();
+    const browserId = persist && latest.length === 1 && query.length < 1500 &&
+      /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(options.researchBrowserId || '') ? options.researchBrowserId : null;
+    if (browserId) {
+      try {
+        const reused = await findReusableAnswer(query, web, browserId);
+        if (reused) return json(res, 200, reused);
+      } catch (cacheError) { console.warn('Research answer lookup failed:', cacheError.message); }
+    }
     const request = {
       model: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
       messages: [{ role: 'system', content: systemPrompt(options.web !== false) }, ...latest],
@@ -152,7 +175,8 @@ export default async function handler(req, res) {
     let response = await complete(request);
     let data = await response.json();
 
-    if (response.status === 429) {
+    const providerFallback = response.status === 429;
+    if (providerFallback) {
       const fallback = {
         ...request,
         model: process.env.GROQ_FALLBACK_MODEL || 'openai/gpt-oss-120b',
@@ -167,8 +191,8 @@ export default async function handler(req, res) {
 
     if (!response.ok) return json(res, response.status, { error: data.error?.message || 'The AI provider returned an error.' });
     const completion = parseCompletion(data.choices?.[0]?.message?.content);
-    if (options.research === true) {
-      try { await persistResearchGraph({ query: latest.at(-1).content, answer: completion.answer, options }); }
+    if (persist && completion.answer) {
+      try { await persistResearchGraph({ query, ...completion, web: web && !providerFallback, browserId: web && providerFallback ? null : browserId }); }
       catch (graphError) { console.error('Knowledge graph persistence failed:', graphError.message); }
     }
     return json(res, 200, { answer: completion.answer || 'I could not produce an answer for that yet.', followUps: completion.followUps, sources: [] });

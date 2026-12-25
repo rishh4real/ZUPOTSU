@@ -1,3 +1,5 @@
+import { cleanAnswer } from './ai-answer.mjs';
+
 const byId = id => document.getElementById(id);
 const form = byId('chat-form');
 const question = byId('question');
@@ -7,6 +9,7 @@ const historyPanel = byId('chat-history');
 const historyList = byId('history-list');
 const historyKey = 'zupotsu-ai-history-v1';
 const activeKey = 'zupotsu-ai-active-history-v1';
+const researchBrowserKey = 'zupotsu-ai-research-browser-v1';
 const apiUrl = location.hostname === 'localhost' && location.port === '4174'
   ? 'http://localhost:4175/api/chat'
   : '/api/chat';
@@ -31,6 +34,18 @@ let pending = null;
 let error = null;
 let attachment = null;
 let statusTimer;
+
+function researchBrowserId() {
+  try {
+    const saved = localStorage.getItem(researchBrowserKey);
+    if (saved) return saved;
+    const id = crypto.randomUUID();
+    localStorage.setItem(researchBrowserKey, id);
+    return id;
+  } catch {
+    return null;
+  }
+}
 
 function notify(text) {
   byId('status').textContent = text;
@@ -127,7 +142,7 @@ function renderMessage(turn, index) {
   }
   message.innerHTML = `
     <div class="answer-title"><img class="assistant-mark" src="nav-ai.webp" alt="" width="24" height="24"> Zupotsu AI</div>
-    <div class="answer-content">${formatAnswer(turn.content)}</div>
+    <div class="answer-content">${formatAnswer(cleanAnswer(turn.content))}</div>
     <div class="answer-actions">
       <button type="button" data-action="copy">Copy</button>
       <button type="button" data-action="rethink">Rethink</button>
@@ -160,7 +175,7 @@ function appendActivity(animate = false) {
   activity.className = busy ? 'message thinking' : 'message message-error';
   if (animate) activity.classList.add('is-new');
   if (busy) {
-    activity.innerHTML = '<span class="pulse" aria-hidden="true"></span><span>Preparing your answer…</span>';
+    activity.innerHTML = '<span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Preparing your answer…</span>';
   } else {
     const message = document.createElement('p');
     message.textContent = error?.id === activeId ? error.message : 'This message is awaiting an answer.';
@@ -184,10 +199,9 @@ function renderThread() {
 }
 
 function updateComposer() {
-  question.style.height = 'auto';
-  question.style.height = question.scrollHeight + 'px';
   byId('counter').textContent = question.value.length.toLocaleString() + ' / 4,000';
   byId('send').disabled = Boolean(pending) || !question.value.trim();
+  form.classList.toggle('is-sending', Boolean(pending && pending.id === activeId));
 }
 
 function clearAttachment() {
@@ -233,6 +247,7 @@ async function ask(value, { retry = false, brief = null } = {}) {
   updateComposer();
   scrollArea.scrollTop = scrollArea.scrollHeight;
   try {
+    const research = byId('research-toggle').getAttribute('aria-pressed') === 'true';
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -243,7 +258,8 @@ async function ask(value, { retry = false, brief = null } = {}) {
         })),
         options: {
           web: byId('web-toggle').getAttribute('aria-pressed') === 'true',
-          research: byId('research-toggle').getAttribute('aria-pressed') === 'true'
+          research,
+          researchBrowserId: research && turns.length === 1 && !turns[0].attachment ? researchBrowserId() : null
         }
       })
     });
@@ -251,14 +267,19 @@ async function ask(value, { retry = false, brief = null } = {}) {
     if (!response.ok || typeof data.answer !== 'string' || !data.answer.trim()) {
       throw new Error(data.error || 'The chat service is unavailable right now.');
     }
-    const reply = { role: 'assistant', content: data.answer, followUps: data.followUps };
+    const reply = { role: 'assistant', content: cleanAnswer(data.answer), followUps: data.followUps };
     turns.push(reply);
     saveChat(id, turns);
     if (activeId === id) {
+      const followReply = scrollArea.scrollHeight - scrollArea.scrollTop - scrollArea.clientHeight < 96;
+      transcript.querySelector('#chat-activity')?.remove();
       const answer = renderMessage(reply, turns.length - 1);
       answer.classList.add('is-new');
       transcript.append(answer);
-      answer.scrollIntoView({ block: 'start' });
+      if (followReply) scrollArea.scrollTo({
+        top: scrollArea.scrollTop + answer.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top - 18,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
     }
   } catch (failure) {
     error = { id, message: failure instanceof TypeError ? 'Connection lost. Please try again.' : failure.message };
@@ -333,7 +354,7 @@ document.addEventListener('click', async event => {
   }
   if (action === 'copy') {
     try {
-      await navigator.clipboard.writeText(messages[index].content);
+      await navigator.clipboard.writeText(cleanAnswer(messages[index].content));
       notify('Answer copied.');
     } catch { notify('Copy is unavailable in this browser.'); }
     return;
