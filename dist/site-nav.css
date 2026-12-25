@@ -118,3 +118,41 @@ body:has(.zp-drawer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .zp-drawer[open] { animation: none; }
 }
+
+.details .contact-icon { display: block; width: 18px; height: 18px; }
+.details .whatsapp-icon { color: #08794d; border-color: currentColor; }
+.details a { text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  /* 16px keeps iOS Safari from zooming into form fields on focus. */
+  #contact-form :is(input, textarea, select), #chat-form textarea {
+    font-size: 16px !important;
+    min-width: 0;
+  }
+  #contact-form button { width: 100%; min-height: 48px; }
+  #contact-form textarea { resize: vertical; }
+  .zp-drawer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+  .hero:has(> .hero-mark), .hero:has(> .question-art) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(58px, 17vw, 115px);
+    gap: 12px;
+    min-height: 0;
+    align-items: center;
+    padding: 28px 18px;
+  }
+  .hero:has(> .hero-mark) .hero-copy, .hero:has(> .question-art) .hero-copy { min-width: 0; }
+  .hero > .hero-mark, .hero > .question-art {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+  .hero:has(> .hero-mark) h1, .hero:has(> .question-art) h1 {
+    font-size: clamp(29px, 7vw, 44px);
+    overflow-wrap: anywhere;
+  }
+  .item button { gap: 12px; min-height: 48px; }
+  .item button span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .quick-actions { bottom: max(12px, env(safe-area-inset-bottom)) !important; right: 12px !important; gap: 8px !important; }
+  .quick-actions .quick-action { min-width: 44px; min-height: 44px; }
+}

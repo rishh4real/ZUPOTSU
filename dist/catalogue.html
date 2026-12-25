@@ -573,6 +573,10 @@
   .row-arrow:disabled{opacity:.35;cursor:default;pointer-events:none;box-shadow:none}
   .shelf-track{scroll-margin-top:110px}
   .shelf-track .card{min-height:352px!important}
+  @media(max-width:720px){
+    .shelf-track{scroll-padding-inline:8px}
+    .shelf-track .card{flex-basis:clamp(210px,70vw,264px)!important}
+  }
   .card .actions{display:block;padding-top:0}
   .card .actions .view-more{min-height:44px;width:100%;padding:0;border:0;color:#b8111e!important;font-size:13px;text-transform:none}
   .card .view-more:hover{background:#fff2f3;border-radius:8px}
