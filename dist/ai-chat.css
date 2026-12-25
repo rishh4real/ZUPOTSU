@@ -29,7 +29,26 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
 .header-link:hover, .back-site:hover { color: var(--ink); text-decoration: underline; }
 .history-toggle, .starters button, .mode, .icon-button { border: 1px solid var(--border); background: transparent; border-radius: 10px; }
 .history-toggle { min-height: 42px; display: flex; align-items: center; gap: 7px; padding: 0 12px; font-size: 13px; }
-.workspace { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.workspace { position: relative; isolation: isolate; min-height: 0; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.workspace::before,
+.workspace::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.workspace::before {
+  inset: -18% -14%;
+  background:
+    radial-gradient(ellipse 41% 39% at 26% 36%, #fb6b862e, transparent 100%),
+    radial-gradient(ellipse 37% 40% at 81% 61%, #ff795e30, transparent 100%),
+    radial-gradient(ellipse 30% 30% at 63% 25%, #ffabb536, transparent 100%);
+  animation: glow-drift 14s ease-in-out infinite alternate;
+}
+.workspace::after {
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff99, transparent 66%);
+}
 .chat-scroll { min-height: 0; flex: 1; overflow: auto; overscroll-behavior-y: contain; display: flex; flex-direction: column; padding: 28px 18px; scrollbar-color: #a2a2ab transparent; }
 .welcome { margin: auto; max-width: 760px; text-align: center; padding: clamp(8px, 3.5vh, 40px) 0; animation: arrive .45s ease-out both; }
 .welcome-mark { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 18px; border: 1px solid #f1c8cd; background: #fff1f2; box-shadow: 0 0 46px #cb142615; }
@@ -96,6 +115,10 @@ textarea::placeholder { color: var(--muted); }
 @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes pulse { 50% { box-shadow: 0 0 0 5px #cb142630; } }
+@keyframes glow-drift {
+  from { transform: translate3d(-5%, -3%, 0); }
+  to { transform: translate3d(9%, 5%, 0) scale(1.11); }
+}
 @media (max-width: 540px) {
   .chat-header { min-height: 59px; }
   .chat-scroll { padding: 16px 12px; }
@@ -116,5 +139,6 @@ textarea::placeholder { color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .workspace::before { animation: none; }
   .pulse { animation: none !important; }
 }
