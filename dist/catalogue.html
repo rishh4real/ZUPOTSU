@@ -81,6 +81,14 @@
   <section class="tools"><button class="filter" id="filter-toggle">Filters +</button><div class="right"><input class="search" id="search" type="search" placeholder="Try “youth fan campaign”"><select id="sort"><option value="featured">Sort: featured</option><option value="name">Sort: A–Z</option><option value="sport">Sort: sport</option></select><button class="reset" id="reset">× Reset</button></div></section>
   <div class="filter-backdrop" id="filter-backdrop"></div><section class="filters" id="filters" aria-label="Catalogue filters"><button class="filter-close" id="filter-close" aria-label="Close filters">×</button><h3>Refine your search</h3><p>Find opportunities by sport, asset type and campaign direction.</p><div class="filter-group"><strong>Asset type</strong><button class="chip active" data-filter="all">All opportunities</button><button class="chip" data-filter="athlete">Athletes</button><button class="chip" data-filter="content">Content</button></div><div class="filter-group"><strong>Sport</strong><button class="chip" data-filter="cricket">Cricket</button><button class="chip" data-filter="football">Football</button><button class="chip" data-filter="kabaddi">Kabaddi</button></div><div class="filter-group"><strong>Campaign fit</strong><button class="chip" data-filter="fan">Fan engagement</button><button class="chip" data-filter="digital">Digital storytelling</button><button class="chip" data-filter="rising">Rising talent</button></div></section>
   <main>
+    <nav class="catalogue-jump" aria-label="Browse catalogue sections">
+      <a href="#cricket-row">Men’s cricket</a>
+      <a href="#women-row">Women’s cricket</a>
+      <a href="#football-row">Football</a>
+      <a href="#kabaddi-row">Kabaddi</a>
+      <a href="#content-row">Zupotsu’s Picks</a>
+      <a href="#other-row">More sports</a>
+    </nav>
     <section class="opportunities"><div class="shelf-head"><h2>Trending opportunities</h2><span class="view-all">Curated for brand briefs</span></div><div class="opportunity-grid"><article class="opportunity"><span class="tag">Cricket · 2026</span><h3>IPL partnership routes</h3><p>Compare athlete, digital and matchday routes for a high-attention cricket campaign.</p><button type="button" data-quick-search="IPL cricket">Explore cricket →</button></article><article class="opportunity"><span class="tag">Kabaddi · fan-first</span><h3>Build on the mat</h3><p>Discover athlete stories and activations designed for a young, highly engaged sports audience.</p><button type="button" data-quick-search="Kabaddi fan">Explore kabaddi →</button></article><article class="opportunity"><span class="tag">Content · culture</span><h3>Make the moment travel</h3><p>Turn a sports property into creator-ready content, community conversation and measurable impact.</p><button type="button" data-quick-search="digital content">Explore content →</button></article></div></section>
     <section class="shelf" data-shelf="cricket"><div class="shelf-head"><h2>Indian Men Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous cricket profiles">‹</button><div class="shelf-track" id="cricket-row"></div><button class="row-arrow next" type="button" aria-label="Next cricket profiles">›</button></div></section>
     <section class="shelf" data-shelf="women"><div class="shelf-head"><h2>Indian Women Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous women cricket profiles">‹</button><div class="shelf-track" id="women-row"></div><button class="row-arrow next" type="button" aria-label="Next women cricket profiles">›</button></div></section>
@@ -113,7 +121,7 @@
       </form>
     </section>
   </main>
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name"><article class="modal-card" id="modal-card"><div class="modal-pic" id="modal-pic"><button class="close" id="close" aria-label="Close profile">×</button></div><div class="modal-body"><h2 id="modal-name"></h2><div class="type" id="modal-type"></div><p class="desc" id="modal-desc"></p><div class="facts" id="facts"></div><div class="profile-extra" id="profile-extra"></div><p class="ask" id="ask"></p><div class="modal-actions"><a class="insta" id="modal-insta" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="zuai" id="modal-ai" href="ai.html">Ask Zupotsu →</a></div></div></article></div>
+  <dialog class="modal" id="modal" aria-labelledby="modal-name"><article class="modal-card" id="modal-card"><div class="modal-pic" id="modal-pic"><button class="close" id="close" type="button" autofocus aria-label="Close profile">×</button></div><div class="modal-body"><h2 id="modal-name"></h2><div class="type" id="modal-type"></div><p class="desc" id="modal-desc"></p><div class="facts" id="facts"></div><div class="modal-actions"><div class="profile-socials" id="profile-socials"></div><a class="zuai" id="modal-ai" href="ai.html">Ask Zupotsu →</a></div></div></article></dialog>
   <div class="compare-bar" id="compare-bar" aria-live="polite"><div class="compare-names" id="compare-names">Select up to three profiles to compare.</div><button id="compare-open" type="button">Compare</button><button class="clear-compare" id="compare-clear" type="button">Clear</button></div>
   <div class="compare-modal" id="compare-modal" role="dialog" aria-modal="true" aria-label="Compare athlete profiles"><div class="compare-panel"><div class="compare-head"><h2>Compare profiles</h2><button type="button" id="compare-close" aria-label="Close comparison">×</button></div><div class="compare-table" id="compare-table"></div></div></div>
   <script>
@@ -158,7 +166,6 @@
       {name:'Virat Kohli',sport:'Cricket',sub:'India’s modern batting icon',mark:'VK',tone:'linear-gradient(135deg,#1b4f9c,#ef3a2f)',tags:['cricket','athlete','featured'],photo:'catalogue-virat.webp',identity:'Indian cricketer',role:'Batter'},
       {name:'Rohit Sharma',sport:'Cricket',sub:'India’s explosive opening batter',mark:'RS',tone:'linear-gradient(135deg,#2d5da8,#e8a332)',tags:['cricket','athlete','featured'],photo:'catalogue-rohit.webp',identity:'Indian cricketer',role:'Batter'}
     ];
-    assets.cricket.unshift(...featuredMen);
     const featuredPicks=[
       ...featuredMen,
       {name:'Sunil Chhetri',sport:'Football',sub:'Indian football striker',tags:['football','athlete','featured'],photo:'catalogue-sunil.webp',identity:'Indian footballer',role:'Striker'},
@@ -171,10 +178,17 @@
       const url=asset.photo.replace(/[&"<>]/g,char=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'})[char]);
       return '<img src="'+url+'" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'">';
     }
-    function instagramIcon(){return '<svg class="instagram-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"></rect><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"></circle><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"></circle></svg>'}
-    function profileDetails(a){const cricket=a.sport==='Cricket',football=a.sport==='Football';return{league:cricket?'IPL & Indian cricket':football?'Indian Super League · National team':'Pro Kabaddi League',team:'Team / rights availability on request',audience:a.instagram?'Live Instagram profile linked':'Verified audience reach on request',fits:cricket?['Fan engagement','Matchday activations','Digital storytelling']:football?['Fan engagement','Matchday activations','Grassroots outreach']:['Fan engagement','Grassroots outreach','Matchday activations']}}
     function shortlist(){try{return JSON.parse(localStorage.getItem('zupotsu-shortlist')||'[]')}catch(e){return []}}
-    function card(a,type,index){const content=a.tags.includes('content');const insta=a.instagram?'<a class="instagram" href="'+a.instagram+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+a.name+' on Instagram">'+instagramIcon()+'<b>Open ↗</b></a>':'<a class="instagram" href="#" aria-label="Instagram details for '+a.name+'">'+instagramIcon()+'<b>Ask us</b></a>';const league=a.sport==='Cricket'?'IPL / India':a.sport==='Football'?'ISL / India':'PKL';const signals=content?'<div class="signal-row"><span>Campaign-ready</span><span>Brief us</span></div>':'<div class="signal-row"><span>'+league+'</span><span>'+a.role+'</span></div>';return '<article class="card" data-type="'+type+'" data-index="'+index+'" data-tags="'+a.tags.join(' ')+'" data-search="'+[a.name,a.sport,a.sub,a.tags.join(' ')].join(' ').toLowerCase()+'">'+(content?'':'<button class="compare-toggle" type="button" aria-label="Add '+a.name+' to compare" title="Add to compare">+</button>')+'<div class="meta"><span>'+a.sport+'</span><span>'+(content?'Content':'Verified')+'</span></div><div class="'+(content?'content-visual':'portrait')+'" style="--tone:'+a.tone+'">'+visual(a,type==='cricket'&&index<2)+'</div><div class="copy"><h3>'+a.name+'</h3><p>'+a.sub+'</p></div>'+signals+'<div class="actions">'+(content?'<span></span>':insta)+'<button class="view-more" type="button">View more<b>Profile ↗</b></button></div></article>'}
+    function card(asset,type,index){
+      const content=asset.tags.includes('content');
+      const search=[asset.name,asset.sport,asset.sub,asset.tags.join(' ')].join(' ').toLowerCase();
+      return '<article class="card" data-type="'+type+'" data-index="'+index+'" data-tags="'+asset.tags.join(' ')+'" data-search="'+search+'">'+
+        (content?'':'<button class="compare-toggle" type="button" aria-label="Compare '+asset.name+'">+</button>')+
+        '<div class="meta"><span>'+asset.sport+'</span><span>'+(content?'Opportunity':'Athlete')+'</span></div>'+
+        '<div class="'+(content?'content-visual':'portrait')+'">'+visual(asset,type==='cricket'&&index<2)+'</div>'+
+        '<div class="copy"><h3>'+asset.name+'</h3><p>'+asset.sub+'</p></div>'+
+        '<div class="actions"><button class="view-more" type="button" aria-label="View '+asset.name+' profile">View profile <span aria-hidden="true">↗</span></button></div></article>';
+    }
     function render(){
       for(const [type,track] of Object.entries(rows)){
         const current=Array.from(track.children);
@@ -194,19 +208,38 @@
     render();
     function update(){const q=document.querySelector('#search').value.toLowerCase().trim();let total=0;document.querySelectorAll('.card').forEach(function(c){const show=(active==='all'||c.dataset.tags.includes(active))&&c.dataset.search.includes(q);c.classList.toggle('hidden',!show);if(show)total++});document.querySelectorAll('.shelf').forEach(function(s){s.style.display=[].slice.call(s.querySelectorAll('.card')).some(function(c){return !c.classList.contains('hidden')})?'block':'none'});document.querySelector('#empty').classList.toggle('show',!total)}
     document.querySelector('#filter-toggle').onclick=function(){document.querySelector('#filters').classList.toggle('show')};document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){active=b.dataset.filter;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});update()}});document.querySelector('#search').oninput=update;document.querySelector('#reset').onclick=function(){active='all';document.querySelector('#search').value='';document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x.dataset.filter==='all')});update()};document.querySelector('#sort').onchange=function(){const value=this.value;if(value==='featured'){render();update();return}Object.keys(rows).forEach(function(type){const list=assets[type].slice().sort(function(a,b){return value==='name'?a.name.localeCompare(b.name):a.sport.localeCompare(b.sport)});rows[type].innerHTML=list.map(function(a){return card(a,type,assets[type].indexOf(a))}).join('')});update()};
-    function close(){
-      if(!document.querySelector('#modal').classList.contains('show'))return;
-      document.querySelector('#modal').classList.remove('show');
-      document.body.classList.remove('profile-open');
-      if(profileTrigger?.isConnected)profileTrigger.focus({preventScroll:true});
-    }
+    const profileDialog=document.querySelector('#modal');
     let profileTrigger=null;
-    document.addEventListener('click',function(e){const instagram=e.target.closest('.card .instagram');if(instagram&&instagram.getAttribute('href')!=='#')return;if(instagram)e.preventDefault();const c=e.target.closest('.card');if(!c)return;const a=assets[c.dataset.type][c.dataset.index];if(!a)return;profileTrigger=c.querySelector('.view-more');const content=a.tags.includes('content'),pic=document.querySelector('#modal-pic');pic.style.setProperty('--tone',a.tone);pic.querySelectorAll('img,.image-placeholder').forEach(function(n){n.remove()});pic.insertAdjacentHTML('beforeend',visual(a,true));document.querySelector('#modal-card').classList.toggle('content',content);document.querySelector('#modal-name').textContent=a.name;document.querySelector('#modal-type').textContent=a.sport+' · '+(content?'Content opportunity':'Athlete profile');document.querySelector('#modal-desc').textContent=a.about||(content?a.sub+'. Explore this content opportunity with Zupotsu.':a.sub+'. A Zupotsu curated athlete profile.');document.querySelector('#facts').innerHTML=content?'':'<div class="fact"><span>Profile</span><b>'+(a.identity||a.sport)+'</b></div><div class="fact"><span>Age</span><b>'+(a.age||'Available on request')+'</b></div><div class="fact"><span>Role</span><b>'+(a.role||'Athlete')+'</b></div><div class="fact"><span>Instagram</span><b>'+(a.handle||'Ask Zupotsu')+'</b></div>';const details=profileDetails(a);document.querySelector('#profile-extra').innerHTML=content?'':'<div class="signal"><span>League</span><b>'+details.league+'</b></div><div class="signal"><span>Team & rights</span><b>'+details.team+'</b></div><div class="signal reach"><span>Audience reach</span><b>'+details.audience+'</b></div><div class="fit"><span class="fit-label">Best for</span><div class="fit-chips">'+details.fits.map(function(f){return '<span>'+f+'</span>'}).join('')+'</div></div>';const insta=document.querySelector('#modal-insta');insta.href=a.instagram||'#';insta.setAttribute('aria-label',a.instagram?'Open '+a.name+' on Instagram':'Instagram details available on request');insta.innerHTML=instagramIcon()+(a.instagram?'':'<span>Ask us</span>');document.querySelector('#ask').textContent=content?'Want to explore this opportunity?':'Want to know more about '+a.name+'?';document.querySelector('#modal-ai').href='ai.html?ask='+encodeURIComponent(content?'Tell me about '+a.name:'Tell me more about '+a.name+' and their sports profile.');renderLiveFacts(a);
-      document.querySelector('#modal').classList.add('show');
+    document.addEventListener('click',function(event){
+      const card=event.target.closest('.card');
+      if(!card)return;
+      const asset=assets[card.dataset.type]?.[card.dataset.index];
+      if(!asset)return;
+      profileTrigger=card.querySelector('.view-more');
+      const content=asset.tags.includes('content');
+      const picture=document.querySelector('#modal-pic');
+      picture.style.setProperty('--tone',asset.tone);
+      picture.querySelectorAll('img,.image-placeholder').forEach(node=>node.remove());
+      picture.insertAdjacentHTML('beforeend',visual(asset,true));
+      document.querySelector('#modal-card').classList.toggle('content',content);
+      const name=asset.details?.name?.trim()||card.querySelector('h3').textContent;
+      document.querySelector('#modal-name').textContent=name;
+      document.querySelector('#modal-type').textContent=asset.sport+' · '+(content?'Content opportunity':'Athlete profile');
+      document.querySelector('#modal-ai').href='ai.html?ask='+encodeURIComponent('Tell me about '+name);
+      renderLiveFacts(asset);
+      if(!profileDialog.open)profileDialog.showModal();
       document.body.classList.add('profile-open');
       document.querySelector('#modal-card').scrollTop=0;
       document.querySelector('#close').focus({preventScroll:true});
-    });document.querySelector('#close').onclick=close;document.querySelector('#modal').onclick=function(e){if(e.target===this)close()};document.onkeydown=function(e){if(e.key==='Escape')close()};
+    });
+    document.querySelector('#close').onclick=()=>profileDialog.close();
+    profileDialog.addEventListener('click',event=>{
+      if(event.target===profileDialog)profileDialog.close();
+    });
+    profileDialog.addEventListener('close',()=>{
+      document.body.classList.remove('profile-open');
+      if(profileTrigger?.isConnected)profileTrigger.focus({preventScroll:true});
+    });
   </script>
   <script>
     document.querySelectorAll('.shelf-track-wrap').forEach(function(wrap){const track=wrap.querySelector('.shelf-track');wrap.querySelector('.row-arrow.prev')?.addEventListener('click',function(){track.scrollBy({left:-Math.max(280,track.clientWidth*.72),behavior:'smooth'})});wrap.querySelector('.row-arrow.next')?.addEventListener('click',function(){track.scrollBy({left:Math.max(280,track.clientWidth*.72),behavior:'smooth'})})});
@@ -236,7 +269,11 @@
         const q=document.querySelector('#search').value.toLowerCase().trim();let total=0;
         document.querySelectorAll('.card').forEach(function(card){const show=(active==='all'||card.dataset.tags.includes(active))&&smartMatch(card,q);card.classList.toggle('hidden',!show);if(show)total++});
         document.querySelectorAll('.shelf').forEach(function(shelf){shelf.style.display=[].slice.call(shelf.querySelectorAll('.card')).some(function(card){return !card.classList.contains('hidden')})?'block':'none'});
-        document.querySelector('#empty').classList.toggle('show',!total)
+        document.querySelector('#empty').classList.toggle('show',!total);
+        document.querySelectorAll('.catalogue-jump a').forEach(link=>{
+          const shelf=document.querySelector(link.getAttribute('href')).closest('.shelf');
+          link.hidden=shelf.style.display==='none';
+        });
       }
       update=enhancedUpdate;
       document.querySelector('#search').oninput=enhancedUpdate;
@@ -324,6 +361,8 @@
           role:escapeHtml(opportunity&&opportunity.type||record.headline||'Sports opportunity'),
           opportunity:opportunity?escapeHtml(opportunity.name):'',
           details:record.details,
+          athlete:record.athlete,
+          socials:record.socials,
           live:true
         };
       };
@@ -340,14 +379,31 @@
       const supabaseUrl='https://qhxoakguioozwhjexggq.supabase.co';
       const supabaseKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoeG9ha2d1aW9vendoamV4Z2dxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0ODEyNjEsImV4cCI6MjA5MjA1NzI2MX0.Ff-lJYLmehvA1BIFnSi-JFvHNpsOOadyJeHL0q9fxks';
       const readTable=function(table,select){return fetch(supabaseUrl+'/rest/v1/'+table+'?select='+encodeURIComponent(select)+'&limit=1000',{headers:{apikey:supabaseKey,Authorization:'Bearer '+supabaseKey,Accept:'application/json'}}).then(function(response){if(!response.ok)throw new Error('Supabase '+table+' unavailable');return response.json()})};
-      Promise.all([readTable('AssetDetails','*'),readTable('Asset','*'),readTable('Opportunities','*'),readTable('Organization','*'),readTable('AssetMedia','*')])
+      const readOptional=(table,columns)=>readTable(table,columns).catch(error=>{
+        console.warn(error.message);
+        return [];
+      });
+      Promise.all([
+        readTable('AssetDetails','*'),readTable('Asset','*'),readTable('Opportunities','*'),
+        readTable('Organization','*'),readTable('AssetMedia','*'),
+        readOptional('Athlete','asset_id,age,gender,playing_status,geographical_span,country,state,city,achievements,highlights,teams_represented,hobbies_and_interests,is_deleted'),
+        readOptional('AssetSocialMediaStats','asset_id,social_media_platform,url,is_deleted')
+      ])
         .then(function(tables){
           const details=tables[0], assetRows=tables[1], opportunityRows=tables[2], organisationRows=tables[3], mediaRows=tables[4];
+          const athletesByAsset=new Map(tables[5].filter(row=>!row.is_deleted).map(row=>[String(row.asset_id),row]));
+          const socialsByAsset=new Map();
+          for(const row of tables[6]){
+            if(row.is_deleted||!row.url||!row.social_media_platform)continue;
+            const key=String(row.asset_id);
+            if(!socialsByAsset.has(key))socialsByAsset.set(key,[]);
+            socialsByAsset.get(key).push(row);
+          }
           const assetsById=new Map(assetRows.map(function(asset){return [String(asset.id),asset]}));
           const orgById=new Map(organisationRows.map(function(org){return [String(org.id),org]}));
           const oppByAsset=new Map();opportunityRows.forEach(function(op){const key=String(op.asset_id);if(!oppByAsset.has(key))oppByAsset.set(key,[]);oppByAsset.get(key).push(op)});
           const mediaByAsset=new Map();mediaRows.filter(function(item){return item&&!item.is_deleted}).sort(function(a,b){return (b.is_primary?1:0)-(a.is_primary?1:0)}).forEach(function(item){const key=String(item.asset_id||'');const url=item.media_url||item.url||item.image_url||item.public_url;if(key&&url&&!mediaByAsset.has(key))mediaByAsset.set(key,url)});
-          const payload={assets:details.filter(function(detail){const name=String(detail&&detail.name||'').trim();return detail&&detail.asset_id&&name&&!detail.is_deleted&&detail.asset_status==='published'&&!/^(test|asd|fsdf|shubhank|fdf|testing)/i.test(name)}).map(function(detail){const asset=assetsById.get(String(detail.asset_id))||{},org=orgById.get(String(asset.organization_id))||{},ops=oppByAsset.get(String(detail.asset_id))||[];const sport=Array.isArray(asset.sport)?asset.sport.join(', '):String(asset.sport||detail.sport||'Sports');return {id:detail.asset_id,name:String(detail.name).trim(),headline:detail.headline,about:detail.about,sport:sport,organisation:org.name,photo:mediaByAsset.get(String(detail.asset_id))||null,details:detail,asset:asset,assetType:Number(asset.asset_type_id)||3,opportunities:ops.map(function(op){return {type:op.opportunity_type,name:op.opportunities,customPricing:op.custom_pricing}}),mark:String(detail.name).split(/\s+/).slice(0,2).map(function(part){return part[0]}).join('').toUpperCase()};})};
+          const payload={assets:details.filter(function(detail){const name=String(detail&&detail.name||'').trim();return detail&&detail.asset_id&&name&&!detail.is_deleted&&detail.asset_status==='published'&&!/^(test|asd|fsdf|shubhank|fdf|testing)/i.test(name)}).map(function(detail){const asset=assetsById.get(String(detail.asset_id))||{},org=orgById.get(String(asset.organization_id))||{},ops=oppByAsset.get(String(detail.asset_id))||[];const sport=Array.isArray(asset.sport)?asset.sport.join(', '):String(asset.sport||detail.sport||'Sports');return {id:detail.asset_id,name:String(detail.name).trim(),headline:detail.headline,about:detail.about,sport:sport,organisation:org.name,photo:mediaByAsset.get(String(detail.asset_id))||null,details:detail,athlete:athletesByAsset.get(String(detail.asset_id)),socials:socialsByAsset.get(String(detail.asset_id)),asset:asset,assetType:Number(asset.asset_type_id)||3,opportunities:ops.map(function(op){return {type:op.opportunity_type,name:op.opportunities,customPricing:op.custom_pricing}}),mark:String(detail.name).split(/\s+/).slice(0,2).map(function(part){return part[0]}).join('').toUpperCase()};})};
           return payload;
         })
         .then(function(payload){
@@ -364,9 +420,15 @@
           if(live.content.length)assets.content=live.content;
           if(live.other.length)assets.other=live.other;
           const preferred=['Ashutosh Sharma','Harpreet Brar','Jitesh Sharma','Prasidh Krishna','Mohammed Shami','Rahul Chahar'];
-          const liveByName=new Map(live.cricket.map(function(item){return [item.name.toLowerCase(),item]}));
+          const liveByName=new Map(live.cricket.map(item=>[item.name.toLowerCase(),item]));
+          const publishedByName=new Map(Object.values(live).flat().map(item=>[item.name.toLowerCase(),item]));
+          for(const featured of featuredPicks){
+            const saved=publishedByName.get(featured.name.toLowerCase());
+            if(saved)Object.assign(featured,{details:saved.details,athlete:saved.athlete,socials:saved.socials});
+          }
           const ordered=preferred.map(function(name){return liveByName.get(name.toLowerCase())}).filter(Boolean);
-          assets.cricket=featuredMen.concat(ordered).concat(live.cricket.filter(function(item){return !preferred.some(function(name){return item.name.toLowerCase()===name.toLowerCase()})}));
+          const excluded=new Set([...featuredMen,...ordered].map(item=>item.name.toLowerCase()));
+          assets.cricket=[...ordered,...live.cricket.filter(item=>!excluded.has(item.name.toLowerCase()))];
           const aslam=live.kabaddi.find(item=>item.name==='Aslam Inamdar');
           const csk=live.other.find(item=>item.name==='Chennai Super Kings');
           assets.content=[
@@ -467,30 +529,83 @@
   .modal-pic .close{z-index:5}
   .modal-card{overscroll-behavior:contain}
   .modal-body{padding:22px!important}.modal-body h2{font-size:26px!important}.desc{font-size:13px!important;line-height:1.55!important}
-  .facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:16px 0!important}.fact{min-height:58px!important;max-height:130px!important;overflow:hidden!important}.fact b{display:block;max-height:72px;overflow:hidden}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:16px 0!important}
+  .modal-card .facts:not([hidden]){display:grid}
+  .modal-card [hidden]{display:none!important}
+  .fact{min-height:58px!important}
+  .fact b{display:block;overflow-wrap:anywhere;white-space:pre-line}
+  .fact--long{grid-column:1/-1}
+  .profile-socials{display:flex;flex-wrap:wrap;gap:9px}
+  .catalogue-jump{display:flex;gap:8px;overflow-x:auto;margin:0 0 30px;padding:4px 3px 12px;scrollbar-width:thin}
+  .catalogue-jump a{flex:none;display:block;border:1px solid #dfdfda;border-radius:999px;padding:10px 14px;background:#fff;color:#202124;font-size:13px;font-weight:700}
+  .catalogue-jump a:hover{border-color:var(--red);color:#bf1220}
+  .catalogue-jump a[hidden]{display:none}
+  .shelf-track{scroll-margin-top:110px}
+  .shelf-track .card{min-height:352px!important}
+  .card .actions{display:block;padding-top:0}
+  .card .actions .view-more{min-height:44px;width:100%;padding:0;border:0;color:#b8111e!important;font-size:13px;text-transform:none}
+  .card .view-more:hover{background:#fff2f3;border-radius:8px}
+  :is(.catalogue-jump a,.view-more,.row-arrow,#close):focus-visible{outline:2px solid #b8111e;outline-offset:3px}
+  #modal{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0}
+  #modal[open]{display:grid}
+  #modal::backdrop{background:transparent}
+  @media(prefers-reduced-motion:reduce){
+    html,.shelf-track{scroll-behavior:auto!important}
+    .catalogue-poster,.shelf-track .card{transition:none!important}
+  }
   @media(max-width:720px){.modal{padding:12px!important}.modal-card{width:calc(100vw - 24px)!important;max-height:calc(100vh - 24px)!important}.modal-pic{height:150px!important;min-height:150px!important}.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.modal-body{padding:18px!important}}
 </style><script>
-  (function(){
-    const label=function(key){return String(key||'').replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})};
-    const skip={name:1,about:1,headline:1,id:1,asset_id:1,created_at:1,created_by:1,updated_at:1,updated_by:1,published_at:1,published_by:1,ui_asset_listing_id:1,ui_asset_detail_id:1,is_deleted:1,draft:1,timing:1,is_edited:1,is_flip:1,asset_status:1,other_information:1};
-    window.renderLiveFacts=function(asset){
-      if(!asset.details)return;
-      const facts=document.querySelector('#facts');
-      facts.replaceChildren();
-      for(const [key,value] of Object.entries(asset.details)){
-        if(skip[key]||value==null||value===''||(Array.isArray(value)&&!value.length))continue;
-        if(typeof value==='object'&&!Array.isArray(value))continue;
-        const fact=document.createElement('div');
-        fact.className='fact';
-        const heading=document.createElement('span');
-        heading.textContent=label(key);
-        const detail=document.createElement('b');
-        detail.textContent=Array.isArray(value)?value.join(', '):String(value);
-        fact.append(heading,detail);
-        facts.append(fact);
-      }
-      document.querySelector('#modal-desc').textContent=asset.details.about||asset.sub;
-    };
-  })();
+  const publicProfileFields={
+    age:'Age',gender:'Gender',playing_status:'Playing status',
+    sports_format:'Sports formats',country:'Country',state:'State',city:'City',
+    teams_represented:'Teams represented',exclusivity:'Exclusivity',
+    geographical_span:'Geographical span',audience_age:'Audience age',
+    audience_gender:'Audience gender',audience_class:'Audience class',
+    achievements:'Achievements',highlights:'Highlights',
+    hobbies_and_interests:'Hobbies and interests',
+    other_audience_information:'Audience information',other_information:'Additional information'
+  };
+  function savedProfileText(value){
+    if(Array.isArray(value))return value.map(savedProfileText).filter(Boolean).join(', ');
+    if(typeof value!=='string'&&typeof value!=='number')return '';
+    const text=String(value).trim();
+    return /\bon request\b|^(?:n\/?a|none|null|unknown|not available|ask zupotsu|[-–—]+)$/i.test(text)?'':text;
+  }
+  function renderLiveFacts(asset){
+    const data={...asset.details,...asset.athlete};
+    const description=document.querySelector('#modal-desc');
+    description.textContent=savedProfileText(data.about)||savedProfileText(data.headline);
+    description.hidden=!description.textContent;
+    const facts=document.querySelector('#facts');
+    facts.replaceChildren();
+    for(const [key,label] of Object.entries(publicProfileFields)){
+      const text=savedProfileText(data[key]);
+      if(!text)continue;
+      const fact=document.createElement('div');
+      fact.className=text.length>80?'fact fact--long':'fact';
+      const heading=document.createElement('span');
+      heading.textContent=label;
+      const detail=document.createElement('b');
+      detail.textContent=text;
+      fact.append(heading,detail);
+      facts.append(fact);
+    }
+    facts.hidden=!facts.childElementCount;
+
+    const socials=document.querySelector('#profile-socials');
+    socials.replaceChildren();
+    for(const profile of asset.socials||[]){
+      const platform=savedProfileText(profile.social_media_platform);
+      const url=URL.canParse(profile.url)?new URL(profile.url):null;
+      if(!platform||!url||!['https:','http:'].includes(url.protocol))continue;
+      const link=document.createElement('a');
+      link.href=url.href;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      link.textContent=platform+' ↗';
+      socials.append(link);
+    }
+    socials.hidden=!socials.childElementCount;
+  }
 </script></body>
 </html>
