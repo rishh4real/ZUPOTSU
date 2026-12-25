@@ -146,11 +146,11 @@
         {name:'Vishal Bhardwaj',sport:'Kabaddi',sub:'Indian Kabaddi player · Defender',mark:'VB',tone:'linear-gradient(135deg,#315ca8,#153a75)',tags:['kabaddi','athlete'],photo:'https://www.prokabaddi.com/static-assets/images/players/358.png?v=8.18',identity:'Indian Kabaddi player',age:'29',role:'Defender'}
       ],
       football:[
-        {name:'Sunil Chhetri',sport:'Football',sub:'India’s iconic striker · Captain',mark:'SC',tone:'linear-gradient(135deg,#1554a5,#65c8ef)',tags:['football','athlete'],identity:'Indian footballer',age:'41',role:'Striker'},
-        {name:'Gurpreet Singh Sandhu',sport:'Football',sub:'India’s premier goalkeeper',mark:'GS',tone:'linear-gradient(135deg,#23315c,#e34b4b)',tags:['football','athlete'],identity:'Indian footballer',age:'33',role:'Goalkeeper'},
+        {name:'Sunil Chhetri',photo:'catalogue-sunil.webp',sport:'Football',sub:'India’s iconic striker · Captain',mark:'SC',tone:'linear-gradient(135deg,#1554a5,#65c8ef)',tags:['football','athlete'],identity:'Indian footballer',age:'41',role:'Striker'},
+        {name:'Gurpreet Singh Sandhu',photo:'catalogue-gurpreet.webp',sport:'Football',sub:'India’s premier goalkeeper',mark:'GS',tone:'linear-gradient(135deg,#23315c,#e34b4b)',tags:['football','athlete'],identity:'Indian footballer',age:'33',role:'Goalkeeper'},
         {name:'Lallianzuala Chhangte',sport:'Football',sub:'India international · Winger',mark:'LC',tone:'linear-gradient(135deg,#f0a22c,#125c9b)',tags:['football','athlete','rising'],identity:'Indian footballer',age:'29',role:'Winger'},
-        {name:'Manvir Singh',sport:'Football',sub:'India international · Forward',mark:'MS',tone:'linear-gradient(135deg,#14856b,#f1d54a)',tags:['football','athlete'],identity:'Indian footballer',age:'30',role:'Forward'},
-        {name:'Anirudh Thapa',sport:'Football',sub:'India international · Midfielder',mark:'AT',tone:'linear-gradient(135deg,#6a42a5,#e94d65)',tags:['football','athlete'],identity:'Indian footballer',age:'28',role:'Midfielder'}
+        {name:'Manvir Singh',photo:'catalogue-manvir.webp',sport:'Football',sub:'India international · Forward',mark:'MS',tone:'linear-gradient(135deg,#14856b,#f1d54a)',tags:['football','athlete'],identity:'Indian footballer',age:'30',role:'Forward'},
+        {name:'Anirudh Thapa',photo:'catalogue-anirudh.webp',sport:'Football',sub:'India international · Midfielder',mark:'AT',tone:'linear-gradient(135deg,#6a42a5,#e94d65)',tags:['football','athlete'],identity:'Indian footballer',age:'28',role:'Midfielder'}
       ],
       women:[],
       other:[],
@@ -186,7 +186,7 @@
       return '<article class="card" data-type="'+type+'" data-index="'+index+'" data-tags="'+asset.tags.join(' ')+'" data-search="'+search+'">'+
         (content?'':'<button class="compare-toggle" type="button" aria-label="Compare '+asset.name+'">+</button>')+
         '<div class="meta"><span>'+asset.sport+'</span><span>'+(content?'Opportunity':'Athlete')+'</span></div>'+
-        '<div class="'+(content?'content-visual':'portrait')+'">'+visual(asset,type==='cricket'&&index<2)+'</div>'+
+        '<div class="'+(content?'content-visual':'portrait')+'">'+visual(asset,(type==='cricket'||type==='football')&&index<2)+'</div>'+
         '<div class="copy"><h3>'+asset.name+'</h3><p>'+asset.sub+'</p></div>'+
         '<div class="actions"><button class="view-more" type="button" aria-label="View '+asset.name+' profile">View profile <span aria-hidden="true">↗</span></button></div></article>';
     }
@@ -416,7 +416,7 @@
         readTable('Asset','id,sport,organization_id,asset_type_id'),
         readTable('Opportunities','asset_id,opportunity_type,opportunities'),
         readTable('Organization','id,name'),
-        readTable('AssetMedia','asset_id,media_url,is_primary',{is_deleted:'not.is.true',media_url:'not.is.null'}),
+        readTable('AssetMedia','asset_id,media_url,is_primary',{is_deleted:'not.is.true',media_url:'not.is.null',media_type:'eq.image'}),
         readOptional('Athlete','asset_id,age,gender,playing_status,geographical_span,country,state,city,achievements,highlights,teams_represented,hobbies_and_interests,is_deleted'),
         readOptional('AssetSocialMediaStats','asset_id,social_media_platform,url,is_deleted')
       ])
@@ -473,7 +473,14 @@
           });
           if(live.cricket.length)assets.cricket=live.cricket;
           if(live.women.length)assets.women=live.women;
-          if(live.football.length)assets.football=live.football;
+          if(live.football.length){
+            const localPhotos=new Map(assets.football.map(item=>[item.name.toLowerCase(),item.photo]));
+            localPhotos.set('gurpreet sandhu',localPhotos.get('gurpreet singh sandhu'));
+            for(const item of live.football){
+              item.photo=localPhotos.get(item.name.toLowerCase())||item.photo;
+            }
+            assets.football=live.football;
+          }
           if(live.kabaddi.length)assets.kabaddi=live.kabaddi;
           if(live.content.length)assets.content=live.content;
           if(live.other.length)assets.other=live.other;
@@ -589,13 +596,15 @@
   }
   .modal{overflow-y:auto!important;padding:24px!important;align-items:center!important}
   .modal-card{width:min(680px,calc(100vw - 48px))!important;max-height:calc(100vh - 48px)!important;overflow-y:auto!important;border-radius:16px!important}
-  .modal-pic{height:190px!important;min-height:190px!important}
+  .modal-pic{height:clamp(200px,37dvh,310px)!important;min-height:0!important}
   .profile-open{overflow:hidden}
   .modal-pic img{position:absolute;inset:0;display:block;width:100%;height:100%;padding:8px;object-fit:contain!important;object-position:center!important}
   .card .portrait,.card .content-visual,.modal-pic{background:#fff!important}
   .card .portrait::after{content:none}
   .card .portrait img,.card .content-visual img{position:absolute;inset:0;width:100%;height:100%}
-  .card .portrait img{transform:scale(1.12)!important;filter:none}
+  .card .portrait{height:clamp(270px,19vw,325px)!important;min-height:0!important;margin-inline:8px!important}
+  .card .portrait img{filter:none}
+  .card .portrait:not(:has(img))::before{display:none}
   .modal-pic .close{z-index:5}
   .modal-card{overscroll-behavior:contain}
   .modal-body{padding:22px!important}.modal-body h2{font-size:26px!important}.desc{font-size:13px!important;line-height:1.55!important}
@@ -612,10 +621,11 @@
   .catalogue-jump a[hidden]{display:none}
   .row-arrow:disabled{opacity:.35;cursor:default;pointer-events:none;box-shadow:none}
   .shelf-track{scroll-margin-top:110px}
-  .shelf-track .card{min-height:352px!important}
+  .shelf-track .card{flex-basis:clamp(280px,21vw,332px)!important;min-height:0!important}
   @media(max-width:720px){
     .shelf-track{scroll-padding-inline:8px}
-    .shelf-track .card{flex-basis:clamp(210px,70vw,264px)!important}
+    .card .portrait{height:clamp(225px,68vw,275px)!important}
+    .shelf-track .card{flex-basis:clamp(240px,82vw,312px)!important}
   }
   .card .actions{display:block;padding-top:0}
   .card .actions .view-more{min-height:44px;width:100%;padding:0;border:0;color:#b8111e!important;font-size:13px;text-transform:none}
@@ -628,7 +638,7 @@
     html,.shelf-track{scroll-behavior:auto!important}
     .catalogue-poster,.shelf-track .card{transition:none!important}
   }
-  @media(max-width:720px){.modal{padding:12px!important}.modal-card{width:calc(100vw - 24px)!important;max-height:calc(100vh - 24px)!important}.modal-pic{height:150px!important;min-height:150px!important}.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.modal-body{padding:18px!important}}
+  @media(max-width:720px){.modal{padding:12px!important}.modal-card{width:calc(100vw - 24px)!important;max-height:calc(100vh - 24px)!important}.modal-pic{height:min(52vw,32dvh)!important}.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.modal-body{padding:18px!important}}
 </style><script>
   const publicProfileFields={
     age:'Age',gender:'Gender',playing_status:'Playing status',
