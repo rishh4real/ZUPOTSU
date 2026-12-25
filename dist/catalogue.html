@@ -592,7 +592,10 @@
   .modal-pic{height:190px!important;min-height:190px!important}
   .profile-open{overflow:hidden}
   .modal-pic img{position:absolute;inset:0;display:block;width:100%;height:100%;padding:8px;object-fit:contain!important;object-position:center!important}
+  .card .portrait,.card .content-visual,.modal-pic{background:#fff!important}
+  .card .portrait::after{content:none}
   .card .portrait img,.card .content-visual img{position:absolute;inset:0;width:100%;height:100%}
+  .card .portrait img{transform:scale(1.12)!important;filter:none}
   .modal-pic .close{z-index:5}
   .modal-card{overscroll-behavior:contain}
   .modal-body{padding:22px!important}.modal-body h2{font-size:26px!important}.desc{font-size:13px!important;line-height:1.55!important}
