@@ -1,3 +1,18 @@
+.zp-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(calc(-100% - 12px));
+  border: 2px solid #17181a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #17181a !important;
+  font: 700 14px/1.25 system-ui, sans-serif;
+}
+.zp-skip:focus { transform: none; }
+#main-content { scroll-margin-top: 76px; }
 .zp-header {
   position: sticky;
   top: 0;

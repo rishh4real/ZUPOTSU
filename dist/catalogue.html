@@ -59,7 +59,8 @@
   @media(max-width:480px){.shelf-track{grid-template-columns:1fr!important}}
 </style>
 <body>
-  <header class="zp-header">
+  <a class="zp-skip" href="#main-content">Skip to content</a>
+<header class="zp-header">
   <a class="zp-logo" href="index.html"><img src="nav-zupotsu.webp" alt="Zupotsu" width="106" height="46"></a>
   <button class="zp-menu" type="button" aria-label="Menu" aria-controls="site-links" aria-expanded="false" hidden>
     <span aria-hidden="true"></span>
@@ -80,7 +81,7 @@
   <section class="catalogue-hero"><div class="catalogue-poster-carousel" aria-label="Featured sports opportunities"><img class="catalogue-poster is-active" src="home-sport-slide-01.webp" alt="Engage with the best in cricket"><img class="catalogue-poster" src="home-sport-slide-02.webp" alt="India's golf revolution"><img class="catalogue-poster" src="home-sport-slide-03.webp" alt="A new game, new possibilities"><img class="catalogue-poster" src="home-sport-slide-04.webp" alt="Beyond the net"><img class="catalogue-poster" src="home-sport-slide-05.webp" alt="The world's game, your opportunity"><button class="catalogue-poster-arrow prev" type="button" aria-label="Previous poster">‹</button><button class="catalogue-poster-arrow next" type="button" aria-label="Next poster">›</button></div></section>
   <section class="tools"><button class="filter" id="filter-toggle">Filters +</button><div class="right"><input class="search" id="search" type="search" placeholder="Try “youth fan campaign”"><select id="sort"><option value="featured">Sort: featured</option><option value="name">Sort: A–Z</option><option value="sport">Sort: sport</option></select><button class="reset" id="reset">× Reset</button></div></section>
   <div class="filter-backdrop" id="filter-backdrop"></div><section class="filters" id="filters" aria-label="Catalogue filters"><button class="filter-close" id="filter-close" aria-label="Close filters">×</button><h3>Refine your search</h3><p>Find opportunities by sport, asset type and campaign direction.</p><div class="filter-group"><strong>Asset type</strong><button class="chip active" data-filter="all">All opportunities</button><button class="chip" data-filter="athlete">Athletes</button><button class="chip" data-filter="content">Content</button></div><div class="filter-group"><strong>Sport</strong><button class="chip" data-filter="cricket">Cricket</button><button class="chip" data-filter="football">Football</button><button class="chip" data-filter="kabaddi">Kabaddi</button></div><div class="filter-group"><strong>Campaign fit</strong><button class="chip" data-filter="fan">Fan engagement</button><button class="chip" data-filter="digital">Digital storytelling</button><button class="chip" data-filter="rising">Rising talent</button></div></section>
-  <main>
+  <main id="main-content" tabindex="-1">
     <nav class="catalogue-jump" aria-label="Browse catalogue sections">
       <a href="#cricket-row">Men’s cricket</a>
       <a href="#women-row">Women’s cricket</a>
