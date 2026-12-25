@@ -1,0 +1,28 @@
+.zp-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  min-height: 70px;
+  padding: 8px clamp(16px, 4vw, 66px);
+  background: #fff;
+  border-bottom: 1px solid #ecece8;
+  color: #17181a;
+  font: 800 12px/1.25 system-ui, sans-serif;
+}
+.zp-header a { color: inherit; text-decoration: none; }
+.zp-logo { line-height: 0; }
+.zp-logo img, .zp-ai img { object-fit: contain; display: block; }
+.zp-links { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); margin-left: auto; }
+.zp-links a { padding: 10px 0; border-bottom: 2px solid transparent; }
+.zp-header a:hover, .zp-header a[aria-current="page"] { color: #e20b18; }
+.zp-links a[aria-current="page"] { border-color: #e20b18; }
+.zp-ai { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #e20b18; white-space: nowrap; }
+@media (max-width: 590px) {
+  .zp-header { flex-wrap: wrap; gap: 4px 12px; }
+  .zp-ai { margin-left: auto; }
+  .zp-links { order: 1; width: 100%; justify-content: space-between; gap: 6px; margin: 0; }
+  .zp-links a { padding: 7px 0; }
+}

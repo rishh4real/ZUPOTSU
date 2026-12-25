@@ -228,14 +228,23 @@
       @media (max-width:650px) { .nav { height:68px; }.nav-links { display:none; }.nav-actions { margin-left:auto; }.nav-ai { min-height:38px; padding:0 10px; font-size:9px; }.nav-contact { display:none; }.quick-actions { bottom:26px; gap:9px; }.quick-action,.quick-action.ai { width:50px; min-width:50px; height:50px; }.quick-action svg,.quick-action.ai img { width:29px; height:29px; } }
       @media (max-width:650px) { .footer-qr img { width:98px; height:98px; } }
     </style>
-  </head>
+  <link rel="stylesheet" href="site-nav.css">
+</head>
   <body>
+<header class="zp-header">
+  <a class="zp-logo" href="index.html"><img src="nav-zupotsu.webp" alt="Zupotsu" width="106" height="46"></a>
+  <nav class="zp-links" aria-label="Primary navigation">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="team.html">Team</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a class="zp-ai" href="ai.html"><img src="nav-ai.webp" alt="" width="24" height="24">Zupotsu AI</a>
+</header>
     <main>
-      <nav class="nav is-brand-hero" aria-label="Primary navigation">
-        <a class="brand" href="#home" aria-label="Zupotsu home"><img class="brand-logo" src="zupotsu-navbar-transparent.png" alt="Zupotsu" /></a>
-        <div class="nav-links nav-right"><a class="active" aria-current="page" href="#home">Home</a><a href="team.html">Team</a><a href="catalogue.html">Catalogue</a><a href="faq.html">FAQ</a></div><div class="nav-actions"><a class="nav-ai" href="ai.html"><img src="zupotsu-ai-logo.png" alt="" /> Zupotsu AI</a><a class="nav-contact" href="#contact">Get in touch <b>↗</b></a></div>
-      </nav>
       <section class="hero" id="home">
+        <div class="hero-carousel" aria-label="Zupotsu sports highlights"><img class="hero-slide is-active" src="home-hero-victory-01.webp" alt="Pickleball team celebrating with their trophy"><img class="hero-slide" src="home-hero-victory-02.webp" alt="Sports team celebrating at Super Champs"><div class="hero-carousel-controls"><button type="button" class="hero-arrow" data-direction="prev" aria-label="Previous slide">←</button><button type="button" class="hero-arrow" data-direction="next" aria-label="Next slide">→</button></div><div class="hero-dots" aria-label="Choose hero slide"><button class="is-active" type="button" aria-label="Show slide 1"></button><button type="button" aria-label="Show slide 2"></button></div></div><div class="hero-overlay-copy"><h1>Find your next <span class="hero-winning">winning</span> <span class="hero-partnership">partnership.</span></h1><p>Discover sports opportunities that move brands and people.</p></div>
         <div class="hero-left">
           <div class="hero-grid hero-statement"><h1><span>The future of</span><strong>sports marketing</strong></h1><p>Sell your marketing asset anywhere<br />Buy any relevant sports opportunity</p><a class="hero-whatsapp" href="https://wa.me/?text=Hi%20Zupotsu%2C%20I%27d%20like%20to%20connect." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.7 19l-1.4 5 5.1-1.34A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.54-5.55-1.55l-.4-.24-3.02.8.81-2.95-.26-.42A10.22 10.22 0 1 1 16 26.2Zm5.6-7.62c-.3-.16-1.75-.86-2.02-.96-.27-.1-.47-.16-.67.16-.2.3-.76.96-.94 1.16-.17.2-.35.22-.65.08a8.16 8.16 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.08c-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.13-.27-.2-.57-.35Z"/></svg><span>Connect via WhatsApp</span><b>↗</b></a></div>
         </div>
@@ -266,61 +275,6 @@
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('show')}),{threshold:.15});
       document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
       const hero=document.querySelector('.hero');
-      const nav=document.querySelector('.nav');
-      const navMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
-      const navAbort=new AbortController();
-      let previousScrollY=Math.max(window.scrollY,0);
-      let upwardDistance=0;
-      let heroHasPassed=false;
-      let navFrame=0;
-      const setNavState=({initial=false}={})=>{
-        const currentScrollY=Math.max(window.scrollY,0);
-        heroHasPassed=hero.getBoundingClientRect().bottom<=nav.offsetHeight;
-        if(!heroHasPassed){
-          upwardDistance=0;
-          nav.classList.remove('nav-past-hero','nav-hidden','nav-revealed','is-scrolled');
-          nav.classList.add('nav-at-top');
-          previousScrollY=currentScrollY;
-          return;
-        }
-        nav.classList.remove('nav-at-top');
-        nav.classList.add('nav-past-hero','is-scrolled');
-        const maxScrollY=Math.max(document.documentElement.scrollHeight-window.innerHeight,0);
-        if(!initial&&currentScrollY>=maxScrollY-2){
-          upwardDistance=0;
-          nav.classList.remove('nav-revealed');
-          nav.classList.add('nav-hidden');
-          previousScrollY=currentScrollY;
-          return;
-        }
-        if(initial||navMotion.matches){
-          nav.classList.remove('nav-hidden');
-          nav.classList.add('nav-revealed');
-          upwardDistance=0;
-        }else if(currentScrollY>previousScrollY){
-          upwardDistance=0;
-          nav.classList.remove('nav-revealed');
-          nav.classList.add('nav-hidden');
-        }else if(currentScrollY<previousScrollY){
-          upwardDistance+=previousScrollY-currentScrollY;
-          if(upwardDistance>=32){
-            nav.classList.remove('nav-hidden');
-            nav.classList.add('nav-revealed');
-          }
-        }
-        previousScrollY=currentScrollY;
-      };
-      const queueNavUpdate=()=>{
-        if(navFrame)return;
-        navFrame=requestAnimationFrame(()=>{navFrame=0;setNavState()});
-      };
-      const heroObserver=new IntersectionObserver(queueNavUpdate,{threshold:[0,1]});
-      heroObserver.observe(hero);
-      window.addEventListener('scroll',queueNavUpdate,{passive:true,signal:navAbort.signal});
-      window.addEventListener('resize',queueNavUpdate,{passive:true,signal:navAbort.signal});
-      navMotion.addEventListener('change',queueNavUpdate,{signal:navAbort.signal});
-      window.addEventListener('pagehide',()=>{navAbort.abort();heroObserver.disconnect();cancelAnimationFrame(navFrame)},{once:true});
-      setNavState({initial:true});
       const canUseHeroParallax=window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches;
       if(canUseHeroParallax){
         let pointerFrame;
@@ -376,8 +330,6 @@
         stage.addEventListener('mouseleave',restartTestimonials);
         setTestimonial(0);restartTestimonials();
       }
-      const navItems=document.querySelectorAll('.nav-links a');
-      navItems.forEach(item=>item.addEventListener('click',()=>{navItems.forEach(link=>{link.classList.remove('active');link.removeAttribute('aria-current')});item.classList.add('active');item.setAttribute('aria-current','page')}));
     </script>
     <style>
       /* Client palette: Zupotsu red and white only. */
@@ -395,5 +347,43 @@
       /* Match the FAQ page navigation: black links, red only for the active page. */
       .nav .nav-links a{color:#111!important}.nav .nav-links a.active,.nav .nav-links a:hover{color:#e20b18!important}
     </style>
+    <style>
+      /* Victory image hero with a soft Apple-style grain and dark edge falloff. */
+      .hero{display:block!important;min-height:calc(100svh - 70px)!important;padding:0!important;background:#120607 url('home-hero-victory.webp') center/cover no-repeat!important;isolation:isolate;overflow:hidden}
+      .hero::before{display:block!important;content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,4,5,.86) 0%,rgba(7,4,5,.5) 20%,rgba(7,4,5,.08) 48%,rgba(7,4,5,.28) 72%,rgba(7,4,5,.82) 100%),linear-gradient(0deg,rgba(6,3,4,.7),transparent 46%,rgba(6,3,4,.18));animation:none!important}
+      .hero::after{display:block!important;content:"";position:absolute;inset:-20%;z-index:2;pointer-events:none;opacity:.25;mix-blend-mode:soft-light;background-image:radial-gradient(rgba(255,255,255,.5) .6px,transparent .8px),radial-gradient(rgba(0,0,0,.7) .7px,transparent .9px);background-position:0 0,11px 13px;background-size:17px 17px,23px 23px;transform:rotate(.01deg)}
+      .hero::before,.hero::after{display:none!important}.hero-carousel::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,4,5,.86) 0%,rgba(7,4,5,.5) 20%,rgba(7,4,5,.08) 48%,rgba(7,4,5,.28) 72%,rgba(7,4,5,.82) 100%),linear-gradient(0deg,rgba(6,3,4,.7),transparent 46%,rgba(6,3,4,.18));pointer-events:none}.hero-carousel::after{content:"";position:absolute;inset:-20%;z-index:2;pointer-events:none;opacity:.25;mix-blend-mode:soft-light;background-image:radial-gradient(rgba(255,255,255,.5) .6px,transparent .8px),radial-gradient(rgba(0,0,0,.7) .7px,transparent .9px);background-position:0 0,11px 13px;background-size:17px 17px,23px 23px}
+      .hero-left{min-height:calc(100svh - 70px);display:flex;align-items:center;padding:clamp(50px,8vw,130px) clamp(30px,8vw,145px);background:transparent!important}
+      .hero-statement h1,.hero-statement h1 span,.hero-statement h1 strong{color:#fff!important;text-shadow:0 3px 22px rgba(0,0,0,.32)}.hero-statement p{color:rgba(255,255,255,.9)!important}.hero-whatsapp{border-color:#fff;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.3)}.hero-whatsapp svg{fill:#25d366}.hero-whatsapp b{color:#fff}
+      .hero-right{position:absolute;right:clamp(22px,5vw,80px);bottom:clamp(28px,5vw,72px);z-index:1;width:min(48%,650px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;background:transparent!important}
+      .hero-card{min-height:clamp(180px,23vw,300px);padding:20px 15px;border:1px solid rgba(255,255,255,.3);border-radius:18px;background:rgba(8,7,8,.43)!important;color:#fff!important;box-shadow:0 14px 30px rgba(0,0,0,.18);backdrop-filter:blur(8px);align-items:center}.hero-icon{width:48px;height:48px;margin-bottom:22px;background:rgba(226,11,24,.9);color:#fff;box-shadow:none;font-size:23px}.hero-card h2,.hero-card p{color:#fff!important}.hero-card p{margin-top:17px;font-size:13px}
+      @media(max-width:980px){.hero-left{min-height:calc(100svh - 70px)}.hero-right{width:58%;right:24px}.hero-card{min-height:190px}}
+      @media(max-width:650px){.hero{min-height:auto!important;background-position:center top!important}.hero-left{min-height:78svh;padding:120px 24px 52px;align-items:flex-end}.hero-right{position:relative;right:auto;bottom:auto;width:auto;grid-template-columns:1fr;padding:14px 18px 22px;gap:10px}.hero-card{min-height:145px;align-items:flex-start;text-align:left;padding:20px}.hero-icon{margin-bottom:14px}.hero-card p{max-width:330px;margin:10px 0 0}}
+      /* Image-only hero: keep the artwork and treatment, remove all hero copy/cards. */
+      .hero-left,.hero-right{display:none!important}
+      /* Transparent navbar while the Home hero is visible. */
+      .nav.is-brand-hero:not(.nav-past-hero){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+      .nav.is-brand-hero:not(.nav-past-hero) .nav-links a{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+      .nav.is-brand-hero:not(.nav-past-hero) .nav-links a.active,.nav.is-brand-hero:not(.nav-past-hero) .nav-links a:hover{color:#ff6872!important}
+      .nav.is-brand-hero:not(.nav-past-hero) .nav-ai{border-color:rgba(255,255,255,.78)!important;color:#fff!important;background:rgba(0,0,0,.12)!important}
+      .nav.is-brand-hero:not(.nav-past-hero) .nav-contact{background:#e20b18!important;color:#fff!important}
+      /* Two-image hero carousel: cropped slightly higher to reduce the red lower fade. */
+      .hero{background:#120607!important}
+      .hero{min-height:100svh!important}
+      .hero-carousel{position:absolute;inset:0;z-index:0;overflow:hidden;background:#120607}
+      .hero-slide{position:absolute;inset:-3% 0 0;width:100%;height:106%;object-fit:cover;object-position:center 34%;opacity:0;transform:scale(1.02);transition:opacity .65s ease,transform 4s ease}
+      .hero-slide.is-active{opacity:1;transform:scale(1)}
+      .hero-carousel-controls{position:absolute;z-index:3;inset:50% clamp(18px,3vw,48px) auto;display:flex;justify-content:space-between;gap:8px;transform:translateY(-50%)}
+      .hero-arrow{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:400 24px/1 "DM Sans",sans-serif;backdrop-filter:blur(6px);transition:background .2s ease,transform .2s ease}
+      .hero-arrow:hover{background:#e20b18;transform:scale(1.06)}
+      .hero-dots{position:absolute;z-index:3;left:clamp(18px,3vw,48px);bottom:clamp(22px,4vw,50px);display:flex;gap:7px}.hero-dots button{width:8px;height:8px;padding:0;border:1px solid #fff;border-radius:50%;background:transparent;cursor:pointer}.hero-dots button.is-active{background:#e20b18;border-color:#e20b18}
+      @media(max-width:650px){.hero-slide{object-position:center 30%}.hero-carousel-controls{top:50%;inset-inline:14px}.hero-dots{bottom:30px}}
+      .hero-overlay-copy{position:absolute;z-index:4;left:clamp(28px,5vw,80px);bottom:clamp(46px,8vw,105px);max-width:min(720px,70vw);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.45)}.hero-overlay-copy h1{margin:0;font:700 clamp(34px,5vw,78px)/.92 Manrope,sans-serif;letter-spacing:-.075em}.hero-overlay-copy h1 span{display:inline;color:#fff}.hero-overlay-copy h1 .hero-partnership{color:#e20b18}.hero-overlay-copy p{margin:18px 0 0;color:rgba(255,255,255,.88);font-size:clamp(14px,1.25vw,19px)}.hero-overlay-copy a{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 19px;background:#fff;color:#111;text-shadow:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:background .2s ease,color .2s ease}.hero-overlay-copy a:hover{background:#e20b18;color:#fff}.hero-overlay-copy a b{font-size:15px}.hero-dots{bottom:clamp(28px,4vw,50px)}@media(max-width:650px){.hero-overlay-copy{left:24px;bottom:50px;max-width:calc(100% - 48px)}.hero-overlay-copy h1{font-size:clamp(34px,10vw,56px)}.hero-overlay-copy p{line-height:1.4}.hero-overlay-copy a{margin-top:18px}}
+      .nav-ai{position:relative;overflow:visible}.nav-ai::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,255,255,.55);border-radius:inherit;opacity:0;animation:aiHighlight 2.8s ease-out infinite;pointer-events:none}@keyframes aiHighlight{0%,55%{opacity:0;transform:scale(.94)}65%{opacity:.9}100%{opacity:0;transform:scale(1.1)}}
+      .hero-dots{display:none!important}.hero-overlay-copy{transform:translateY(50%)}
+    </style>
+  <script>
+    (()=>{const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('.hero-dots button')],controls=[...document.querySelectorAll('.hero-arrow')];if(slides.length<2)return;let index=0,timer;const show=next=>{index=(next+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));dots.forEach((dot,i)=>dot.classList.toggle('is-active',i===index))};const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(index+1),3000)};controls.forEach(button=>button.addEventListener('click',()=>{show(index+(button.dataset.direction==='next'?1:-1));restart()}));dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart()}));document.querySelector('.hero-carousel')?.addEventListener('mouseenter',()=>clearInterval(timer));document.querySelector('.hero-carousel')?.addEventListener('mouseleave',restart);restart()})();
+  </script>
   </body>
 </html>
