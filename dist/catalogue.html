@@ -242,7 +242,27 @@
     });
   </script>
   <script>
-    document.querySelectorAll('.shelf-track-wrap').forEach(function(wrap){const track=wrap.querySelector('.shelf-track');wrap.querySelector('.row-arrow.prev')?.addEventListener('click',function(){track.scrollBy({left:-Math.max(280,track.clientWidth*.72),behavior:'smooth'})});wrap.querySelector('.row-arrow.next')?.addEventListener('click',function(){track.scrollBy({left:Math.max(280,track.clientWidth*.72),behavior:'smooth'})})});
+    document.querySelectorAll('.shelf-track-wrap').forEach(wrap=>{
+      const track=wrap.querySelector('.shelf-track');
+      const prev=wrap.querySelector('.prev'), next=wrap.querySelector('.next');
+      const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+      function updateArrows(){
+        prev.disabled=track.scrollLeft<=1;
+        next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-1;
+      }
+      function scroll(direction){
+        track.scrollBy({
+          left:direction*Math.max(220,track.clientWidth*.72),
+          behavior:motion.matches?'instant':'smooth'
+        });
+      }
+      prev.addEventListener('click',()=>scroll(-1));
+      next.addEventListener('click',()=>scroll(1));
+      track.addEventListener('scroll',updateArrows,{passive:true});
+      new ResizeObserver(updateArrows).observe(track);
+      new MutationObserver(updateArrows).observe(track,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+      updateArrows();
+    });
   </script>
   <script>
     (function(){
@@ -470,13 +490,16 @@
       const carousel=document.querySelector('.catalogue-poster-carousel');
       const slides=Array.from(carousel.querySelectorAll('.catalogue-poster'));
       let index=0, timer, touchStart;
+      const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
       function show(nextIndex){
         index=(nextIndex+slides.length)%slides.length;
         slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
       }
       function restart(){
         clearInterval(timer);
-        timer=setInterval(()=>show(index+1),3000);
+        if(!motion.matches&&!document.hidden&&!carousel.matches(':hover,:focus-within')){
+          timer=setInterval(()=>show(index+1),4500);
+        }
       }
       function step(direction){
         show(index+direction);
@@ -495,6 +518,12 @@
         if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);
       },{passive:true});
       carousel.addEventListener('touchcancel',()=>{touchStart=null;});
+      carousel.addEventListener('mouseenter',restart);
+      carousel.addEventListener('mouseleave',restart);
+      carousel.addEventListener('focusin',restart);
+      carousel.addEventListener('focusout',()=>requestAnimationFrame(restart));
+      motion.addEventListener('change',restart);
+      document.addEventListener('visibilitychange',restart);
       restart();
     })();
   </script>
@@ -540,6 +569,7 @@
   .catalogue-jump a{flex:none;display:block;border:1px solid #dfdfda;border-radius:999px;padding:10px 14px;background:#fff;color:#202124;font-size:13px;font-weight:700}
   .catalogue-jump a:hover{border-color:var(--red);color:#bf1220}
   .catalogue-jump a[hidden]{display:none}
+  .row-arrow:disabled{opacity:.35;cursor:default;pointer-events:none;box-shadow:none}
   .shelf-track{scroll-margin-top:110px}
   .shelf-track .card{min-height:352px!important}
   .card .actions{display:block;padding-top:0}
