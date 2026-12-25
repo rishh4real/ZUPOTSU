@@ -399,14 +399,24 @@
       };
       const supabaseUrl='https://qhxoakguioozwhjexggq.supabase.co';
       const supabaseKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoeG9ha2d1aW9vendoamV4Z2dxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0ODEyNjEsImV4cCI6MjA5MjA1NzI2MX0.Ff-lJYLmehvA1BIFnSi-JFvHNpsOOadyJeHL0q9fxks';
-      const readTable=function(table,select){return fetch(supabaseUrl+'/rest/v1/'+table+'?select='+encodeURIComponent(select)+'&limit=1000',{headers:{apikey:supabaseKey,Authorization:'Bearer '+supabaseKey,Accept:'application/json'}}).then(function(response){if(!response.ok)throw new Error('Supabase '+table+' unavailable');return response.json()})};
+      async function readTable(table,select,filters={}){
+        const query=new URLSearchParams({select,limit:'1000',...filters});
+        const response=await fetch(supabaseUrl+'/rest/v1/'+table+'?'+query,{
+          headers:{apikey:supabaseKey,Authorization:'Bearer '+supabaseKey,Accept:'application/json'}
+        });
+        if(!response.ok)throw new Error('Supabase '+table+' unavailable');
+        return response.json();
+      }
       const readOptional=(table,columns)=>readTable(table,columns).catch(error=>{
         console.warn(error.message);
         return [];
       });
       Promise.all([
-        readTable('AssetDetails','*'),readTable('Asset','*'),readTable('Opportunities','*'),
-        readTable('Organization','*'),readTable('AssetMedia','*'),
+        readTable('AssetDetails','asset_id,name,headline,about,sports_format,audience_age,audience_gender,audience_class,other_audience_information,other_information,exclusivity',{asset_status:'eq.published',is_deleted:'not.is.true'}),
+        readTable('Asset','id,sport,organization_id,asset_type_id'),
+        readTable('Opportunities','asset_id,opportunity_type,opportunities'),
+        readTable('Organization','id,name'),
+        readTable('AssetMedia','asset_id,media_url,is_primary',{is_deleted:'not.is.true',media_url:'not.is.null'}),
         readOptional('Athlete','asset_id,age,gender,playing_status,geographical_span,country,state,city,achievements,highlights,teams_represented,hobbies_and_interests,is_deleted'),
         readOptional('AssetSocialMediaStats','asset_id,social_media_platform,url,is_deleted')
       ])
@@ -423,8 +433,35 @@
           const assetsById=new Map(assetRows.map(function(asset){return [String(asset.id),asset]}));
           const orgById=new Map(organisationRows.map(function(org){return [String(org.id),org]}));
           const oppByAsset=new Map();opportunityRows.forEach(function(op){const key=String(op.asset_id);if(!oppByAsset.has(key))oppByAsset.set(key,[]);oppByAsset.get(key).push(op)});
-          const mediaByAsset=new Map();mediaRows.filter(function(item){return item&&!item.is_deleted}).sort(function(a,b){return (b.is_primary?1:0)-(a.is_primary?1:0)}).forEach(function(item){const key=String(item.asset_id||'');const url=item.media_url||item.url||item.image_url||item.public_url;if(key&&url&&!mediaByAsset.has(key))mediaByAsset.set(key,url)});
-          const payload={assets:details.filter(function(detail){const name=String(detail&&detail.name||'').trim();return detail&&detail.asset_id&&name&&!detail.is_deleted&&detail.asset_status==='published'&&!/^(test|asd|fsdf|shubhank|fdf|testing)/i.test(name)}).map(function(detail){const asset=assetsById.get(String(detail.asset_id))||{},org=orgById.get(String(asset.organization_id))||{},ops=oppByAsset.get(String(detail.asset_id))||[];const sport=Array.isArray(asset.sport)?asset.sport.join(', '):String(asset.sport||detail.sport||'Sports');return {id:detail.asset_id,name:String(detail.name).trim(),headline:detail.headline,about:detail.about,sport:sport,organisation:org.name,photo:mediaByAsset.get(String(detail.asset_id))||null,details:detail,athlete:athletesByAsset.get(String(detail.asset_id)),socials:socialsByAsset.get(String(detail.asset_id)),asset:asset,assetType:Number(asset.asset_type_id)||3,opportunities:ops.map(function(op){return {type:op.opportunity_type,name:op.opportunities,customPricing:op.custom_pricing}}),mark:String(detail.name).split(/\s+/).slice(0,2).map(function(part){return part[0]}).join('').toUpperCase()};})};
+          const mediaByAsset=new Map();
+          for(const item of [...mediaRows].sort((a,b)=>Number(!!b.is_primary)-Number(!!a.is_primary))){
+            const key=String(item.asset_id);
+            if(item.asset_id&&item.media_url&&!mediaByAsset.has(key))mediaByAsset.set(key,item.media_url);
+          }
+          const published=details.filter(detail=>{
+            const name=detail.name?.trim();
+            return detail.asset_id&&name&&!/^(test|asd|fsdf|shubhank|fdf|testing)/i.test(name);
+          });
+          const payload={assets:published.map(detail=>{
+            const key=String(detail.asset_id);
+            const asset=assetsById.get(key);
+            const organisation=orgById.get(String(asset?.organization_id));
+            const sport=Array.isArray(asset?.sport)?asset.sport.join(', '):asset?.sport||'Sports';
+            return {
+              id:detail.asset_id,
+              name:detail.name.trim(),
+              headline:detail.headline,
+              about:detail.about,
+              sport,
+              organisation:organisation?.name,
+              photo:mediaByAsset.get(key)||null,
+              details:detail,
+              athlete:athletesByAsset.get(key),
+              socials:socialsByAsset.get(key),
+              assetType:Number(asset?.asset_type_id)||3,
+              opportunities:(oppByAsset.get(key)||[]).map(op=>({type:op.opportunity_type,name:op.opportunities}))
+            };
+          })};
           return payload;
         })
         .then(function(payload){
