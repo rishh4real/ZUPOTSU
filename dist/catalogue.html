@@ -47,6 +47,7 @@
     @media(max-width:820px){.nav .shortlist-link{right:16px;bottom:78px;display:inline-flex;padding:11px 14px;font-size:11px}}
   </style>
 <link rel="stylesheet" href="site-nav.css">
+<link rel="stylesheet" href="catalogue-brief.css">
 </head>
 <style>
   /* Simplified catalogue presentation: show the complete catalogue without extra controls/artwork. */
@@ -81,7 +82,29 @@
     <section class="shelf" data-shelf="content"><div class="shelf-head"><h2>Zupotsu's Picks</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous sports picks">‹</button><div class="shelf-track" id="content-row"></div><button class="row-arrow next" type="button" aria-label="Next sports picks">›</button></div></section>
     <section class="shelf" data-shelf="other"><div class="shelf-head"><h2>More Sports &amp; Opportunities</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous additional sports">‹</button><div class="shelf-track" id="other-row"></div><button class="row-arrow next" type="button" aria-label="Next additional sports">›</button></div></section>
     <p class="empty" id="empty">Nothing matches that search yet. Try another sport or reset your filters.</p>
-    <aside class="help enquiry" id="enquire"><div><div class="eyebrow">Build your shortlist</div><h2>Bring us the brief.</h2><p>Tell us the audience, sport and outcome you need. Your shortlist stays in this browser while we shape the next step.</p></div><form id="enquiry-form"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Work email" required><textarea name="brief" placeholder="For example: I need a youth cricket campaign with digital content and athlete appearances." required></textarea><button type="submit">Send partnership brief →</button><p class="enquiry-status" id="enquiry-status" aria-live="polite"></p></form></aside>
+    <section class="brief-panel" id="enquire" aria-labelledby="brief-heading">
+      <div class="brief-intro">
+        <h2 id="brief-heading">Bring us the brief.</h2>
+        <p>Tell us which sport, audience and campaign outcome you have in mind.</p>
+        <a href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+      <form class="brief-form" id="enquiry-form" aria-describedby="brief-note">
+        <label for="brief-name">Your name
+          <input id="brief-name" name="name" autocomplete="name" placeholder="Full name" required>
+        </label>
+        <label for="brief-email">Work email
+          <input id="brief-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        </label>
+        <label for="brief-message" class="brief-wide">Partnership brief
+          <textarea id="brief-message" name="brief" rows="4" placeholder="Example: A youth cricket campaign with athlete appearances and social content." required></textarea>
+        </label>
+        <div class="brief-submit brief-wide">
+          <button type="submit">Save brief <span aria-hidden="true">→</span></button>
+          <p id="brief-note">Saved in this browser.</p>
+        </div>
+        <p class="brief-status brief-wide" id="enquiry-status" role="status"></p>
+      </form>
+    </section>
   </main>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name"><article class="modal-card" id="modal-card"><div class="modal-pic" id="modal-pic"><button class="close" id="close" aria-label="Close profile">×</button></div><div class="modal-body"><h2 id="modal-name"></h2><div class="type" id="modal-type"></div><p class="desc" id="modal-desc"></p><div class="facts" id="facts"></div><div class="profile-extra" id="profile-extra"></div><p class="ask" id="ask"></p><div class="modal-actions"><a class="insta" id="modal-insta" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="zuai" id="modal-ai" href="ai.html">Ask Zupotsu →</a></div></div></article></div>
   <div class="compare-bar" id="compare-bar" aria-live="polite"><div class="compare-names" id="compare-names">Select up to three profiles to compare.</div><button id="compare-open" type="button">Compare</button><button class="clear-compare" id="compare-clear" type="button">Clear</button></div>
@@ -242,7 +265,27 @@
       function closeCompare(){document.querySelector('#compare-modal').classList.remove('show')}
       document.querySelector('#compare-close').onclick=closeCompare;document.querySelector('#compare-modal').onclick=function(event){if(event.target===this)closeCompare()};
 
-      document.querySelector('#enquiry-form').onsubmit=function(event){event.preventDefault();const form=new FormData(this),saved=shortlist();localStorage.setItem('zupotsu-last-brief',JSON.stringify({name:form.get('name'),email:form.get('email'),brief:form.get('brief'),shortlist:saved,createdAt:new Date().toISOString()}));document.querySelector('#enquiry-status').textContent='Your brief and '+saved.length+' shortlisted profile'+(saved.length===1?'':'s')+' are saved locally. We’ll take it from here.';this.reset()};
+      document.querySelector('#enquiry-form').addEventListener('submit',function(event){
+        event.preventDefault();
+        const form=new FormData(this), status=document.querySelector('#enquiry-status');
+        const draft={
+          name:form.get('name').trim(),
+          email:form.get('email').trim(),
+          brief:form.get('brief').trim(),
+          shortlist:shortlist(),
+          createdAt:new Date().toISOString()
+        };
+        if(!draft.name||!draft.brief){
+          status.textContent='Enter your name and partnership brief before saving.';
+          return;
+        }
+        try{
+          localStorage.setItem('zupotsu-last-brief',JSON.stringify(draft));
+          status.textContent='Brief saved in this browser.';
+        }catch(error){
+          status.textContent='Your browser couldn’t save the brief. Your entries are still in the form.';
+        }
+      });
       document.addEventListener('keydown',function(event){if(event.key==='Escape'){closeFilters();closeCompare()}});
     })();
   </script>

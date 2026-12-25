@@ -1,0 +1,73 @@
+.brief-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 76px);
+  padding: clamp(24px, 4vw, 56px);
+  background: #fff;
+  border: 1px solid #e4e3df;
+  border-radius: 24px;
+  color: #17181a;
+  scroll-margin-top: 126px;
+}
+.brief-intro { padding-block: clamp(6px, 2vw, 28px); }
+.brief-intro h2 {
+  margin: 0;
+  font: 800 clamp(32px, 4vw, 56px)/1.05 "Manrope", sans-serif;
+  letter-spacing: -.06em;
+}
+.brief-intro h2::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin-bottom: 18px;
+  background: #e20b18;
+  border-radius: 4px;
+}
+.brief-intro p { max-width: 32ch; margin: 16px 0 22px; color: #56575a; line-height: 1.6; }
+.brief-intro a { color: #bd101c; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.brief-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 28px);
+  background: #f7f7f5;
+  border: 1px solid #e9e8e4;
+  border-radius: 16px;
+}
+.brief-form label { display: grid; min-width: 0; gap: 7px; font-size: 14px; font-weight: 700; }
+.brief-wide { grid-column: 1 / -1; }
+.brief-form input, .brief-form textarea {
+  width: 100%;
+  border: 1px solid #cccac6;
+  border-radius: 9px;
+  background: #fff;
+  color: #17181a;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.brief-form textarea { resize: vertical; }
+.brief-form :focus-visible, .brief-intro a:focus-visible { outline: 2px solid #bd101c; outline-offset: 3px; }
+.brief-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.brief-submit button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #c81020;
+  color: #fff;
+  font-weight: 750;
+}
+.brief-submit button:hover { background: #a20c19; }
+.brief-submit button span { margin-left: 6px; }
+.brief-submit p, .brief-status { margin: 0; font-size: 13px; color: #56575a; }
+.brief-status:empty { display: none; }
+@media (max-width: 720px) {
+  .brief-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .brief-form { grid-template-columns: 1fr; }
+}
