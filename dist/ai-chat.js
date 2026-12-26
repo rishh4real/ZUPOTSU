@@ -136,6 +136,32 @@ function formatAnswer(text) {
   return blocks.join('');
 }
 
+const followUpFallbacks = {
+  athlete: ['How can I shortlist athletes for my brand?', 'What should I look for in an athlete partnership?', 'Can you help me build an athlete campaign brief?'],
+  activation: ['Can you suggest three fan activation ideas?', 'How can I measure fan engagement?', 'What should I include in a matchday plan?'],
+  sponsorship: ['How can I compare sponsorship opportunities?', 'What should I include in a sponsorship brief?', 'Can you suggest ways to measure sponsorship ROI?'],
+  general: ['Can you help me plan a sports sponsorship?', 'How can I find an athlete who fits my brand?', 'Can you suggest ideas for a fan activation?']
+};
+
+function suggestedQuestions(followUps, index) {
+  const previous = messages.slice(0, index).findLast(turn => turn.role === 'user')?.content || '';
+  const topic = /\bathlet\w*|\bambassadors?\b/i.test(previous) ? 'athlete'
+    : /\bactivations?|\bfan engagement\b|\bmatchday\b/i.test(previous) ? 'activation'
+    : /\bsponsor\w*|\bpartnerships?\b/i.test(previous) ? 'sponsorship' : 'general';
+  const candidates = Array.isArray(followUps) ? followUps : [];
+  const visitorQuestion = /^(?:how (?:can|should|do|could) (?:i|we)\b|what (?:can|should|could) (?:i|we)\b|(?:can|could|would) you\b)/i;
+  const questions = new Map();
+  for (const candidate of [...candidates, ...followUpFallbacks[topic]]) {
+    if (typeof candidate !== 'string') continue;
+    const prompt = candidate.trim();
+    if (prompt.length > 140 || !prompt.endsWith('?') || !visitorQuestion.test(prompt)) continue;
+    const key = prompt.toLowerCase();
+    if (!questions.has(key)) questions.set(key, prompt);
+    if (questions.size === 3) break;
+  }
+  return questions.values();
+}
+
 function renderMessage(turn, index) {
   const message = document.createElement(turn.role === 'assistant' ? 'article' : 'div');
   message.className = 'message message-' + turn.role;
@@ -146,25 +172,34 @@ function renderMessage(turn, index) {
   message.innerHTML = `
     <div class="answer-title"><img class="assistant-mark" src="nav-ai.webp" alt="" width="24" height="24"> Zupotsu AI</div>
     <div class="answer-content">${formatAnswer(cleanAnswer(turn.content))}</div>
-    <div class="answer-actions">
-      <button type="button" data-action="copy">Copy</button>
-      <button type="button" data-action="rethink">Rethink</button>
-      <button type="button" data-action="useful" aria-pressed="false">Useful</button>
-      <button type="button" data-action="unhelpful" aria-pressed="false">Unhelpful</button>
+    <div class="answer-actions" role="group" aria-label="Answer actions">
+      <button type="button" data-action="rethink" aria-label="Rethink" title="Rethink">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2.3 5.7"/></svg>
+      </button>
+      <button type="button" data-action="copy" aria-label="Copy" title="Copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+      </button>
+      <button type="button" data-action="useful" aria-pressed="false" aria-label="Useful" title="Useful">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3Zm0 0 4-7a3 3 0 0 1 3 3v3h4a3 3 0 0 1 3 3.7l-1.5 5a3 3 0 0 1-3 2.3H7"/></svg>
+      </button>
+      <button type="button" data-action="unhelpful" aria-pressed="false" aria-label="Unhelpful" title="Unhelpful">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14V4H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h3Zm0 0 4 7a3 3 0 0 0 3-3v-3h4a3 3 0 0 0 3-3.7l-1.5-5a3 3 0 0 0-3-2.3H7"/></svg>
+      </button>
     </div>`;
   message.dataset.turn = index;
-  if (Array.isArray(turn.followUps) && turn.followUps.length) {
-    const links = document.createElement('div');
-    links.className = 'followups';
-    for (const prompt of turn.followUps.filter(value => typeof value === 'string').slice(0, 3)) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.prompt = prompt;
-      button.textContent = prompt + ' ↗';
-      links.append(button);
-    }
-    message.append(links);
+  const links = document.createElement('div');
+  links.className = 'followups';
+  for (const prompt of suggestedQuestions(turn.followUps, index)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.prompt = prompt;
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    button.append(prompt, arrow);
+    links.append(button);
   }
+  message.append(links);
   return message;
 }
 
@@ -304,7 +339,9 @@ historyList.addEventListener('click', event => {
   const item = event.target.closest('[data-chat-id]');
   if (item) selectChat(chats.find(chat => chat.id === item.dataset.chatId));
 });
-byId('new-chat').addEventListener('click', () => selectChat(null));
+for (const button of document.querySelectorAll('[data-new-chat]')) {
+  button.addEventListener('click', () => selectChat(null));
+}
 window.addEventListener('storage', event => {
   if (event.key !== historyKey) return;
   chats = loadChats();

@@ -27,8 +27,10 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
 .header-link, .back-site { text-decoration: none; color: var(--muted); font-size: 13px; }
 .header-link { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .header-link:hover, .back-site:hover { color: var(--ink); text-decoration: underline; }
-.history-toggle, .starters button, .mode, .icon-button { border: 1px solid var(--border); background: transparent; border-radius: 10px; }
-.history-toggle { min-height: 42px; display: flex; align-items: center; gap: 7px; padding: 0 12px; font-size: 13px; }
+.history-toggle, .new-chat-trigger, .starters button, .mode, .icon-button { border: 1px solid var(--border); background: transparent; border-radius: 10px; }
+.history-toggle, .new-chat-trigger { min-height: 42px; display: flex; align-items: center; gap: 7px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+.new-chat-trigger { background: var(--ink); color: var(--surface); }
+.new-chat-trigger:hover { background: #39393f; }
 .workspace { position: relative; isolation: isolate; min-height: 0; flex: 1; display: flex; flex-direction: column; overflow: clip; }
 .workspace::before,
 .workspace::after {
@@ -117,7 +119,11 @@ textarea::placeholder { color: var(--muted); }
 .answer-content code { border-radius: 4px; background: #f1f1f3; padding: 1px 4px; }
 .answer-actions, .followups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
 .answer-actions button, .followups button, .retry { min-height: 36px; border: 1px solid var(--border); background: transparent; border-radius: 8px; padding: 3px 9px; color: var(--ink); font-size: 12px; }
-.answer-actions button:hover, .followups button:hover, .retry:hover { border-color: #66666f; }
+.answer-actions button { display: grid; place-items: center; width: 40px; min-height: 40px; padding: 0; color: var(--muted); }
+.answer-actions button:is(:hover, [aria-pressed="true"]), .followups button:hover, .retry:hover { border-color: #66666f; }
+.answer-actions button[aria-pressed="true"] { background: #f1f1f3; color: var(--ink); }
+.followups button { display: inline-flex; align-items: center; gap: 6px; text-align: left; }
+.followups button span { flex: none; color: var(--muted); }
 .thinking, .message-error { color: #39393f; }
 .thinking { display: flex; width: fit-content; gap: 11px; align-items: center; padding: 9px 13px; border: 1px solid var(--border); border-radius: 30px; background: var(--surface); font-size: 13px; }
 .thinking-dots { display: flex; gap: 4px; }
@@ -165,15 +171,19 @@ textarea::placeholder { color: var(--muted); }
   .welcome p { margin-block: 13px 17px; }
   .composer { padding: 8px; }
   .composer-options { gap: 4px; }
+  .answer-actions button { width: 44px; min-height: 44px; }
 }
 @media (max-width: 365px) {
   .chat-header { gap: 6px; }
   .chat-header nav { gap: 7px; }
   .header-link, .history-toggle { font-size: 12px; }
-  .history-toggle { gap: 4px; padding-inline: 8px; }
+  .new-chat-trigger span { display: none; }
   .history-toggle svg { width: 16px; height: 16px; }
 }
 @media (max-width: 440px) {
+  .chat-header nav { gap: 6px; }
+  .history-toggle, .new-chat-trigger { gap: 4px; min-width: 42px; justify-content: center; padding-inline: 8px; }
+  .history-toggle span { display: none; }
   .voice-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (prefers-reduced-motion: reduce) {

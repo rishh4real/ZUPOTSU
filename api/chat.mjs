@@ -5,6 +5,8 @@ const json = (res, status, body) => {
   res.end(JSON.stringify(body));
 };
 
+const followUpInstruction = 'End with exactly three short questions that the visitor can ask Zupotsu AI next. Use the visitor’s voice and start each with “How can I”, “What should I”, or “Can you”. Make them relevant to the answer. Put them inside <followups> and </followups>, with one question per line.';
+
 const systemPrompt = (web) => `
 You are Zupotsu AI: a sharp, practical sports-marketing intelligence assistant for brands, sports properties, talent, and agencies.
 
@@ -20,7 +22,7 @@ How to answer:
 - Never invent figures, partnerships, current rosters, availability, news, or sources.
 - Omit source lists, citations, and internal tool references from the answer.
 - When web research is off, do not name sports properties, organisations, rights packages, budgets, audience figures, or partnership availability unless the user supplied them. Use clear categories and say what needs validation.
-- End every answer with exactly three highly relevant next questions inside this hidden handoff format: <followups>\n- Question one\n- Question two\n- Question three\n</followups>. The questions must build on the visitor's specific question and answer; never use generic repeat questions.
+- ${followUpInstruction}
 ${web
   ? '- Web research is available. You must use it for current, numerical, time-sensitive, or claim-heavy questions. Use web findings to inform the answer.'
   : '- Web research is off. Say when a time-sensitive detail needs verification rather than guessing.'}
@@ -28,7 +30,7 @@ ${web
 
 const fallbackPrompt = `
 You are Zupotsu AI, a concise sports-marketing intelligence assistant. Web research is temporarily unavailable. Give a practical, recommendation-first response using only reliable existing knowledge. Clearly flag time-sensitive claims that need verification. Never invent sources, figures, partnerships, availability, or access to private Zupotsu data.
-End every answer with exactly three next questions tailored to the user's specific brief, in this format: <followups>\n- Question one\n- Question two\n- Question three\n</followups>.
+${followUpInstruction}
 `.trim();
 
 const cleanMessages = (messages) => (Array.isArray(messages) ? messages : [])
