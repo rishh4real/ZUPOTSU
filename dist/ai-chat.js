@@ -34,6 +34,9 @@ let pending = null;
 let error = null;
 let attachment = null;
 let statusTimer;
+let voiceDraft = null;
+let voiceRecognition = null;
+let voiceRestart;
 
 function researchBrowserId() {
   try {
@@ -199,8 +202,7 @@ function renderThread() {
 }
 
 function updateComposer() {
-  byId('counter').textContent = question.value.length.toLocaleString() + ' / 4,000';
-  byId('send').disabled = Boolean(pending) || !question.value.trim();
+  byId('send').disabled = Boolean(pending || voiceDraft) || !question.value.trim();
   form.classList.toggle('is-sending', Boolean(pending && pending.id === activeId));
 }
 
@@ -211,6 +213,7 @@ function clearAttachment() {
 }
 
 function selectChat(chat) {
+  cancelVoiceInput();
   activeId = chat?.id || null;
   messages = pending?.id === activeId ? pending.turns : (chat?.messages || []);
   rememberSelection();
@@ -223,7 +226,7 @@ function selectChat(chat) {
 
 async function ask(value, { retry = false, brief = null } = {}) {
   const content = value.trim().slice(0, question.maxLength);
-  if (!content || pending) return;
+  if (!content || pending || voiceDraft) return;
   if (!activeId) {
     activeId = crypto.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
     rememberSelection();
@@ -334,6 +337,7 @@ document.addEventListener('click', async event => {
   const prompt = event.target.closest('[data-prompt]');
   if (prompt) {
     if (pending) return notify('Wait for the current answer to finish.');
+    if (voiceDraft) return notify('Stop recording to use a suggested prompt.');
     question.value = prompt.dataset.prompt;
     updateComposer();
     question.focus();
@@ -382,28 +386,91 @@ byId('file-input').addEventListener('change', async event => {
 });
 
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (Speech) {
-  const mic = byId('mic');
+const mic = byId('mic');
+
+function updateVoiceControl() {
+  const active = Boolean(voiceDraft);
+  const stopping = Boolean(voiceDraft?.stopping);
+  const label = active ? 'Stop recording' : 'Start voice input';
+  mic.classList.toggle('is-recording', active);
+  mic.setAttribute('aria-label', label);
+  mic.title = label;
+  mic.disabled = stopping;
+  mic.querySelector('.voice-mic').toggleAttribute('hidden', active);
+  mic.querySelector('.voice-stop').toggleAttribute('hidden', !active);
+  byId('voice-status').textContent = stopping ? 'Finishing…' : active ? 'Listening…' : '';
+  question.readOnly = active;
+  updateComposer();
+}
+
+function cancelVoiceInput() {
+  clearTimeout(voiceRestart);
+  if (!voiceDraft) return;
+  const recognition = voiceRecognition;
+  voiceRecognition = null;
+  voiceDraft = null;
+  try { recognition?.abort(); } catch {}
+  updateVoiceControl();
+}
+
+function listenForVoice() {
   const recognition = new Speech();
+  voiceRecognition = recognition;
+  recognition.continuous = true;
   recognition.interimResults = true;
-  mic.hidden = false;
-  const showMicState = listening => {
-    mic.setAttribute('aria-pressed', String(listening));
-    mic.setAttribute('aria-label', listening ? 'Stop voice input' : 'Start voice input');
-  };
-  recognition.onstart = () => showMicState(true);
-  recognition.onend = () => showMicState(false);
-  recognition.onerror = () => notify('Voice input could not start.');
   recognition.onresult = event => {
-    question.value = Array.from(event.results, result => result[0].transcript).join(' ').slice(0, question.maxLength);
-    updateComposer();
+    if (voiceRecognition !== recognition) return;
+    const spoken = Array.from(event.results, result => result[0].transcript.trim()).filter(Boolean).join(' ');
+    const separator = spoken && voiceDraft.text && !/\s$/.test(voiceDraft.text) ? ' ' : '';
+    question.value = (voiceDraft.text + separator + spoken).slice(0, question.maxLength);
+    question.scrollTop = question.scrollHeight;
   };
+  recognition.onerror = event => {
+    if (voiceRecognition !== recognition || event.error === 'no-speech') return;
+    cancelVoiceInput();
+    notify(event.error === 'not-allowed' || event.error === 'service-not-allowed'
+      ? 'Allow microphone access to use voice input.'
+      : 'Voice input was interrupted. Tap the microphone to try again.');
+  };
+  recognition.onend = () => {
+    if (voiceRecognition !== recognition) return;
+    voiceRecognition = null;
+    if (voiceDraft.stopping) {
+      cancelVoiceInput();
+      return;
+    }
+    // Some browsers end even continuous recognition after a pause.
+    voiceDraft.text = question.value;
+    voiceRestart = setTimeout(listenForVoice, 350);
+  };
+  try {
+    recognition.start();
+  } catch {
+    voiceRecognition = null;
+    cancelVoiceInput();
+    notify('Voice input could not start. Tap the microphone to try again.');
+  }
+}
+
+if (Speech) {
+  mic.hidden = false;
   mic.addEventListener('click', () => {
+    if (!voiceDraft) {
+      voiceDraft = { text: question.value, stopping: false };
+      updateVoiceControl();
+      listenForVoice();
+      return;
+    }
+    if (!voiceRecognition) return cancelVoiceInput();
+    voiceDraft.stopping = true;
+    updateVoiceControl();
     try {
-      if (mic.getAttribute('aria-pressed') === 'true') recognition.stop();
-      else recognition.start();
-    } catch { notify('Voice input is already starting.'); }
+      voiceRecognition.stop();
+    } catch {
+      cancelVoiceInput();
+    }
   });
+  window.addEventListener('pagehide', cancelVoiceInput);
 }
 
 const sharedPrompt = new URLSearchParams(location.search).get('ask');
