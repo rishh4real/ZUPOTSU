@@ -85,14 +85,32 @@
   </nav>
 </header>
 <script src="site-nav.js?v=3" defer></script>
-  <section class="catalogue-hero"><div class="catalogue-poster-carousel" aria-label="Featured sports opportunities"><img class="catalogue-poster is-active" fetchpriority="high" src="home-sport-slide-01.webp" alt="Engage with the best in cricket"><img class="catalogue-poster" src="home-sport-slide-02.webp" alt="India's golf revolution"><img class="catalogue-poster" src="home-sport-slide-03.webp" alt="A new game, new possibilities"><img class="catalogue-poster" src="home-sport-slide-04.webp" alt="Beyond the net"><img class="catalogue-poster" src="home-sport-slide-05.webp" alt="The world's game, your opportunity"><button class="catalogue-poster-arrow prev" type="button" aria-label="Previous poster">‹</button><button class="catalogue-poster-arrow next" type="button" aria-label="Next poster">›</button></div></section>
+  <section class="catalogue-hero">
+    <div class="catalogue-poster-carousel" aria-label="Featured sports opportunities">
+      <a class="catalogue-poster is-active" href="#cricket-row">
+        <img src="catalogue-cricket.webp" fetchpriority="high" alt="Royal Challengers Bengaluru celebrating with the trophy">
+        <span>Cricket</span>
+      </a>
+      <a class="catalogue-poster" href="#football-row" tabindex="-1" aria-hidden="true">
+        <img src="catalogue-football.webp" alt="Qatar and Senegal playing in a packed stadium">
+        <span>International football</span>
+      </a>
+      <a class="catalogue-poster" href="#golf-row" tabindex="-1" aria-hidden="true">
+        <img src="catalogue-golf.webp" alt="Tommy Fleetwood teeing off at the DP World India Championship">
+        <span>Golf</span>
+      </a>
+      <button class="catalogue-poster-arrow prev" type="button" aria-label="Previous poster">‹</button>
+      <button class="catalogue-poster-arrow next" type="button" aria-label="Next poster">›</button>
+    </div>
+  </section>
   <section class="tools"><button class="filter" id="filter-toggle">Filters +</button><div class="right"><input class="search" id="search" type="search" placeholder="Try “youth fan campaign”"><select id="sort"><option value="featured">Sort: featured</option><option value="name">Sort: A–Z</option><option value="sport">Sort: sport</option></select><button class="reset" id="reset">× Reset</button></div></section>
-  <div class="filter-backdrop" id="filter-backdrop"></div><section class="filters" id="filters" aria-label="Catalogue filters"><button class="filter-close" id="filter-close" aria-label="Close filters">×</button><h3>Refine your search</h3><p>Find opportunities by sport, asset type and campaign direction.</p><div class="filter-group"><strong>Asset type</strong><button class="chip active" data-filter="all">All opportunities</button><button class="chip" data-filter="athlete">Athletes</button><button class="chip" data-filter="content">Content</button></div><div class="filter-group"><strong>Sport</strong><button class="chip" data-filter="cricket">Cricket</button><button class="chip" data-filter="football">Football</button><button class="chip" data-filter="kabaddi">Kabaddi</button></div><div class="filter-group"><strong>Campaign fit</strong><button class="chip" data-filter="fan">Fan engagement</button><button class="chip" data-filter="digital">Digital storytelling</button><button class="chip" data-filter="rising">Rising talent</button></div></section>
+  <div class="filter-backdrop" id="filter-backdrop"></div><section class="filters" id="filters" aria-label="Catalogue filters"><button class="filter-close" id="filter-close" aria-label="Close filters">×</button><h3>Refine your search</h3><p>Find opportunities by sport, asset type and campaign direction.</p><div class="filter-group"><strong>Asset type</strong><button class="chip active" data-filter="all">All opportunities</button><button class="chip" data-filter="athlete">Athletes</button><button class="chip" data-filter="content">Content</button></div><div class="filter-group"><strong>Sport</strong><button class="chip" data-filter="cricket">Cricket</button><button class="chip" data-filter="football">Football</button><button class="chip" data-filter="golf">Golf</button><button class="chip" data-filter="kabaddi">Kabaddi</button></div><div class="filter-group"><strong>Campaign fit</strong><button class="chip" data-filter="fan">Fan engagement</button><button class="chip" data-filter="digital">Digital storytelling</button><button class="chip" data-filter="rising">Rising talent</button></div></section>
   <main id="main-content" tabindex="-1">
     <nav class="catalogue-jump" aria-label="Browse catalogue sections">
-      <a href="#cricket-row">Men’s cricket</a>
-      <a href="#women-row">Women’s cricket</a>
+      <a href="#cricket-row">Cricket</a>
       <a href="#football-row">Football</a>
+      <a href="#golf-row">Golf</a>
+      <a href="#women-row">Women’s cricket</a>
       <a href="#kabaddi-row">Kabaddi</a>
       <a href="#content-row">Zupotsu’s Picks</a>
       <a href="#other-row">More sports</a>
@@ -100,7 +118,11 @@
     <section class="opportunities"><div class="shelf-head"><h2>Trending opportunities</h2><span class="view-all">Curated for brand briefs</span></div><div class="opportunity-grid"><article class="opportunity"><span class="tag">Cricket · 2026</span><h3>IPL partnership routes</h3><p>Compare athlete, digital and matchday routes for a high-attention cricket campaign.</p><button type="button" data-quick-search="IPL cricket">Explore cricket →</button></article><article class="opportunity"><span class="tag">Kabaddi · fan-first</span><h3>Build on the mat</h3><p>Discover athlete stories and activations designed for a young, highly engaged sports audience.</p><button type="button" data-quick-search="Kabaddi fan">Explore kabaddi →</button></article><article class="opportunity"><span class="tag">Content · culture</span><h3>Make the moment travel</h3><p>Turn a sports property into creator-ready content, community conversation and measurable impact.</p><button type="button" data-quick-search="digital content">Explore content →</button></article></div></section>
     <section class="shelf" data-shelf="cricket"><div class="shelf-head"><h2>Indian Men Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous cricket profiles">‹</button><div class="shelf-track" id="cricket-row"></div><button class="row-arrow next" type="button" aria-label="Next cricket profiles">›</button></div></section>
     <section class="shelf" data-shelf="women"><div class="shelf-head"><h2>Indian Women Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous women cricket profiles">‹</button><div class="shelf-track" id="women-row"></div><button class="row-arrow next" type="button" aria-label="Next women cricket profiles">›</button></div></section>
-    <section class="shelf" data-shelf="football"><div class="shelf-head"><h2>Football Stars</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous football profiles">‹</button><div class="shelf-track" id="football-row"></div><button class="row-arrow next" type="button" aria-label="Next football profiles">›</button></div></section>
+    <section class="shelf" data-shelf="football"><div class="shelf-head"><h2>International Football</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous football profiles">‹</button><div class="shelf-track" id="football-row"></div><button class="row-arrow next" type="button" aria-label="Next football profiles">›</button></div></section>
+    <section class="shelf" data-shelf="golf">
+      <div class="shelf-head"><h2>Golf</h2></div>
+      <div class="shelf-track" id="golf-row"></div>
+    </section>
     <section class="shelf" data-shelf="kabaddi"><div class="shelf-head"><h2>Kabaddi All Stars</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous kabaddi profiles">‹</button><div class="shelf-track" id="kabaddi-row"></div><button class="row-arrow next" type="button" aria-label="Next kabaddi profiles">›</button></div></section>
     <section class="shelf" data-shelf="content"><div class="shelf-head"><h2>Zupotsu's Picks</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous sports picks">‹</button><div class="shelf-track" id="content-row"></div><button class="row-arrow next" type="button" aria-label="Next sports picks">›</button></div></section>
     <section class="shelf" data-shelf="other"><div class="shelf-head"><h2>More Sports &amp; Opportunities</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous additional sports">‹</button><div class="shelf-track" id="other-row"></div><button class="row-arrow next" type="button" aria-label="Next additional sports">›</button></div></section>
@@ -162,6 +184,11 @@
         {name:'Manvir Singh',photo:'catalogue-manvir.webp',sport:'Football',sub:'India international · Forward',mark:'MS',tone:'linear-gradient(135deg,#14856b,#f1d54a)',tags:['football','athlete'],identity:'Indian footballer',age:'30',role:'Forward'},
         {name:'Anirudh Thapa',photo:'catalogue-anirudh.webp',sport:'Football',sub:'India international · Midfielder',mark:'AT',tone:'linear-gradient(135deg,#6a42a5,#e94d65)',tags:['football','athlete'],identity:'Indian footballer',age:'28',role:'Midfielder'}
       ],
+      golf:[{
+        name:'DP World India Championship',sport:'Golf',sub:'Delhi Golf Club · New Delhi',
+        tags:['golf','content'],photo:'catalogue-delhi-golf.webp',
+        details:{about:'The championship brings international golfers to Delhi Golf Club for a four-round tournament on the DP World Tour.'}
+      }],
       women:[],
       other:[],
       content:[
@@ -172,7 +199,7 @@
         {name:'Game Changers',sport:'Sports content',sub:'The people moving sport forward',mark:'GC',tone:'linear-gradient(135deg,#da2a34,#ff821e)',tags:['content']}
       ]
     };
-    const rows={cricket:document.querySelector('#cricket-row'),women:document.querySelector('#women-row'),football:document.querySelector('#football-row'),kabaddi:document.querySelector('#kabaddi-row'),content:document.querySelector('#content-row'),other:document.querySelector('#other-row')};let active='all';
+    const rows={cricket:document.querySelector('#cricket-row'),women:document.querySelector('#women-row'),football:document.querySelector('#football-row'),golf:document.querySelector('#golf-row'),kabaddi:document.querySelector('#kabaddi-row'),content:document.querySelector('#content-row'),other:document.querySelector('#other-row')};let active='all';
     const featuredCricket=assets.cricket.slice(0,6);
     const featuredMen=[
       {name:'Virat Kohli',sport:'Cricket',sub:'India’s modern batting icon',mark:'VK',tone:'linear-gradient(135deg,#1b4f9c,#ef3a2f)',tags:['cricket','athlete','featured'],photo:'catalogue-virat.webp',identity:'Indian cricketer',role:'Batter'},
@@ -398,7 +425,7 @@
           mark:escapeHtml(record.mark||'ZU'),
           photo:typeof record.photo==='string'&&/^(https?:\/\/|\/)/i.test(record.photo)?record.photo:'',
           tone:tones[index%tones.length],
-          tags:[isCricket?'cricket':isKabaddi?'kabaddi':isFootball?'football':'other',isContent?'content':'athlete','live'].filter(function(item,index,list){return list.indexOf(item)===index}),
+          tags:[isCricket?'cricket':isKabaddi?'kabaddi':isFootball?'football':type.includes('golf')?'golf':'other',isContent?'content':'athlete','live'].filter(function(item,index,list){return list.indexOf(item)===index}),
           identity:escapeHtml(record.organisation||titleCase(record.sport)+' profile'),
           role:escapeHtml(opportunity&&opportunity.type||record.headline||'Sports opportunity'),
           opportunity:opportunity?escapeHtml(opportunity.name):'',
@@ -411,6 +438,7 @@
       const groupFor=function(record){
         const sport=String(record.sport||'').toLowerCase();
         if(sport.indexOf('kabaddi')>-1||sport.indexOf('kabbadi')>-1)return 'kabaddi';
+        if(sport.includes('golf'))return 'golf';
         if(Number(record.assetType)!==3)return Number(record.assetType)===4?'content':'other';
         if(sport.indexOf('cricket')>-1&&/arushi|disha|tarannum|shivali|anjali|deepti|mansi|pooja|aaradhya|kiran|sneh|shreyanka|ayushi|taniyaa|nuzhat|sayali|jagravi|neelam|renuka/i.test(String(record.name||'')))return 'women';
         if(sport.indexOf('kabaddi')>-1)return 'kabaddi';
@@ -487,7 +515,7 @@
         })
         .then(function(payload){
           if(!Array.isArray(payload.assets)||!payload.assets.length)return;
-          const live={cricket:[],women:[],football:[],kabaddi:[],content:[],other:[]};
+          const live={cricket:[],women:[],football:[],golf:[],kabaddi:[],content:[],other:[]};
           payload.assets.forEach(function(record,index){
             if(record.name.toLowerCase()==='rohit kumar'&&/ka(?:bb?ad|bad)d?i/i.test(record.headline||''))record.sport='Kabaddi';
             live[groupFor(record)].push(toCard(record,index));
@@ -501,6 +529,7 @@
             }
             assets.football=live.football;
           }
+          if(live.golf.length)assets.golf=live.golf;
           if(live.kabaddi.length)assets.kabaddi=live.kabaddi;
           if(live.content.length)assets.content=live.content;
           if(live.other.length)assets.other=live.other;
@@ -548,7 +577,13 @@
     body,.catalogue-hero,.tools,.filters,.modal-card,.compare-panel{color:#111!important}.catalogue-hero h1,.catalogue-hero p,.copy p,.desc,.hero-stat span,.opportunity p,.filters p,.chip,.search,select{color:#111!important}.catalogue-hero h1 span,.type,.meta,.meta span:last-child{color:#e20b18!important}.catalogue-hero,.tools,.filters,.modal-card,.compare-panel,.card,.opportunity{background:#fff!important}.signal-row span,.fact,.signal,.compare-cell.label{color:#111!important;background:rgba(226,11,24,.07)!important}.enquiry input,.enquiry textarea{color:#111!important;border-color:rgba(17,17,17,.22)!important}.enquiry input::placeholder,.enquiry textarea::placeholder{color:rgba(17,17,17,.55)!important}.site-header .nav>a{color:#111!important}.site-header .nav>a.active{color:#e20b18!important}
   </style>
   <style>
-    .catalogue-hero{display:block!important;padding:0!important;background:#111!important;border:0!important}.catalogue-poster-carousel{position:relative;width:100%;height:clamp(280px,34vw,560px);overflow:hidden;background:#111}.catalogue-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease;display:block}.catalogue-poster.is-active{opacity:1}.catalogue-poster-arrow{position:absolute;z-index:2;top:50%;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:400 34px/1 "DM Sans",sans-serif;transform:translateY(-50%);backdrop-filter:blur(5px);transition:background .2s ease,transform .2s ease}.catalogue-poster-arrow:hover{background:#e20b18;transform:translateY(-50%) scale(1.08)}.catalogue-poster-arrow.prev{left:22px}.catalogue-poster-arrow.next{right:22px}
+    .catalogue-hero{display:block!important;padding:0!important;background:#111!important;border:0!important}.catalogue-poster-carousel{position:relative;width:100%;height:clamp(280px,34vw,560px);overflow:hidden;background:#111}.catalogue-poster{position:absolute;inset:0;opacity:0;transition:opacity .55s ease;display:block;pointer-events:none}
+    .catalogue-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+    .catalogue-poster[href="#golf-row"] img{object-position:50% 34%}
+    .catalogue-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.74),transparent 55%)}
+    .catalogue-poster span{position:absolute;z-index:1;bottom:9%;left:7%;color:white;font-size:clamp(27px,4.5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1.05}
+    .catalogue-poster:focus-visible{outline:3px solid white;outline-offset:-5px}
+    .catalogue-poster.is-active{pointer-events:auto}.catalogue-poster.is-active{opacity:1}.catalogue-poster-arrow{position:absolute;z-index:2;top:50%;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:400 34px/1 "DM Sans",sans-serif;transform:translateY(-50%);backdrop-filter:blur(5px);transition:background .2s ease,transform .2s ease}.catalogue-poster-arrow:hover{background:#e20b18;transform:translateY(-50%) scale(1.08)}.catalogue-poster-arrow.prev{left:22px}.catalogue-poster-arrow.next{right:22px}
     /* Refined catalogue cards: spacious, scannable and consistent with the reference UI. */
     main{padding-top:clamp(34px,4vw,58px)!important}.shelf{margin-bottom:clamp(52px,6vw,82px)!important}.shelf-head{margin-bottom:24px!important}.shelf h2{font-size:clamp(29px,3.1vw,48px)!important;letter-spacing:-.08em!important}.shelf h2:after{height:5px!important;width:74%!important}.shelf-track{grid-auto-columns:minmax(250px,1fr)!important;grid-template-columns:repeat(5,minmax(250px,1fr))!important;gap:20px!important;padding:8px 2px 18px!important}.card{min-height:430px!important;border-radius:20px!important;border-color:#deddda!important;background:#fff!important;box-shadow:0 8px 24px rgba(17,18,20,.045)!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important}.card:hover{transform:translateY(-7px)!important;border-color:rgba(226,11,24,.4)!important;box-shadow:0 18px 34px rgba(17,18,20,.12)!important}.meta{padding:15px 16px 0!important;font-size:12px!important}.meta span{padding:7px 11px;border-radius:999px;background:#eef7fd!important;color:#258ac9!important;font-weight:600!important}.meta span:last-child{background:#eef8f1!important;color:#269957!important}.portrait,.content-visual{height:238px!important;min-height:238px!important;margin:10px 14px 0!important;border-radius:13px!important;background:#fafafa!important}.portrait img{object-fit:contain!important;object-position:center bottom!important;transform:scale(1.02);transition:transform .35s ease}.card:hover .portrait img{transform:scale(1.06)}.copy{padding:17px 16px 0!important}.copy h3{font-size:18px!important;line-height:1.2!important;letter-spacing:-.035em}.copy p{min-height:42px!important;margin-top:9px!important;font-size:13px!important;line-height:1.45!important;color:#2f3030!important}.actions{margin: auto 16px 16px!important;padding-top:13px;border-top-color:#e9e8e5!important}.actions a,.actions button{font-size:10px!important;color:#5f605e!important}.actions b{font-size:14px!important;color:#e20b18!important}@media(max-width:1200px){.shelf-track{grid-template-columns:repeat(4,minmax(235px,1fr))!important}}@media(max-width:720px){.shelf-track{grid-auto-columns:220px!important;grid-template-columns:repeat(7,220px)!important;gap:14px!important}.card{min-height:390px!important}.portrait,.content-visual{height:205px!important;min-height:205px!important}.copy h3{font-size:16px!important}}
   </style>
@@ -560,7 +595,12 @@
       const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
       function show(nextIndex){
         index=(nextIndex+slides.length)%slides.length;
-        slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
+        slides.forEach((slide,i)=>{
+          const visible=i===index;
+          slide.classList.toggle('is-active',visible);
+          slide.tabIndex=visible?0:-1;
+          slide.setAttribute('aria-hidden',String(!visible));
+        });
       }
       function restart(){
         clearInterval(timer);
@@ -612,8 +652,8 @@
 </style><style>
   .meta{background:transparent!important;color:var(--ink)!important}
   @media(max-width:720px){
-    .catalogue-poster-carousel{height:auto;aspect-ratio:3 / 1;touch-action:pan-y pinch-zoom}
-    .catalogue-poster{object-fit:contain;transition:none}
+    .catalogue-poster-carousel{height:auto;aspect-ratio:16 / 10;touch-action:pan-y pinch-zoom}
+    .catalogue-poster{transition:none}
     .catalogue-poster-arrow,.row-arrow{display:none}
   }
   .modal{overflow-y:auto!important;padding:24px!important;align-items:center!important}
@@ -637,6 +677,15 @@
   .fact b{display:block;overflow-wrap:anywhere;white-space:pre-line}
   .fact--long{grid-column:1/-1}
   .profile-socials{display:flex;flex-wrap:wrap;gap:9px}
+  #golf-row:has(> .card:only-child) .card{flex-basis:100%!important;display:grid;grid-template-columns:1fr 1fr;align-content:center;grid-template-rows:auto auto auto;padding:16px}
+  #golf-row:has(> .card:only-child) .content-visual{grid-row:1/4;grid-column:1;height:auto!important;min-height:260px!important;margin:0!important}
+  #golf-row:has(> .card:only-child) img{object-fit:cover!important}
+  #golf-row:has(> .card:only-child) h3{font-size:clamp(22px,2.3vw,34px)!important}
+  #golf-row:has(> .card:only-child) .actions{margin-top:20px!important}
+  @media(max-width:720px){
+    #golf-row:has(> .card:only-child) .card{display:flex;padding:0}
+    #golf-row:has(> .card:only-child) .content-visual{min-height:0!important;aspect-ratio:3/2;margin:12px!important}
+  }
   .catalogue-jump{display:flex;gap:8px;overflow-x:auto;margin:0 0 30px;padding:4px 3px 12px;scrollbar-width:thin}
   .catalogue-jump a{flex:none;display:block;border:1px solid #dfdfda;border-radius:999px;padding:10px 14px;background:#fff;color:#202124;font-size:13px;font-weight:700}
   .catalogue-jump a:hover{border-color:var(--red);color:#bf1220}
