@@ -16,6 +16,22 @@ drawerLinks.className = 'zp-drawer-links';
 drawer.append(drawerLinks);
 document.body.append(drawer);
 
+for (const ask of document.querySelectorAll('.zp-ask')) {
+  const close = () => { ask.open = false; };
+  document.addEventListener('click', event => {
+    if (!ask.contains(event.target)) close();
+  });
+  ask.addEventListener('focusout', event => {
+    if (!ask.contains(event.relatedTarget)) close();
+  });
+  ask.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !ask.open) return;
+    event.preventDefault();
+    close();
+    ask.querySelector('summary').focus();
+  });
+}
+
 mobileMenu.setAttribute('aria-controls', drawer.id);
 mobileMenu.setAttribute('aria-haspopup', 'dialog');
 mobileMenu.hidden = false;

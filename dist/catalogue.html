@@ -46,7 +46,7 @@
     .nav .shortlist-link{position:fixed;z-index:45;right:26px;bottom:92px;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:13px 16px;background:#111214;color:#fff;box-shadow:0 14px 32px rgba(17,18,20,.25);font-size:12px;transition:transform .2s ease,background .2s ease}.nav .shortlist-link:hover{background:var(--red);color:#fff;transform:translateY(-3px)}.nav .shortlist-link .shortlist-count{background:var(--red);font-size:10px}.nav .shortlist-link:hover .shortlist-count{background:#fff;color:var(--red)}
     @media(max-width:820px){.nav .shortlist-link{right:16px;bottom:78px;display:inline-flex;padding:11px 14px;font-size:11px}}
   </style>
-<link rel="stylesheet" href="site-nav.css">
+<link rel="stylesheet" href="site-nav.css?v=3">
 <link rel="stylesheet" href="catalogue-brief.css">
 </head>
 <style>
@@ -73,11 +73,18 @@
     <a href="catalogue.html" aria-current="page">Catalogue</a>
     <a href="faq.html">FAQ</a>
     <a href="contact.html">Contact</a>
-    <a class="zp-mobile-ai" href="ai.html">Zupotsu AI</a>
+    <details class="zp-ask">
+      <summary>Ask Zupotsu</summary>
+      <div class="zp-ask-options">
+        <a href="ai.html"><img src="nav-ai.webp" width="28" height="28" alt="">Chat with AI</a>
+        <a href="https://wa.me/919987831843" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span><span class="zp-number">+91 99878 31843</span>
+        </a>
+      </div>
+    </details>
   </nav>
-  <a class="zp-ai" href="ai.html"><img src="nav-ai.webp" alt="" width="24" height="24">Zupotsu AI</a>
 </header>
-<script src="site-nav.js" defer></script>
+<script src="site-nav.js?v=3" defer></script>
   <section class="catalogue-hero"><div class="catalogue-poster-carousel" aria-label="Featured sports opportunities"><img class="catalogue-poster is-active" fetchpriority="high" src="home-sport-slide-01.webp" alt="Engage with the best in cricket"><img class="catalogue-poster" src="home-sport-slide-02.webp" alt="India's golf revolution"><img class="catalogue-poster" src="home-sport-slide-03.webp" alt="A new game, new possibilities"><img class="catalogue-poster" src="home-sport-slide-04.webp" alt="Beyond the net"><img class="catalogue-poster" src="home-sport-slide-05.webp" alt="The world's game, your opportunity"><button class="catalogue-poster-arrow prev" type="button" aria-label="Previous poster">‹</button><button class="catalogue-poster-arrow next" type="button" aria-label="Next poster">›</button></div></section>
   <section class="tools"><button class="filter" id="filter-toggle">Filters +</button><div class="right"><input class="search" id="search" type="search" placeholder="Try “youth fan campaign”"><select id="sort"><option value="featured">Sort: featured</option><option value="name">Sort: A–Z</option><option value="sport">Sort: sport</option></select><button class="reset" id="reset">× Reset</button></div></section>
   <div class="filter-backdrop" id="filter-backdrop"></div><section class="filters" id="filters" aria-label="Catalogue filters"><button class="filter-close" id="filter-close" aria-label="Close filters">×</button><h3>Refine your search</h3><p>Find opportunities by sport, asset type and campaign direction.</p><div class="filter-group"><strong>Asset type</strong><button class="chip active" data-filter="all">All opportunities</button><button class="chip" data-filter="athlete">Athletes</button><button class="chip" data-filter="content">Content</button></div><div class="filter-group"><strong>Sport</strong><button class="chip" data-filter="cricket">Cricket</button><button class="chip" data-filter="football">Football</button><button class="chip" data-filter="kabaddi">Kabaddi</button></div><div class="filter-group"><strong>Campaign fit</strong><button class="chip" data-filter="fan">Fan engagement</button><button class="chip" data-filter="digital">Digital storytelling</button><button class="chip" data-filter="rising">Rising talent</button></div></section>
