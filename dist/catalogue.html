@@ -93,7 +93,7 @@
       </a>
       <a class="catalogue-poster" href="#football-row" tabindex="-1" aria-hidden="true">
         <img src="catalogue-football.webp" alt="Qatar and Senegal playing in a packed stadium">
-        <span>International football</span>
+        <span>Football</span>
       </a>
       <a class="catalogue-poster" href="#golf-row" tabindex="-1" aria-hidden="true">
         <img src="catalogue-golf.webp" alt="Tommy Fleetwood teeing off at the DP World India Championship">
@@ -118,7 +118,7 @@
     <section class="opportunities"><div class="shelf-head"><h2>Trending opportunities</h2><span class="view-all">Curated for brand briefs</span></div><div class="opportunity-grid"><article class="opportunity"><span class="tag">Cricket · 2026</span><h3>IPL partnership routes</h3><p>Compare athlete, digital and matchday routes for a high-attention cricket campaign.</p><button type="button" data-quick-search="IPL cricket">Explore cricket →</button></article><article class="opportunity"><span class="tag">Kabaddi · fan-first</span><h3>Build on the mat</h3><p>Discover athlete stories and activations designed for a young, highly engaged sports audience.</p><button type="button" data-quick-search="Kabaddi fan">Explore kabaddi →</button></article><article class="opportunity"><span class="tag">Content · culture</span><h3>Make the moment travel</h3><p>Turn a sports property into creator-ready content, community conversation and measurable impact.</p><button type="button" data-quick-search="digital content">Explore content →</button></article></div></section>
     <section class="shelf" data-shelf="cricket"><div class="shelf-head"><h2>Indian Men Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous cricket profiles">‹</button><div class="shelf-track" id="cricket-row"></div><button class="row-arrow next" type="button" aria-label="Next cricket profiles">›</button></div></section>
     <section class="shelf" data-shelf="women"><div class="shelf-head"><h2>Indian Women Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous women cricket profiles">‹</button><div class="shelf-track" id="women-row"></div><button class="row-arrow next" type="button" aria-label="Next women cricket profiles">›</button></div></section>
-    <section class="shelf" data-shelf="football"><div class="shelf-head"><h2>International Football</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous football profiles">‹</button><div class="shelf-track" id="football-row"></div><button class="row-arrow next" type="button" aria-label="Next football profiles">›</button></div></section>
+    <section class="shelf" data-shelf="football"><div class="shelf-head"><h2>Football</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous football profiles">‹</button><div class="shelf-track" id="football-row"></div><button class="row-arrow next" type="button" aria-label="Next football profiles">›</button></div></section>
     <section class="shelf" data-shelf="golf">
       <div class="shelf-head"><h2>Golf</h2></div>
       <div class="shelf-track" id="golf-row"></div>
@@ -605,7 +605,7 @@
       function restart(){
         clearInterval(timer);
         if(!motion.matches&&!document.hidden&&!carousel.matches(':hover,:focus-within')){
-          timer=setInterval(()=>show(index+1),4500);
+          timer=setInterval(()=>show(index+1),2500);
         }
       }
       function step(direction){
