@@ -55,10 +55,9 @@
       .intro::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.16; background:url('zupotsu-sports-equipment.webp') center/cover no-repeat; }
       .intro-cursor-glow { position:absolute; z-index:0; left:50%; top:50%; width:min(34vw,440px); aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; opacity:0; background:radial-gradient(circle,rgba(237,7,22,.15) 0%,rgba(237,7,22,.07) 33%,transparent 70%); filter:blur(10px); transition:left .16s ease-out,top .16s ease-out,opacity .3s ease; }
       .intro.has-pointer .intro-cursor-glow { opacity:1; }
-      .intro-grid { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(270px,.55fr); gap:64px; align-items:end; max-width:1320px; margin:auto; }
-      .intro .eyebrow { color:#53524e; }.intro h2,.section h2 { font-family:"Manrope",sans-serif; font-weight:600; text-transform:none; font-size:clamp(43px,5.35vw,82px); line-height:.92; letter-spacing:-.075em; margin:18px 0 0; }
+      .intro h2,.section h2 { font-family:"Manrope",sans-serif; font-weight:600; text-transform:none; font-size:clamp(43px,5.35vw,82px); line-height:.92; letter-spacing:-.075em; margin:18px 0 0; }
       .intro h2 span { color:var(--red); }.intro-copy { font-size:16px; line-height:1.65; color:#54534f; }.intro-copy a { color:var(--red); font-weight:600; text-decoration:underline; text-underline-offset:4px; }
-      .intro-copy-wrap { max-width:420px; }.intro-copy-wrap .intro-copy { margin:0; }.intro-team-link { display:inline-flex; align-items:center; gap:14px; margin-top:26px; color:var(--red); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }.intro-team-link span { font-size:17px; line-height:1; transition:transform .2s ease; }.intro-team-link:hover span { transform:translate(3px,-3px); }
+      .intro-team-link { display:inline-flex; align-items:center; gap:14px; margin-top:26px; color:var(--red); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }.intro-team-link span { font-size:17px; line-height:1; transition:transform .2s ease; }.intro-team-link:hover span { transform:translate(3px,-3px); }
       .marquee { padding:9px 0; background:var(--red); white-space:nowrap; overflow:hidden; color:#fff; font-family:"Manrope",sans-serif; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite;}.marquee-track span{display:block;flex:none;}@keyframes marquee{to{transform:translateX(-50%)}}
       .section { padding:clamp(74px,9vw,130px) clamp(24px,5vw,80px); }.section-head { display:flex; justify-content:space-between; gap:32px; max-width:1320px; margin:0 auto 48px; }.section-head p { max-width:380px; color:#c6c4bd; line-height:1.6; margin:28px 0 0; font-size:14px; }
       .playbook-section { position:relative; overflow:hidden; background:radial-gradient(circle at 88% 105%,rgba(132,14,18,.19),transparent 38%),linear-gradient(125deg,#0a0b0d 0%,#120b0b 100%); }.playbook-section::before { content:""; position:absolute; width:560px; height:560px; border:1px solid rgba(237,7,22,.09); border-radius:50%; right:-210px; top:-300px; pointer-events:none; }.playbook-section .section-head { position:relative; z-index:1; }.playbook-section .section-head p { max-width:410px; color:#b7b4b2; font-size:16px; }
@@ -192,7 +191,7 @@
       .capability { background:#131517; }.capability-grid { max-width:1320px; margin:0 auto; display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:#2b2d30; }.cap { background:#131517; padding:30px 28px 34px; min-height:230px; display:flex; flex-direction:column; justify-content:space-between; }.cap:hover .cap-arrow { transform:translate(5px,-5px); background:var(--red); border-color:var(--red); }.cap span { color:var(--red); font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:17px; }.cap h3 { font-family:"Barlow Condensed",sans-serif; font-size:38px; line-height:.88; letter-spacing:-.035em; text-transform:uppercase; margin:24px 0 10px; }.cap p { max-width:340px; color:#aaa8a3; font-size:13px; line-height:1.5; margin:0; }.cap-arrow { margin-left:auto; display:grid; place-items:center; width:37px; height:37px; border:1px solid #555; border-radius:50%; transition:.2s; font-size:18px; }
       .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }.reveal.show { opacity:1; transform:none; }
       @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
-      @media (max-width:750px) { .nav{height:116px;padding:9px 16px;align-items:flex-start}.brand{position:absolute;top:8px;left:16px}.nav-links{display:flex;position:absolute;top:79px;left:16px;right:16px;justify-content:space-between;gap:0;font-size:9px;letter-spacing:-.02em}.brand-logo{width:104px}.hero h1{white-space:normal;max-width:390px;font-size:clamp(39px,11vw,56px);line-height:.9}.hero-subheading{max-width:330px;margin-top:16px;font-size:13px}.hero-bottom{margin-top:42px}.hero-tag{font-size:13px}.hero-tag b{font-size:27px}.intro{padding:75px 24px}.intro-grid{grid-template-columns:1fr;gap:28px}.section{padding:74px 22px}.section-head{display:block;margin-bottom:35px}.section-head p{margin-top:22px}.playbook{grid-template-columns:1fr}.play{min-height:245px}.play h3{font-size:42px}.image-split{min-height:610px;padding:30px 22px}.split-content h2{font-size:75px}.capability-grid{grid-template-columns:1fr}.cap{min-height:210px}.quick-actions{right:16px;bottom:16px;gap:8px}.quick-action{width:48px;height:48px}.quick-action.ai{min-width:96px;height:44px;padding:0 12px}.quick-action.ai img{width:56px} }
+      @media (max-width:750px) { .nav{height:116px;padding:9px 16px;align-items:flex-start}.brand{position:absolute;top:8px;left:16px}.nav-links{display:flex;position:absolute;top:79px;left:16px;right:16px;justify-content:space-between;gap:0;font-size:9px;letter-spacing:-.02em}.brand-logo{width:104px}.hero h1{white-space:normal;max-width:390px;font-size:clamp(39px,11vw,56px);line-height:.9}.hero-subheading{max-width:330px;margin-top:16px;font-size:13px}.hero-bottom{margin-top:42px}.hero-tag{font-size:13px}.hero-tag b{font-size:27px}.section{padding:74px 22px}.section-head{display:block;margin-bottom:35px}.section-head p{margin-top:22px}.playbook{grid-template-columns:1fr}.play{min-height:245px}.play h3{font-size:42px}.image-split{min-height:610px;padding:30px 22px}.split-content h2{font-size:75px}.capability-grid{grid-template-columns:1fr}.cap{min-height:210px}.quick-actions{right:16px;bottom:16px;gap:8px}.quick-action{width:48px;height:48px}.quick-action.ai{min-width:96px;height:44px;padding:0 12px}.quick-action.ai img{width:56px} }
     </style>
     <style>
       @media (prefers-reduced-motion: no-preference) {
@@ -293,7 +292,6 @@
 
     </style>
   <link rel="stylesheet" href="site-nav.css?v=6">
-  <script src="section-stack.js" defer></script>
   <style>
     .recent-collabs {
       scroll-margin-top: 80px;
@@ -328,59 +326,74 @@
       .recent-collabs-grid { grid-template-columns: 1fr; }
     }
 
-    body:has(.section-stack) { overflow-x: clip; }
-    .section-stack {
-      --stack-header-height: 70px;
-      --stack-panel-size: calc(96.5svh - var(--stack-header-height));
-      position: relative;
-      isolation: isolate;
-      scroll-margin-top: var(--stack-header-height);
-    }
-    .section-stack > .stack-panel {
+    .about-split {
       display: grid;
-      align-content: center;
-      min-height: var(--stack-panel-size);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: calc(96.5svh - 70px);
     }
-    .section-stack > .stack-panel:not(:last-child) {
-      position: sticky;
-      top: min(var(--stack-header-height), calc(96.5svh - var(--stack-content-height, 0px)));
+    .about-split .intro {
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      padding: clamp(54px, 7vw, 116px) clamp(28px, 6vw, 110px);
+      scroll-margin-top: 70px;
     }
-    .section-stack > .stack-panel + .stack-panel {
-      border-top: 1px solid #f8f5ed;
-      box-shadow: 0 -1px 0 rgb(21 21 21 / 10%);
+    .about-split .what-we-do {
+      border-right: 1px solid #1515151f;
     }
-    .section-stack .stack-panel > .intro-grid { width: 100%; }
-    @media (prefers-reduced-motion: reduce) {
-      .section-stack > .stack-panel { min-height: auto; }
-      .section-stack > .stack-panel:not(:last-child) { position: relative; top: auto; }
-    }
-
-    .partnership-overview {
-      position: relative;
-      isolation: isolate;
-      padding-inline: clamp(24px, 10vw, 160px);
-      background: var(--cream);
-      color: var(--ink);
-    }
-    .partnership-overview::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(to bottom, transparent 30%, var(--cream) 100%),
+    .about-split .what-we-do::before {
+      background: linear-gradient(180deg, transparent 30%, var(--cream)),
         url('zupotsu-court-texture.webp') right top / cover no-repeat;
       opacity: .4;
-      pointer-events: none;
     }
-    .what-we-do {
-      scroll-margin-top: 80px;
-      padding: clamp(44px, 6vw, 88px) 0 clamp(28px, 4vw, 54px);
-      background: transparent;
+    .about-split .intro-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      justify-items: start;
+      width: min(100%, 540px);
+      min-height: clamp(280px, 23vw, 320px);
     }
-    .what-we-do::before { content: none; }
-    .what-we-do .intro-grid { align-items: center; }
-    .what-we-do h2 { margin-top: 0; }
+    .about-split h2 {
+      margin: 0;
+      font-size: clamp(42px, 5vw, 78px);
+      line-height: 1;
+    }
+    .about-split .intro-copy {
+      margin: 26px 0 0;
+      font-size: clamp(16px, 1.25vw, 19px);
+    }
+    .about-split .intro-team-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 6px;
+    }
+    .about-split .intro-team-link::after {
+      content: "↗";
+      font-size: 17px;
+    }
+    @media (min-width: 761px) {
+      .about-split { grid-template-rows: minmax(36px, 1fr) auto auto auto minmax(36px, 1fr); }
+      .about-split .intro {
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+        padding-block: 0;
+      }
+      .about-split .intro-content {
+        grid-row: 2 / 5;
+        grid-template-rows: subgrid;
+        min-height: 0;
+      }
+    }
+    @media (max-width: 760px) {
+      .about-split { grid-template-columns: 1fr; min-height: 0; }
+      .about-split .intro { padding: 54px 24px; }
+      .about-split .intro-content { min-height: 0; }
+      .about-split .what-we-do { border-right: 0; border-bottom: 1px solid #1515151f; }
+      .about-split .intro-copy { margin-top: 18px; }
+    }
 
     .partnership-steps {
       display: grid;
@@ -422,9 +435,6 @@
       letter-spacing: -.045em;
     }
     .partnership-step p { margin: 0; color: #54534f; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; }
-    @media (max-width: 800px) {
-      .partnership-overview { padding-inline: 24px; }
-    }
   </style>
   <link rel="stylesheet" href="site-footer.css?v=2">
   <script src="site-footer.js?v=3" defer></script>
@@ -481,20 +491,21 @@
           </a>
         </div>
       </section>
-      <div class="section-stack" id="what-we-do">
-        <div class="partnership-overview stack-panel">
-          <section class="intro what-we-do" aria-labelledby="what-we-do-heading">
-            <div class="intro-grid reveal">
-              <h2 id="what-we-do-heading">What we <span>do.</span></h2>
-              <div class="intro-copy-wrap">
-                <p class="intro-copy">Tell us who you want to reach. Our team will shortlist sports partners, negotiate sponsorship rights and build a campaign around the moments your audience cares about.</p>
-                <a class="intro-team-link" href="catalogue.html">Explore the catalogue</a>
-              </div>
-            </div>
-          </section>
-        </div>
-        <section class="intro stack-panel" id="team"><div class="intro-cursor-glow" aria-hidden="true"></div>
-          <div class="intro-grid reveal"><div><div class="eyebrow">Who we are</div><h2>Built by sport.<br />Made for <span>momentum.</span></h2></div><div class="intro-copy-wrap"><p class="intro-copy">Zupotsu is built by sports and technology enthusiasts with experience across media, sales, marketing, sponsorship, product, systems and operations. We work with brands and rights holders to take a partnership from the first conversation through to campaign reporting.</p><a class="intro-team-link" href="team.html">Know our team <span>↗</span></a></div></div>
+      <div class="about-split">
+        <section class="intro what-we-do" id="what-we-do" aria-labelledby="what-we-do-heading">
+          <div class="intro-content reveal">
+            <h2 id="what-we-do-heading">What we <span>do.</span></h2>
+            <p class="intro-copy">Tell us who you want to reach. Our team will shortlist sports partners, negotiate sponsorship rights and build a campaign around the moments your audience cares about.</p>
+            <a class="intro-team-link" href="catalogue.html">Explore the catalogue</a>
+          </div>
+        </section>
+        <section class="intro" id="team" aria-labelledby="who-we-are-heading">
+          <div class="intro-cursor-glow" aria-hidden="true"></div>
+          <div class="intro-content reveal">
+            <h2 id="who-we-are-heading">Who we <span>are.</span></h2>
+            <p class="intro-copy">Zupotsu is built by sports and technology enthusiasts with experience across media, sales, marketing, sponsorship, product, systems and operations. We work with brands and rights holders to take a partnership from the first conversation through to campaign reporting.</p>
+            <a class="intro-team-link" href="team.html">Know our team</a>
+          </div>
         </section>
       </div>
       <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Discover opportunities&nbsp;&nbsp; / &nbsp;&nbsp;Build relevance&nbsp;&nbsp; / &nbsp;&nbsp;Activate fans&nbsp;&nbsp; / &nbsp;&nbsp;Measure impact&nbsp;&nbsp; / &nbsp;&nbsp;Discover opportunities&nbsp;&nbsp; / &nbsp;&nbsp;Build relevance&nbsp;&nbsp; / &nbsp;&nbsp;Activate fans&nbsp;&nbsp; / &nbsp;&nbsp;Measure impact&nbsp;&nbsp; / &nbsp;&nbsp;Discover opportunities&nbsp;&nbsp; / &nbsp;&nbsp;Build relevance&nbsp;&nbsp; / &nbsp;&nbsp;Activate fans&nbsp;&nbsp; / &nbsp;&nbsp;Measure impact&nbsp;&nbsp; / &nbsp;&nbsp;</span><span>Discover opportunities&nbsp;&nbsp; / &nbsp;&nbsp;Build relevance&nbsp;&nbsp; / &nbsp;&nbsp;Activate fans&nbsp;&nbsp; / &nbsp;&nbsp;Measure impact&nbsp;&nbsp; / &nbsp;&nbsp;Discover opportunities&nbsp;&nbsp; / &nbsp;&nbsp;Build relevance&nbsp;&nbsp; / &nbsp;&nbsp;Activate fans&nbsp;&nbsp; / &nbsp;&nbsp;Measure impact&nbsp;&nbsp; / &nbsp;&nbsp;Discover opportunities&nbsp;&nbsp; / &nbsp;&nbsp;Build relevance&nbsp;&nbsp; / &nbsp;&nbsp;Activate fans&nbsp;&nbsp; / &nbsp;&nbsp;Measure impact&nbsp;&nbsp; / &nbsp;&nbsp;</span></div></div>
