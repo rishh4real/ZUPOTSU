@@ -329,7 +329,6 @@
       .recent-collabs-grid { grid-template-columns: 1fr; }
     }
 
-    .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused; }
     .hero-motion-trail {
       display: none;
       position: absolute;
@@ -401,8 +400,9 @@
       position: relative;
       z-index: 4;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(10px, 1.2vw, 22px);
+      justify-self: end;
+      width: min(100%, 390px);
+      gap: 12px;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -410,24 +410,26 @@
     }
     .partnership-step {
       display: grid;
-      justify-items: center;
-      align-content: start;
-      gap: 24px;
-      padding: clamp(36px, 4vw, 72px) clamp(12px, 1.2vw, 24px) 24px;
-      min-height: clamp(260px, 24vw, 375px);
-      border-radius: 20px;
-      background: white;
-      color: var(--ink);
-      text-align: center;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid #ffffff40;
+      border-radius: 16px;
+      background: linear-gradient(110deg, #ffffff14, transparent), #13100f9e;
+      color: white;
+      box-shadow: 0 10px 26px #0002;
+      backdrop-filter: blur(12px);
     }
     .partnership-step-icon {
       display: grid;
       place-items: center;
-      width: 54px;
-      height: 54px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      box-shadow: 0 4px 18px #15151524;
-      color: var(--red);
+      background: #ffffff12;
+      border: 1px solid #ffffff33;
+      color: #ff646b;
     }
     .partnership-step-icon svg {
       width: 24px;
@@ -439,11 +441,11 @@
       stroke-linejoin: round;
     }
     .partnership-step h3 {
-      margin: 0 0 12px;
-      font: 800 clamp(18px, 1.45vw, 24px)/1.25 Manrope, sans-serif;
+      margin: 0 0 5px;
+      font: 700 clamp(18px, 1.45vw, 24px)/1.25 Manrope, sans-serif;
       letter-spacing: -.045em;
     }
-    .partnership-step p { margin: 0; color: #54534f; font-size: clamp(14px, 1.05vw, 17px); line-height: 1.5; }
+    .partnership-step p { margin: 0; color: #f4efe9; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; }
     @media (max-width: 800px) {
       .partnership-overview { padding-inline: 24px; }
     }
@@ -479,21 +481,21 @@
         <canvas class="hero-motion-trail" aria-hidden="true"></canvas>
         <div class="hero-overlay-copy">
           <h1>Digitising <span>sports marketing.</span></h1>
-          <p>Zupotsu brings brands and sport together through sponsorships, fan experiences and digital campaigns.</p>
+          <p>We help brands find the right sports partners, bring fans into the action and measure what works.</p>
           <a href="https://wa.me/919987831843" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path id="whatsapp-mark" d="M16 3.5a12.5 12.5 0 0 0-10.7 19l-1.4 5 5.1-1.34A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.54-5.55-1.55l-.4-.24-3.02.8.81-2.95-.26-.42A10.22 10.22 0 1 1 16 26.2Zm5.6-7.62c-.3-.16-1.75-.86-2.02-.96-.27-.1-.47-.16-.67.16-.2.3-.76.96-.94 1.16-.17.2-.35.22-.65.08a8.16 8.16 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.08c-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.13-.27-.2-.57-.35Z"/></svg>Connect via WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="partnership-steps" id="how-it-works" aria-label="How we work" role="list">
           <li class="partnership-step">
             <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></span>
-            <div><h3>Discover</h3><p>We match your brand with athletes, teams and events.</p></div>
+            <div><h3>Discover</h3><p>Find the right athlete, team or event for your brand.</p></div>
           </li>
           <li class="partnership-step">
             <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a3 3 0 0 0 4.2 0l3.7-3.7a3 3 0 0 0-4.2-4.2L12 7.8m2 2.2a3 3 0 0 0-4.2 0l-3.7 3.7a3 3 0 0 0 4.2 4.2l1.7-1.7"/></svg></span>
-            <div><h3>Engage</h3><p>We create fan experiences and content around the partnership.</p></div>
+            <div><h3>Engage</h3><p>Bring fans closer through live events and original content.</p></div>
           </li>
           <li class="partnership-step">
             <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5v14h14M9 15v-3m4 3V9m4 6V6"/></svg></span>
-            <div><h3>Evaluate</h3><p>We track reach and engagement to show what worked.</p></div>
+            <div><h3>Evaluate</h3><p>See who you reached and how fans responded.</p></div>
           </li>
         </ol>
       </section>
@@ -598,7 +600,7 @@
       const motionObserver = new IntersectionObserver(entries => {
         for (const entry of entries) entry.target.classList.toggle('offscreen', !entry.isIntersecting);
       });
-      document.querySelectorAll('.ecosystem, .marquee').forEach(el => motionObserver.observe(el));
+      document.querySelectorAll('.hero, .ecosystem, .marquee').forEach(el => motionObserver.observe(el));
       const canUsePointerEffects=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
       if(canUsePointerEffects){
         const intro=document.querySelector('#team');
@@ -659,19 +661,18 @@
         position: relative;
         isolation: isolate;
         display: grid;
-        grid-template-columns: 46% 1fr;
-        gap: 7%;
+        grid-template-columns: minmax(0, 1fr) minmax(290px, 32%);
+        gap: 4%;
         align-items: center;
         min-height: calc(100svh - 70px);
-        padding: 48px max(72px, 5vw) 48px 4vw;
-        background: var(--red);
+        padding: 40px max(80px, 6vw) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        background: #211a15;
       }
       .hero-film {
         position: absolute;
-        inset: 0 43% 0 0;
+        inset: 0;
         isolation: isolate;
         overflow: hidden;
-        clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
         background: #211a15;
       }
       .hero-film img {
@@ -688,30 +689,36 @@
       .hero-film::before {
         z-index: 1;
         background:
-          linear-gradient(0deg,#130d0a66 0%,#1b120d22 25%,#21160f52 60%,#21160f14),
-          radial-gradient(ellipse at center,transparent 30%,#21160f70 100%);
+          linear-gradient(0deg, #100b08ed, #100b0880 27%, transparent 65%),
+          radial-gradient(ellipse at 88% 55%, #c411283d, transparent 42%),
+          linear-gradient(90deg, #120e0b66, transparent 54%, #120e0b47);
       }
       .hero-film::after {
-        opacity:.54; mix-blend-mode:overlay;
+        inset: -16px;
+        opacity: .42;
+        mix-blend-mode: overlay;
         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
       }
       .hero-overlay-copy {
         position: relative;
         z-index: 4;
-        align-self: start;
-        margin-top: clamp(24px, 12svh, 160px);
+        align-self: end;
         color: white;
         text-shadow: 0 3px 18px #0008;
       }
       .hero-overlay-copy h1 {
         margin: 0;
-        font: 700 clamp(40px, 5.2vw, 92px)/.98 Manrope, sans-serif;
+        font: 700 clamp(40px, 6.25vw, 104px)/.98 Manrope, sans-serif;
         letter-spacing: -.075em;
       }
-      .hero-overlay-copy h1 span { display: block; color: #ff3640; }
+      .hero-overlay-copy h1 span {
+        display: block;
+        color: #ff424b;
+        text-shadow: 0 0 24px #ff18254d, 0 3px 16px #0009;
+      }
       .hero-overlay-copy p {
-        max-width: 42ch;
-        margin: 22px 0;
+        max-width: 54ch;
+        margin: 16px 0 8px;
         font-size: clamp(16px, 1.35vw, 21px);
         line-height: 1.5;
       }
@@ -726,36 +733,54 @@
       }
       .hero-overlay-copy a svg { width: 24px; height: 24px; fill: currentColor; }
       .hero-overlay-copy a:hover { color: #ffb6bb; }
-      @media (max-width: 1100px) {
-        .partnership-steps { grid-template-columns: 1fr; }
-        .partnership-step {
-          grid-template-columns: auto 1fr;
-          text-align: left;
-          min-height: 0;
-          gap: 16px;
-          padding: 20px;
-        }
-        .partnership-step h3 { margin-bottom: 4px; }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-film img { animation: hero-drift 22s ease-in-out infinite alternate; }
+        .hero-film::after { animation: film-grain .85s steps(1) infinite; }
+        .hero-overlay-copy h1 span { animation: headline-glow 5s ease-in-out infinite; }
+        .partnership-step { transition: transform .3s ease, border-color .3s ease; }
+        .partnership-step:hover { transform: translateX(-6px); border-color: #ff777e; }
+      }
+      .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
+      @keyframes hero-drift {
+        to { transform: scale(1.045); }
+      }
+      @keyframes film-grain {
+        0%, 100% { transform: translate(0, 0); }
+        12% { transform: translate(-8px, 6px); }
+        25% { transform: translate(10px, -12px); }
+        39% { transform: translate(-14px, -5px); }
+        50% { transform: translate(4px, 11px); }
+        64% { transform: translate(12px, 2px); }
+        75% { transform: translate(-4px, -10px); }
+        87% { transform: translate(-10px, 14px); }
+      }
+      @keyframes headline-glow {
+        50% { text-shadow: 0 0 34px #ff18258c, 0 3px 16px #0009; }
+      }
+      @media (max-width: 900px) {
+        .partnership-step { padding: 15px; gap: 12px; }
+        .partnership-step-icon { width: 38px; height: 38px; }
       }
       @media (max-width: 760px) {
         .hero {
           grid-template-columns: 1fr;
-          gap: 0;
-          padding: 0;
-          min-height: 0;
+          align-content: end;
+          gap: 20px;
+          padding: 40px 16px 24px 12px;
         }
-        .hero-film, .hero-overlay-copy { grid-area: 1 / 1 / 2 / 2; }
-        .hero-film { inset: 0; clip-path: none; }
-        .hero-film::before { background: linear-gradient(180deg, #130d0a44, #130d0a77 54%, transparent 88%); }
-        .hero-overlay-copy {
-          margin: 0;
-          padding: 40px 22px clamp(130px, 35vw, 240px);
+        .hero-film::before {
+          background: linear-gradient(0deg, #100b08e6, #100b0899 54%, transparent 84%),
+            radial-gradient(ellipse at 100% 74%, #c411283d, transparent 48%);
         }
-        .hero-overlay-copy h1 { font-size: clamp(32px, 10vw, 64px); }
-        .hero-overlay-copy p { margin: 16px 0; }
-        .partnership-steps { padding: 24px 66px 24px 16px; }
-        .partnership-step { gap: 12px; padding: 16px; }
-        .partnership-step-icon { width: 40px; height: 40px; }
+        .hero-overlay-copy h1 { font-size: clamp(32px, 10.5vw, 64px); }
+        .hero-overlay-copy p { font-size: 15px; margin: 12px 0 4px; }
+        .partnership-steps { width: min(100%, 440px); padding-right: 50px; gap: 8px; }
+        .partnership-step { padding: 12px; border-radius: 12px; }
+        .partnership-step h3 { margin-bottom: 2px; font-size: 16px; }
+        .partnership-step p { font-size: 13px; }
+      }
+      @media (max-width: 360px) {
+        .partnership-step { gap: 8px; padding: 10px; }
       }
     </style>
   </body>
