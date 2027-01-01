@@ -229,6 +229,44 @@
     </style>
   <link rel="stylesheet" href="site-nav.css?v=4">
   <style>
+    .zp-header.home-nav {
+      background: #c81020;
+      border-bottom-color: #aa101e;
+      color: #fff;
+    }
+    .home-nav .zp-logo {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .home-nav .zp-links > a:is(:hover, [aria-current="page"]) {
+      color: #fff;
+      border-color: #fff;
+    }
+    .home-nav .zp-ask summary { border-color: #ffffffa6; }
+    .home-nav .zp-ask summary::before {
+      background: currentColor;
+      animation: none;
+    }
+    .home-nav .zp-ask summary:hover, .home-nav .zp-ask[open] summary {
+      background: #fff;
+      color: #aa101e;
+    }
+    .home-nav .zp-ask-options { color: #17181a; }
+    .home-nav .zp-menu:not([hidden]) {
+      background: transparent;
+      color: #fff;
+      border-color: #ffffffa6;
+    }
+    @media (max-width: 720px) {
+      .home-nav .zp-links { border-top-color: #ffffff59; }
+      .home-nav .zp-links > a[aria-current="page"] { background: #a50e1b; }
+    }
+    .home-nav :is(.zp-logo, .zp-menu, .zp-links > a, .zp-ask summary):focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
     .partnership-process {
       scroll-margin-top: 80px;
       padding: clamp(26px, 3.5vw, 50px) clamp(20px, 5vw, 80px);
@@ -288,7 +326,7 @@
 </head>
   <body>
 <a class="zp-skip" href="#main-content">Skip to content</a>
-<header class="zp-header">
+<header class="zp-header home-nav">
   <a class="zp-logo" href="index.html"><img src="nav-zupotsu.webp" alt="Zupotsu" width="106" height="46"></a>
   <button class="zp-menu" type="button" aria-label="Menu" aria-controls="site-links" aria-expanded="false" hidden>
     <span aria-hidden="true"></span>
