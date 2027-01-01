@@ -6,7 +6,7 @@ if (siteFooter) {
     <div class="zp-footer__main">
       <div class="zp-footer__brand">
         <a href="index.html"><img class="zp-footer__mark" src="zupotsu-short-mark-transparent.webp" width="58" height="58" alt="Zupotsu home" loading="lazy" decoding="async"></a>
-        <p>The platform that turns sports opportunity into brand momentum.</p>
+        <p>We help brands build and measure sports partnerships.</p>
       </div>
       <div class="zp-footer__column">
         <b>Explore</b>
