@@ -187,7 +187,7 @@
       @media (max-width:650px) { .nav { height:68px; }.nav-links { display:none; }.nav-actions { margin-left:auto; }.nav-ai { min-height:38px; padding:0 10px; font-size:9px; }.nav-contact { display:none; }.quick-actions { bottom:26px; gap:9px; }.quick-action,.quick-action.ai { width:50px; min-width:50px; height:50px; }.quick-action svg,.quick-action.ai img { width:29px; height:29px; } }
 
     </style>
-  <link rel="stylesheet" href="site-nav.css?v=4">
+  <link rel="stylesheet" href="site-nav.css?v=5">
   <script src="section-stack.js" defer></script>
   <script src="hero-pointer.js?v=2" defer></script>
   <style>
@@ -365,12 +365,12 @@
   </button>
   <nav class="zp-links" id="site-links" aria-label="Primary navigation">
     <a href="index.html" aria-current="page">Home</a>
-    <a href="team.html">Team</a>
     <a href="catalogue.html">Catalogue</a>
+    <a href="team.html">Team</a>
     <a href="faq.html">FAQ</a>
     <a href="contact.html">Contact</a>
     <details class="zp-ask">
-      <summary>Ask Zupotsu</summary>
+      <summary><img src="nav-ai.webp" width="28" height="28" alt="">Ask Zupotsu</summary>
       <div class="zp-ask-options">
         <a href="ai.html"><img src="nav-ai.webp" width="28" height="28" alt="">Chat with AI</a>
         <a href="https://wa.me/919987831843" target="_blank" rel="noopener noreferrer">
@@ -387,7 +387,7 @@
           <video id="home-hero-video" poster="home-hero-badminton.jpg" data-src="home-hero-badminton.mp4?v=2" data-mobile-src="home-hero-badminton-mobile.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
         </div>
         <canvas class="hero-motion-trail" aria-hidden="true"></canvas>
-        <div class="hero-overlay-copy"><h1>Find your next <span class="hero-winning">winning</span> <span class="hero-partnership">partnership.</span></h1><p>Discover sports opportunities that move brands and people.</p></div>
+        <div class="hero-overlay-copy"><h1>Find your next <span class="hero-winning">winning</span> <span class="hero-partnership">partnership.</span></h1><p>Zupotsu helps brands find athletes, teams and events, plan sponsorships and measure campaign results.</p></div>
       </section>
       <div class="section-stack" id="what-we-do">
         <div class="partnership-overview stack-panel">
@@ -395,7 +395,7 @@
             <div class="intro-grid reveal">
               <h2 id="what-we-do-heading">What we <span>do.</span></h2>
               <div class="intro-copy-wrap">
-                <p class="intro-copy">We help brands find the right athletes, teams, and events for their campaigns. We bring those partnerships to life through content, sponsorships, and fan experiences, then measure how they perform.</p>
+                <p class="intro-copy">Explore the catalogue to find a partner for your audience. Share your goals with us and we’ll help you plan the campaign, from athlete content to live fan experiences.</p>
                 <a class="intro-team-link" href="catalogue.html">Explore the catalogue</a>
               </div>
             </div>
@@ -538,7 +538,7 @@
         opacity:.54; mix-blend-mode:overlay;
         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
       }
-      .hero-overlay-copy{position:absolute;z-index:4;left:max(8px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));max-width:calc(100% - 80px);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.45)}.hero-overlay-copy h1{margin:0;white-space:normal;text-wrap:balance;font:700 clamp(34px,5vw,78px)/.92 Manrope,sans-serif;letter-spacing:-.075em}.hero-overlay-copy h1 span{display:inline;color:#fff}.hero-overlay-copy p{margin:18px 0 0;color:rgba(255,255,255,.88);font-size:clamp(14px,1.25vw,19px)}.hero-overlay-copy a{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 19px;background:#fff;color:#111;text-shadow:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:background .2s ease,color .2s ease}.hero-overlay-copy a:hover{background:#e20b18;color:#fff}.hero-overlay-copy a b{font-size:15px}@media(max-width:650px){.hero-overlay-copy{max-width:calc(100% - 24px)}.hero-overlay-copy h1{font-size:clamp(34px,10vw,56px)}.hero-overlay-copy p{line-height:1.4}.hero-overlay-copy a{margin-top:18px}}
+      .hero-overlay-copy{position:absolute;z-index:4;left:max(8px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));max-width:calc(100% - 80px);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.45)}.hero-overlay-copy h1{margin:0;white-space:normal;text-wrap:balance;font:700 clamp(34px,5vw,78px)/.92 Manrope,sans-serif;letter-spacing:-.075em}.hero-overlay-copy h1 span{display:inline;color:#fff}.hero-overlay-copy p{max-width:62ch;margin:18px 0 0;color:rgba(255,255,255,.88);font-size:clamp(14px,1.25vw,19px)}.hero-overlay-copy a{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 19px;background:#fff;color:#111;text-shadow:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:background .2s ease,color .2s ease}.hero-overlay-copy a:hover{background:#e20b18;color:#fff}.hero-overlay-copy a b{font-size:15px}@media(max-width:650px){.hero-overlay-copy{max-width:calc(100% - 24px)}.hero-overlay-copy h1{font-size:clamp(34px,10vw,56px)}.hero-overlay-copy p{line-height:1.4}.hero-overlay-copy a{margin-top:18px}}
       .nav-ai{position:relative;overflow:visible}.nav-ai::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,255,255,.55);border-radius:inherit;opacity:0;animation:aiHighlight 2.8s ease-out infinite;pointer-events:none}@keyframes aiHighlight{0%,55%{opacity:0;transform:scale(.94)}65%{opacity:.9}100%{opacity:0;transform:scale(1.1)}}
       @media (max-width: 720px) {
         .hero {
