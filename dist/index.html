@@ -460,16 +460,21 @@
       .hero{background:#120607!important}
       .hero{min-height:calc(100svh - 70px)!important}
       .hero-film { position:absolute; inset:0; isolation:isolate; overflow:hidden; background:#211a15; }
-      .hero-film video { display:block; width:100%; height:100%; object-fit:cover; object-position:center 68%; }
+      .hero-film video {
+        display:block; width:100%; height:100%; object-fit:cover; object-position:center 68%;
+        filter:saturate(.82) contrast(.93) blur(.4px);
+      }
       .hero-film::before, .hero-film::after {
         content:""; position:absolute; inset:0; pointer-events:none;
       }
       .hero-film::before {
-        background:linear-gradient(0deg,#1b100ce6,transparent 51%),radial-gradient(ellipse at center,transparent 30%,#21160f80 100%);
+        background:
+          linear-gradient(0deg,#130d0aee 0%,#1b120dc4 25%,#21160f2e 65%,#21160f14),
+          radial-gradient(ellipse at center,transparent 30%,#21160f70 100%);
       }
       .hero-film::after {
-        opacity:.58; mix-blend-mode:overlay;
-        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+        opacity:.54; mix-blend-mode:overlay;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
       }
       .hero-film-toggle {
         position:absolute; z-index:2; bottom:18px; right:18px; min-height:44px;
@@ -477,7 +482,7 @@
         color:#fff; background:#201610d9; cursor:pointer; font:600 13px "DM Sans",sans-serif;
       }
       .hero-film-toggle:focus-visible { outline:2px solid white; outline-offset:3px; }
-      .hero-overlay-copy{position:absolute;z-index:4;left:clamp(28px,5vw,80px);bottom:clamp(46px,8vw,105px);max-width:min(720px,70vw);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.45)}.hero-overlay-copy h1{margin:0;font:700 clamp(34px,5vw,78px)/.92 Manrope,sans-serif;letter-spacing:-.075em}.hero-overlay-copy h1 span{display:inline;color:#fff}.hero-overlay-copy h1 .hero-partnership{color:#e20b18}.hero-overlay-copy p{margin:18px 0 0;color:rgba(255,255,255,.88);font-size:clamp(14px,1.25vw,19px)}.hero-overlay-copy a{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 19px;background:#fff;color:#111;text-shadow:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:background .2s ease,color .2s ease}.hero-overlay-copy a:hover{background:#e20b18;color:#fff}.hero-overlay-copy a b{font-size:15px}@media(max-width:650px){.hero-overlay-copy{left:24px;bottom:50px;max-width:calc(100% - 48px)}.hero-overlay-copy h1{font-size:clamp(34px,10vw,56px)}.hero-overlay-copy p{line-height:1.4}.hero-overlay-copy a{margin-top:18px}}
+      .hero-overlay-copy{position:absolute;z-index:4;left:clamp(28px,5vw,80px);bottom:clamp(46px,8vw,105px);max-width:min(720px,70vw);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.45)}.hero-overlay-copy h1{margin:0;font:700 clamp(34px,5vw,78px)/.92 Manrope,sans-serif;letter-spacing:-.075em}.hero-overlay-copy h1 span{display:inline;color:#fff}.hero-overlay-copy p{margin:18px 0 0;color:rgba(255,255,255,.88);font-size:clamp(14px,1.25vw,19px)}.hero-overlay-copy a{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 19px;background:#fff;color:#111;text-shadow:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:background .2s ease,color .2s ease}.hero-overlay-copy a:hover{background:#e20b18;color:#fff}.hero-overlay-copy a b{font-size:15px}@media(max-width:650px){.hero-overlay-copy{left:24px;bottom:50px;max-width:calc(100% - 48px)}.hero-overlay-copy h1{font-size:clamp(34px,10vw,56px)}.hero-overlay-copy p{line-height:1.4}.hero-overlay-copy a{margin-top:18px}}
       .nav-ai{position:relative;overflow:visible}.nav-ai::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,255,255,.55);border-radius:inherit;opacity:0;animation:aiHighlight 2.8s ease-out infinite;pointer-events:none}@keyframes aiHighlight{0%,55%{opacity:0;transform:scale(.94)}65%{opacity:.9}100%{opacity:0;transform:scale(1.1)}}
       @media (max-width: 720px) {
         .hero {
@@ -504,6 +509,7 @@
           line-height: 1.02;
         }
         .hero-overlay-copy h1 .hero-winning { color: inherit; }
+        .hero-overlay-copy h1 .hero-partnership { color: #e20b18; }
         .hero-overlay-copy p {
           margin: 12px 0 0;
           color: #54555b !important;
