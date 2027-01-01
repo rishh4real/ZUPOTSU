@@ -215,6 +215,39 @@
   <link rel="stylesheet" href="site-nav.css?v=4">
   <script src="section-stack.js" defer></script>
   <style>
+    .recent-collabs {
+      scroll-margin-top: 80px;
+      padding: clamp(42px, 6vw, 84px) clamp(22px, 5vw, 80px);
+      background: #fff;
+      color: #151515;
+    }
+    .recent-collabs-inner { max-width: 1320px; margin-inline: auto; }
+    .recent-collabs h2 {
+      margin: 0 0 clamp(20px, 3vw, 38px);
+      font: 800 clamp(34px, 5vw, 68px)/1.02 "Manrope", sans-serif;
+      letter-spacing: -.07em;
+    }
+    .recent-collabs h2 span { color: #e20b18; }
+    .recent-collabs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 40px);
+    }
+    .recent-collabs figure { margin: 0; }
+    .recent-collabs img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .recent-collabs figcaption {
+      padding-top: 12px;
+      font: 700 clamp(15px, 1.5vw, 20px)/1.35 "Manrope", sans-serif;
+    }
+    @media (max-width: 720px) {
+      .recent-collabs-grid { grid-template-columns: 1fr; }
+    }
+
     body:has(.section-stack) { overflow-x: clip; }
     .section-stack {
       --stack-header-height: 70px;
@@ -412,6 +445,21 @@
           <article class="testimonial-card"><span class="testimonial-quote-mark" aria-hidden="true">“</span><p>Zupotsu’s vision is exciting—its ability to reach multiple consumer segments can help spur real growth.</p><div class="testimonial-person"><img class="testimonial-avatar" src="testimonial-amit.png" alt="Amit Duggal" /><div><b>Amit Duggal</b><span>Founder · Monkeyminds, ex-Madison</span></div></div></article>
           <article class="testimonial-card"><span class="testimonial-quote-mark" aria-hidden="true">“</span><p>Zupotsu can create an unprecedented shift in sports marketing by linking brands with diverse sports opportunities.</p><div class="testimonial-person"><img class="testimonial-avatar" src="testimonial-harish.png" alt="Harish Krishnamachar" /><div><b>Harish Krishnamachar</b><span>Sports management professional</span></div></div></article>
           <article class="testimonial-card"><span class="testimonial-quote-mark" aria-hidden="true">“</span><p>Sports offer an immersive platform for authentic engagement. Zupotsu is a step in the right direction.</p><div class="testimonial-person"><img class="testimonial-avatar" src="testimonial-chiradeep.png" alt="Chiradeep Gupta" /><div><b>Chiradeep Gupta</b><span>Ex-Head of Media/Digital · Unilever</span></div></div></article>
+        </div>
+      </section>
+      <section class="recent-collabs" id="recent-collabs" aria-labelledby="recent-collabs-heading">
+        <div class="recent-collabs-inner">
+          <h2 id="recent-collabs-heading">Recent <span>Collabs.</span></h2>
+          <div class="recent-collabs-grid">
+            <figure>
+              <img src="home-hero-victory-01.webp" width="1920" height="1081" loading="lazy" decoding="async" alt="Pickleball players in red and white jerseys celebrating with a trophy">
+              <figcaption>Pickleball trophy celebration</figcaption>
+            </figure>
+            <figure>
+              <img src="home-hero-victory-02.webp" width="1920" height="1081" loading="lazy" decoding="async" alt="Chennai Super Champs players in yellow jerseys on stage">
+              <figcaption>Chennai Super Champs</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <aside class="quick-actions" aria-label="Quick actions"><a class="quick-action" href="https://wa.me/919987831843?text=Hi%20Zupotsu%2C%20I%27d%20like%20to%20connect." target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.5 12.5 0 0 0-10.7 19l-1.4 5 5.1-1.34A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.54-5.55-1.55l-.4-.24-3.02.8.81-2.95-.26-.42A10.22 10.22 0 1 1 16 26.2Zm5.6-7.62c-.3-.16-1.75-.86-2.02-.96-.27-.1-.47-.16-.67.16-.2.3-.76.96-.94 1.16-.17.2-.35.22-.65.08a8.16 8.16 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.08c-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.13-.27-.2-.57-.35Z"/></svg></a><a class="quick-action ai" href="ai.html" aria-label="Open Zupotsu AI"><span class="quick-ai-mark" aria-hidden="true"><img loading="lazy" decoding="async" src="zupotsu-short-mark-transparent.webp" width="28" height="28" alt=""><b>AI</b></span></a></aside>
