@@ -223,10 +223,20 @@
       {name:'Kolkata Knight Riders',sport:'Cricket Team',sub:'IPL team',tags:['cricket','content','featured'],photo:'catalogue-kkr.svg',identity:'IPL team',role:'Team'}
     ];
     assets.content=[...featuredPicks,...assets.content.filter(item=>item.name!=='IPL 2026')];
+    // Only request portraits near the viewport, including the next cards in each row.
+    const imageObserver=new IntersectionObserver(entries=>{
+      for(const {target: image, isIntersecting} of entries){
+        if(!isIntersecting)continue;
+        imageObserver.unobserve(image);
+        image.src=image.dataset.src;
+        delete image.dataset.src;
+      }
+    },{rootMargin:'320px 480px'});
+
     function visual(asset,eager=false){
       if(!asset.photo)return '<span class="image-placeholder" aria-hidden="true"></span>';
       const url=asset.photo.replace(/[&"<>]/g,char=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'})[char]);
-      return '<img src="'+url+'" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'">';
+      return '<img '+(eager?'src':'data-src')+'="'+url+'" alt="" decoding="async">';
     }
     function shortlist(){try{return JSON.parse(localStorage.getItem('zupotsu-shortlist')||'[]')}catch(e){return []}}
     function card(asset,type,index){
@@ -235,7 +245,7 @@
       return '<article class="card" data-type="'+type+'" data-index="'+index+'" data-tags="'+asset.tags.join(' ')+'" data-search="'+search+'">'+
         (content?'':'<button class="compare-toggle" type="button" aria-label="Compare '+asset.name+'">+</button>')+
         '<div class="meta"><span>'+asset.sport+'</span><span>'+(content?'Opportunity':'Athlete')+'</span></div>'+
-        '<div class="'+(content?'content-visual':'portrait')+'">'+visual(asset,(type==='cricket'&&index<featuredCricket.length)||(type==='football'&&index<2))+'</div>'+
+        '<div class="'+(content?'content-visual':'portrait')+'">'+visual(asset)+'</div>'+
         '<div class="copy"><h3>'+asset.name+'</h3><p>'+asset.sub+'</p></div>'+
         '<div class="actions"><button class="view-more" type="button" aria-label="View '+asset.name+' profile">View profile <span aria-hidden="true">↗</span></button></div></article>';
     }
@@ -246,35 +256,37 @@
         image.classList.toggle('wide-portrait',image.naturalWidth > image.naturalHeight * 1.4);
       }
     },true);
+    const template=document.createElement('template');
     function render(){
       for(const [type,track] of Object.entries(rows)){
         const current=Array.from(track.children);
         assets[type].forEach((asset,index)=>{
           const markup=card(asset,type,index);
           if(current[index]?.catalogueMarkup===markup)return;
-          const template=document.createElement('template');
           template.innerHTML=markup;
           const element=template.content.firstElementChild;
           element.catalogueMarkup=markup;
           const previous=current[index];
           const previousImage=previous?.querySelector('.portrait img');
           const nextImage=element.querySelector('.portrait img');
-          if(previousImage&&nextImage&&previousImage.getAttribute('src')===nextImage.getAttribute('src')&&
+          if(previousImage&&nextImage&&(previousImage.dataset.src||previousImage.getAttribute('src'))===nextImage.dataset.src&&
             previous.querySelector('h3').textContent===element.querySelector('h3').textContent){
             Object.assign(previous.dataset,element.dataset);
             previous.catalogueMarkup=markup;
             for(const selector of ['.meta','.copy','.actions']){
               previous.querySelector(selector).replaceWith(element.querySelector(selector));
             }
-          }else if(previous)previous.replaceWith(element);
-          else track.append(element);
+          }else{
+            if(previous)previous.replaceWith(element);
+            else track.append(element);
+          }
         });
         while(track.children.length>assets[type].length)track.lastElementChild.remove();
+        track.querySelectorAll('img[data-src]').forEach(image=>imageObserver.observe(image));
       }
     }
-    render();
     function update(){const q=document.querySelector('#search').value.toLowerCase().trim();let total=0;document.querySelectorAll('.card').forEach(function(c){const show=(active==='all'||c.dataset.tags.includes(active))&&c.dataset.search.includes(q);c.classList.toggle('hidden',!show);if(show)total++});document.querySelectorAll('.shelf').forEach(function(s){s.style.display=[].slice.call(s.querySelectorAll('.card')).some(function(c){return !c.classList.contains('hidden')})?'block':'none'});document.querySelector('#empty').classList.toggle('show',!total)}
-    document.querySelector('#filter-toggle').onclick=function(){document.querySelector('#filters').classList.toggle('show')};document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){active=b.dataset.filter;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});update()}});document.querySelector('#search').oninput=update;document.querySelector('#reset').onclick=function(){active='all';document.querySelector('#search').value='';document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x.dataset.filter==='all')});update()};document.querySelector('#sort').onchange=function(){const value=this.value;if(value==='featured'){render();update();return}Object.keys(rows).forEach(function(type){const list=assets[type].slice().sort(function(a,b){return value==='name'?a.name.localeCompare(b.name):a.sport.localeCompare(b.sport)});rows[type].innerHTML=list.map(function(a){return card(a,type,assets[type].indexOf(a))}).join('')});update()};
+    document.querySelector('#filter-toggle').onclick=function(){document.querySelector('#filters').classList.toggle('show')};document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){active=b.dataset.filter;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});update()}});document.querySelector('#search').oninput=update;document.querySelector('#reset').onclick=function(){active='all';document.querySelector('#search').value='';document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x.dataset.filter==='all')});update()};document.querySelector('#sort').onchange=function(){const value=this.value;if(value==='featured'){render();update();return}Object.keys(rows).forEach(function(type){const list=assets[type].slice().sort(function(a,b){return value==='name'?a.name.localeCompare(b.name):a.sport.localeCompare(b.sport)});rows[type].innerHTML=list.map(function(a){return card(a,type,assets[type].indexOf(a))}).join('');rows[type].querySelectorAll('img[data-src]').forEach(image=>imageObserver.observe(image))});update()};
     const profileDialog=document.querySelector('#modal');
     let profileTrigger=null;
     document.addEventListener('click',function(event){
@@ -325,9 +337,17 @@
       }
       prev.addEventListener('click',()=>scroll(-1));
       next.addEventListener('click',()=>scroll(1));
-      track.addEventListener('scroll',updateArrows,{passive:true});
-      new ResizeObserver(updateArrows).observe(track);
-      new MutationObserver(updateArrows).observe(track,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+      let frame=0;
+      function scheduleArrows(){
+        if(frame)return;
+        frame=requestAnimationFrame(()=>{
+          frame=0;
+          updateArrows();
+        });
+      }
+      track.addEventListener('scroll',scheduleArrows,{passive:true});
+      new ResizeObserver(scheduleArrows).observe(track);
+      new MutationObserver(scheduleArrows).observe(track,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
       updateArrows();
     });
   </script>
@@ -341,20 +361,20 @@
       })});
 
 
-      function smartMatch(card,query){
-        if(!query)return true;
-        const searchable=card.dataset.search;
+
         const ignored=['for','and','the','a','an','with','campaign','brand','partnership','route','routes'];
         const aliases={youth:['rising'],young:['rising'],audience:['fan'],fans:['fan'],matchday:['fan'],digital:['digital'],social:['digital'],storytelling:['digital'],ipl:['cricket'],cricket:['cricket'],kabaddi:['kabaddi'],player:['athlete'],players:['athlete'],athlete:['athlete'],content:['content']};
-        return query.split(/\s+/).every(function(term){
+      function smartMatch(card,terms){
+        const searchable=card.dataset.search;
+        return terms.every(function(term){
           if(!term||ignored.includes(term))return true;
           if(searchable.includes(term))return true;
           return (aliases[term]||[]).some(function(alias){return searchable.includes(alias)})
         })
       }
       function enhancedUpdate(){
-        const q=document.querySelector('#search').value.toLowerCase().trim();let total=0;
-        document.querySelectorAll('.card').forEach(function(card){const show=(active==='all'||card.dataset.tags.includes(active))&&smartMatch(card,q);card.classList.toggle('hidden',!show);if(show)total++});
+        const terms=document.querySelector('#search').value.toLowerCase().trim().split(/\s+/);let total=0;
+        document.querySelectorAll('.card').forEach(function(card){const show=(active==='all'||card.dataset.tags.includes(active))&&smartMatch(card,terms);card.classList.toggle('hidden',!show);if(show)total++});
         document.querySelectorAll('.shelf').forEach(function(shelf){shelf.style.display=[].slice.call(shelf.querySelectorAll('.card')).some(function(card){return !card.classList.contains('hidden')})?'block':'none'});
         document.querySelector('#empty').classList.toggle('show',!total);
         document.querySelectorAll('.catalogue-jump a').forEach(link=>{
@@ -364,7 +384,6 @@
       }
       update=enhancedUpdate;
       document.querySelector('#search').oninput=enhancedUpdate;
-      document.querySelectorAll('.chip').forEach(function(chip){chip.addEventListener('click',function(){setTimeout(enhancedUpdate,0)})});
       render();enhancedUpdate();
 
       const drawer=document.querySelector('#filters'),backdrop=document.querySelector('#filter-backdrop');
@@ -627,9 +646,10 @@
           slide.setAttribute('aria-hidden',String(!visible));
         });
       }
+      let visible=false;
       function restart(){
         clearInterval(timer);
-        if(!motion.matches&&!document.hidden&&!carousel.matches(':hover,:focus-within')){
+        if(visible&&!motion.matches&&!document.hidden&&!carousel.matches(':hover,:focus-within')){
           timer=setInterval(()=>show(index+1),2500);
         }
       }
@@ -656,7 +676,10 @@
       carousel.addEventListener('focusout',()=>requestAnimationFrame(restart));
       motion.addEventListener('change',restart);
       document.addEventListener('visibilitychange',restart);
-      restart();
+      new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        restart();
+      }).observe(carousel);
     })();
   </script>
 <style>
