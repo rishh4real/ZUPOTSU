@@ -54,7 +54,7 @@
       .quick-action.ai img { display:block; width:36px; height:36px; object-fit:contain; }
       .quick-action.ai b { font-size:10px; letter-spacing:.08em; color:#fff; }
       .intro { position:relative; isolation:isolate; overflow:hidden; background:var(--cream); color:var(--ink); padding:clamp(76px,11vw,160px) clamp(24px,10vw,160px); }
-      .intro::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.16; background:url('zupotsu-sports-equipment.webp') center/cover no-repeat; }
+      .intro::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.16; background:url('catalogue-football.webp') center/cover no-repeat; }
       .intro-cursor-glow { position:absolute; z-index:0; left:50%; top:50%; width:min(34vw,440px); aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; opacity:0; background:radial-gradient(circle,rgba(237,7,22,.15) 0%,rgba(237,7,22,.07) 33%,transparent 70%); filter:blur(10px); transition:left .16s ease-out,top .16s ease-out,opacity .3s ease; }
       .intro.has-pointer .intro-cursor-glow { opacity:1; }
       .intro-grid { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(270px,.55fr); gap:64px; align-items:end; max-width:1320px; margin:auto; }
@@ -279,10 +279,12 @@
       z-index: -1;
       background:
         linear-gradient(to bottom, transparent 30%, var(--cream) 100%),
-        url('zupotsu-court-texture.webp') right top / cover no-repeat;
-      opacity: .4;
+        url('catalogue-golf.webp') right top / cover no-repeat;
+      opacity: .12;
       pointer-events: none;
     }
+    .partnership-overview::before, #team::before { filter: grayscale(1); }
+    #team::before { opacity: .1; }
     .what-we-do {
       scroll-margin-top: 80px;
       padding: clamp(44px, 6vw, 88px) 0 clamp(28px, 4vw, 54px);
@@ -351,7 +353,7 @@
       .partnership-steps { grid-template-columns: 1fr; }
     }
   </style>
-  <link rel="stylesheet" href="site-footer.css?v=1">
+  <link rel="stylesheet" href="site-footer.css?v=2">
   <script src="site-footer.js?v=1" defer></script>
 </head>
   <body>

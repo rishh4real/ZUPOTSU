@@ -14,10 +14,10 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: .38;
+  opacity: .28;
   pointer-events: none;
-  background: url('zupotsu-team-collage-transparent.webp') center calc(100% + 120px) / min(1250px, 96vw) auto no-repeat;
-  filter: sepia(1) saturate(7) hue-rotate(322deg) brightness(1.16) contrast(.72);
+  background: linear-gradient(#000, transparent 85%), url('catalogue-football.webp') center 24% / cover no-repeat;
+  filter: grayscale(1);
 }
 
 .zp-footer__inner {
