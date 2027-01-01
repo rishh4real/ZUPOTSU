@@ -8,30 +8,47 @@ if (context) {
   const segments = [];
   let previous;
   let frame = 0;
+  let dirty;
+
+  function clearStrokes() {
+    if (!dirty) return;
+    context.clearRect(dirty.left, dirty.top, dirty.right - dirty.left, dirty.bottom - dirty.top);
+    dirty = undefined;
+  }
 
   function clearTrail() {
     cancelAnimationFrame(frame);
     frame = 0;
     previous = undefined;
     segments.length = 0;
-    context.clearRect(0, 0, trail.clientWidth, trail.clientHeight);
+    clearStrokes();
   }
 
   function resizeTrail() {
+    clearTrail();
+    if (!motion.matches) {
+      trail.width = trail.height = 0;
+      return;
+    }
     const ratio = Math.min(devicePixelRatio || 1, 2);
     trail.width = Math.round(trail.clientWidth * ratio);
     trail.height = Math.round(trail.clientHeight * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.lineCap = 'round';
-    clearTrail();
   }
 
   function draw(now) {
     frame = 0;
-    context.clearRect(0, 0, trail.clientWidth, trail.clientHeight);
+    clearStrokes();
     while (segments.length && now - segments[0].time >= duration) segments.shift();
 
     for (const { start, end, time } of segments) {
+      // Limit repainting to the area touched by the two strokes.
+      dirty ??= { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
+      dirty.left = Math.min(dirty.left, start.x - 2, end.x - 2);
+      dirty.top = Math.min(dirty.top, start.y - 2, end.y - 2);
+      dirty.right = Math.max(dirty.right, start.x + 6, end.x + 6);
+      dirty.bottom = Math.max(dirty.bottom, start.y + 7, end.y + 7);
       const life = Math.max(0, 1 - (now - time) / duration);
       context.globalAlpha = life * .82;
       context.lineWidth = 2.5 * life;
