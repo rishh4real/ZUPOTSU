@@ -47,7 +47,7 @@
     @media(max-width:820px){.nav .shortlist-link{right:16px;bottom:78px;display:inline-flex;padding:11px 14px;font-size:11px}}
   </style>
 <link rel="stylesheet" href="site-nav.css?v=5">
-<link rel="stylesheet" href="catalogue-brief.css">
+<link rel="stylesheet" href="catalogue-brief.css?v=2">
   <link rel="stylesheet" href="site-footer.css?v=1">
   <script src="site-footer.js?v=1" defer></script>
 </head>
@@ -87,18 +87,26 @@
   </nav>
 </header>
 <script src="site-nav.js?v=3" defer></script>
-  <section class="catalogue-hero">
+  <section class="catalogue-hero" aria-labelledby="catalogue-heading">
+    <div class="catalogue-intro">
+      <h1 id="catalogue-heading">Find your next <em>sports partner.</em></h1>
+      <p>Explore athletes, teams and events. View their profiles, then tell us who you want to reach and what your campaign should achieve.</p>
+      <div class="catalogue-actions">
+        <a href="#enquire">Plan your partnership</a>
+        <a href="#browse">Browse catalogue ↓</a>
+      </div>
+    </div>
     <div class="catalogue-poster-carousel" aria-label="Featured sports opportunities">
       <a class="catalogue-poster is-active" href="#cricket-row">
         <img src="catalogue-cricket.webp" fetchpriority="high" alt="Royal Challengers Bengaluru celebrating with the trophy">
         <span>Cricket</span>
       </a>
       <a class="catalogue-poster" href="#football-row" tabindex="-1" aria-hidden="true">
-        <img src="catalogue-football.webp" alt="Qatar and Senegal playing in a packed stadium">
+        <img fetchpriority="low" decoding="async" src="catalogue-football.webp" alt="Qatar and Senegal playing in a packed stadium">
         <span>Football</span>
       </a>
       <a class="catalogue-poster" href="#golf-row" tabindex="-1" aria-hidden="true">
-        <img src="catalogue-golf.webp" alt="Tommy Fleetwood teeing off at the DP World India Championship">
+        <img fetchpriority="low" decoding="async" src="catalogue-golf.webp" alt="Tommy Fleetwood teeing off at the DP World India Championship">
         <span>Golf</span>
       </a>
       <button class="catalogue-poster-arrow prev" type="button" aria-label="Previous poster">‹</button>
@@ -108,27 +116,6 @@
   <section class="tools"><button class="filter" id="filter-toggle">Filters +</button><div class="right"><input class="search" id="search" type="search" placeholder="Try “youth fan campaign”"><select id="sort"><option value="featured">Sort: featured</option><option value="name">Sort: A–Z</option><option value="sport">Sort: sport</option></select><button class="reset" id="reset">× Reset</button></div></section>
   <div class="filter-backdrop" id="filter-backdrop"></div><section class="filters" id="filters" aria-label="Catalogue filters"><button class="filter-close" id="filter-close" aria-label="Close filters">×</button><h3>Refine your search</h3><p>Find opportunities by sport, asset type and campaign direction.</p><div class="filter-group"><strong>Asset type</strong><button class="chip active" data-filter="all">All opportunities</button><button class="chip" data-filter="athlete">Athletes</button><button class="chip" data-filter="content">Content</button></div><div class="filter-group"><strong>Sport</strong><button class="chip" data-filter="cricket">Cricket</button><button class="chip" data-filter="football">Football</button><button class="chip" data-filter="golf">Golf</button><button class="chip" data-filter="kabaddi">Kabaddi</button></div><div class="filter-group"><strong>Campaign fit</strong><button class="chip" data-filter="fan">Fan engagement</button><button class="chip" data-filter="digital">Digital storytelling</button><button class="chip" data-filter="rising">Rising talent</button></div></section>
   <main id="main-content" tabindex="-1">
-    <nav class="catalogue-jump" aria-label="Browse catalogue sections">
-      <a href="#cricket-row">Cricket</a>
-      <a href="#football-row">Football</a>
-      <a href="#women-row">Women’s cricket</a>
-      <a href="#content-row">Zupotsu’s Picks</a>
-      <a href="#other-row">More sports</a>
-      <a href="#golf-row">Golf</a>
-      <a href="#kabaddi-row">Kabaddi</a>
-    </nav>
-    <section class="opportunities"><div class="shelf-head"><h2>Trending opportunities</h2><span class="view-all">Curated for brand briefs</span></div><div class="opportunity-grid"><article class="opportunity"><span class="tag">Cricket · 2026</span><h3>Cricket partnerships</h3><p>Compare athlete, digital and matchday routes for a high-attention cricket campaign.</p><button type="button" data-quick-search="IPL cricket">Explore cricket →</button></article><article class="opportunity"><span class="tag">Kabaddi · fan-first</span><h3>Build on the mat</h3><p>Discover athlete stories and activations designed for a young, highly engaged sports audience.</p><button type="button" data-quick-search="Kabaddi fan">Explore kabaddi →</button></article><article class="opportunity"><span class="tag">Content · culture</span><h3>Make the moment travel</h3><p>Turn a sports property into creator-ready content, community conversation and measurable impact.</p><button type="button" data-quick-search="digital content">Explore content →</button></article></div></section>
-    <section class="shelf" data-shelf="cricket"><div class="shelf-head"><h2>Indian Men Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous cricket profiles">‹</button><div class="shelf-track" id="cricket-row"></div><button class="row-arrow next" type="button" aria-label="Next cricket profiles">›</button></div></section>
-    <section class="shelf" data-shelf="women"><div class="shelf-head"><h2>Indian Women Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous women cricket profiles">‹</button><div class="shelf-track" id="women-row"></div><button class="row-arrow next" type="button" aria-label="Next women cricket profiles">›</button></div></section>
-    <section class="shelf" data-shelf="football"><div class="shelf-head"><h2>Football</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous football profiles">‹</button><div class="shelf-track" id="football-row"></div><button class="row-arrow next" type="button" aria-label="Next football profiles">›</button></div></section>
-    <section class="shelf" data-shelf="content"><div class="shelf-head"><h2>Zupotsu's Picks</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous sports picks">‹</button><div class="shelf-track" id="content-row"></div><button class="row-arrow next" type="button" aria-label="Next sports picks">›</button></div></section>
-    <section class="shelf" data-shelf="other"><div class="shelf-head"><h2>More Sports &amp; Opportunities</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous additional sports">‹</button><div class="shelf-track" id="other-row"></div><button class="row-arrow next" type="button" aria-label="Next additional sports">›</button></div></section>
-    <section class="shelf" data-shelf="golf">
-      <div class="shelf-head"><h2>Golf</h2></div>
-      <div class="shelf-track" id="golf-row"></div>
-    </section>
-    <section class="shelf" data-shelf="kabaddi"><div class="shelf-head"><h2>Kabaddi All Stars</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous kabaddi profiles">‹</button><div class="shelf-track" id="kabaddi-row"></div><button class="row-arrow next" type="button" aria-label="Next kabaddi profiles">›</button></div></section>
-    <p class="empty" id="empty">Nothing matches that search yet. Try another sport or reset your filters.</p>
     <section class="brief-panel" id="enquire" aria-labelledby="brief-heading">
       <div class="brief-intro">
         <h2 id="brief-heading">Plan your partnership.</h2>
@@ -152,6 +139,27 @@
         <p class="brief-status brief-wide" id="enquiry-status" role="status"></p>
       </form>
     </section>
+    <nav id="browse" class="catalogue-jump" aria-label="Browse catalogue sections">
+      <a href="#cricket-row">Cricket</a>
+      <a href="#football-row">Football</a>
+      <a href="#women-row">Women’s cricket</a>
+      <a href="#content-row">Zupotsu’s Picks</a>
+      <a href="#other-row">More sports</a>
+      <a href="#golf-row">Golf</a>
+      <a href="#kabaddi-row">Kabaddi</a>
+    </nav>
+    <section class="opportunities"><div class="shelf-head"><h2>Trending opportunities</h2><span class="view-all">Curated for brand briefs</span></div><div class="opportunity-grid"><article class="opportunity"><span class="tag">Cricket · 2026</span><h3>Cricket partnerships</h3><p>Compare athlete, digital and matchday routes for a high-attention cricket campaign.</p><button type="button" data-quick-search="IPL cricket">Explore cricket →</button></article><article class="opportunity"><span class="tag">Kabaddi · fan-first</span><h3>Build on the mat</h3><p>Discover athlete stories and activations designed for a young, highly engaged sports audience.</p><button type="button" data-quick-search="Kabaddi fan">Explore kabaddi →</button></article><article class="opportunity"><span class="tag">Content · culture</span><h3>Make the moment travel</h3><p>Turn a sports property into creator-ready content, community conversation and measurable impact.</p><button type="button" data-quick-search="digital content">Explore content →</button></article></div></section>
+    <section class="shelf" data-shelf="cricket"><div class="shelf-head"><h2>Indian Men Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous cricket profiles">‹</button><div class="shelf-track" id="cricket-row"></div><button class="row-arrow next" type="button" aria-label="Next cricket profiles">›</button></div></section>
+    <section class="shelf" data-shelf="women"><div class="shelf-head"><h2>Indian Women Cricketers</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous women cricket profiles">‹</button><div class="shelf-track" id="women-row"></div><button class="row-arrow next" type="button" aria-label="Next women cricket profiles">›</button></div></section>
+    <section class="shelf" data-shelf="football"><div class="shelf-head"><h2>Football</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous football profiles">‹</button><div class="shelf-track" id="football-row"></div><button class="row-arrow next" type="button" aria-label="Next football profiles">›</button></div></section>
+    <section class="shelf" data-shelf="content"><div class="shelf-head"><h2>Zupotsu's Picks</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous sports picks">‹</button><div class="shelf-track" id="content-row"></div><button class="row-arrow next" type="button" aria-label="Next sports picks">›</button></div></section>
+    <section class="shelf" data-shelf="other"><div class="shelf-head"><h2>More Sports &amp; Opportunities</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous additional sports">‹</button><div class="shelf-track" id="other-row"></div><button class="row-arrow next" type="button" aria-label="Next additional sports">›</button></div></section>
+    <section class="shelf" data-shelf="golf">
+      <div class="shelf-head"><h2>Golf</h2></div>
+      <div class="shelf-track" id="golf-row"></div>
+    </section>
+    <section class="shelf" data-shelf="kabaddi"><div class="shelf-head"><h2>Kabaddi All Stars</h2></div><div class="shelf-track-wrap"><button class="row-arrow prev" type="button" aria-label="Previous kabaddi profiles">‹</button><div class="shelf-track" id="kabaddi-row"></div><button class="row-arrow next" type="button" aria-label="Next kabaddi profiles">›</button></div></section>
+    <p class="empty" id="empty">Nothing matches that search yet. Try another sport or reset your filters.</p>
   </main>
   <footer class="zp-footer" id="site-footer" data-site-footer></footer>
   <dialog class="modal" id="modal" aria-labelledby="modal-name"><article class="modal-card" id="modal-card"><div class="modal-pic" id="modal-pic"><button class="close" id="close" type="button" autofocus aria-label="Close profile">×</button></div><div class="modal-body"><h2 id="modal-name"></h2><div class="type" id="modal-type"></div><p class="desc" id="modal-desc"></p><div class="facts" id="facts"></div><div class="modal-actions"><div class="profile-socials" id="profile-socials"></div><a class="zuai" id="modal-ai" href="ai.html">Ask Zupotsu →</a></div></div></article></dialog>
@@ -594,7 +602,7 @@
     body,.catalogue-hero,.tools,.filters,.modal-card,.compare-panel{color:#111!important}.catalogue-hero h1,.catalogue-hero p,.copy p,.desc,.hero-stat span,.opportunity p,.filters p,.chip,.search,select{color:#111!important}.catalogue-hero h1 span,.type,.meta,.meta span:last-child{color:#e20b18!important}.catalogue-hero,.tools,.filters,.modal-card,.compare-panel,.card,.opportunity{background:#fff!important}.signal-row span,.fact,.signal,.compare-cell.label{color:#111!important;background:rgba(226,11,24,.07)!important}.enquiry input,.enquiry textarea{color:#111!important;border-color:rgba(17,17,17,.22)!important}.enquiry input::placeholder,.enquiry textarea::placeholder{color:rgba(17,17,17,.55)!important}.site-header .nav>a{color:#111!important}.site-header .nav>a.active{color:#e20b18!important}
   </style>
   <style>
-    .catalogue-hero{display:block!important;padding:0!important;background:#111!important;border:0!important}.catalogue-poster-carousel{position:relative;width:100%;height:clamp(280px,34vw,560px);overflow:hidden;background:#111}.catalogue-poster{position:absolute;inset:0;opacity:0;transition:opacity .55s ease;display:block;pointer-events:none}
+.catalogue-poster-carousel{position:relative;width:100%;height:clamp(280px,34vw,560px);overflow:hidden;background:#111}.catalogue-poster{position:absolute;inset:0;opacity:0;transition:opacity .55s ease;display:block;pointer-events:none}
     .catalogue-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
     .catalogue-poster[href="#golf-row"] img{object-position:50% 34%}
     .catalogue-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.74),transparent 55%)}
@@ -710,6 +718,30 @@
   .catalogue-jump a[hidden]{display:none}
   .row-arrow:disabled{opacity:.35;cursor:default;pointer-events:none;box-shadow:none}
   html:not([data-catalogue-source]){scroll-behavior:auto}
+  .catalogue-hero {
+    display:grid!important;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)!important;
+    padding:0!important;gap:0;align-items:stretch;background:#fff!important;border:0!important;
+  }
+  .catalogue-intro {
+    align-self:center; padding:clamp(24px,4vw,64px);
+  }
+  .catalogue-intro h1 {
+    font:800 clamp(36px,4vw,68px)/1.02 Manrope,sans-serif;
+    letter-spacing:-.06em; text-wrap:balance;
+  }
+  .catalogue-intro p {font-size:16px;line-height:1.55;max-width:47ch;margin-top:16px}
+  .catalogue-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:22px}
+  .catalogue-actions a {display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#b20a16}
+  .catalogue-actions a:first-child {background:#cc0b19;color:#fff;padding:0 18px;border-radius:8px}
+  .catalogue-actions a:hover {text-decoration:underline;text-underline-offset:4px}
+  .catalogue-hero .catalogue-poster-carousel {height:auto;min-height:clamp(330px,31vw,510px)}
+  .catalogue-poster span {font-size:clamp(28px,3.6vw,58px)}
+  #browse {scroll-margin-top:90px}
+  @media(max-width:820px){
+    .catalogue-hero {grid-template-columns:1fr!important}
+    .catalogue-intro {padding:28px 20px}
+    .catalogue-hero .catalogue-poster-carousel {min-height:0;aspect-ratio:16 / 9}
+  }
   .shelf{scroll-margin-top:90px}
   .shelf-track{scroll-margin-top:170px}
   .shelf-track .card{flex-basis:clamp(280px,21vw,332px)!important;min-height:0!important}
