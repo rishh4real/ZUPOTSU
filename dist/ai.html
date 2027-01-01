@@ -7,10 +7,13 @@
   <title>Zupotsu AI — Sports partnership planning</title>
   <meta name="description" content="Plan sports sponsorships, compare athlete partnerships, and shape your next campaign with Zupotsu AI.">
   <link rel="icon" href="nav-ai.webp">
-  <link rel="stylesheet" href="ai-chat.css?v=9">
+  <link rel="stylesheet" href="ai-chat.css?v=10">
   <script src="ai-chat.js?v=5" type="module"></script>
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <script src="site-footer.js?v=1" defer></script>
 </head>
 <body>
+  <div class="chat-shell">
   <a class="skip-link" href="#question">Skip to chat input</a>
   <header class="chat-header">
     <a class="chat-brand" href="ai.html" aria-current="page"><img src="nav-zupotsu.webp" width="106" height="46" alt="Zupotsu AI"></a>
@@ -70,9 +73,11 @@
           </div>
         </div>
       </form>
-      <p class="composer-note">Verify important details before making decisions.</p>
+      <p class="composer-note">Verify important details before making decisions. <a href="#site-footer">Site links</a></p>
     </div>
   </main>
+  </div>
+  <footer class="zp-footer" id="site-footer" data-site-footer></footer>
 
   <dialog id="chat-history" class="history-panel" aria-labelledby="history-heading">
     <div class="history-inner">

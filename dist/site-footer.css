@@ -1,0 +1,161 @@
+.zp-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: clamp(48px, 7vw, 96px) clamp(22px, 5vw, 80px) 0;
+  background: #000;
+  color: #fff;
+  font: 400 13px/1.5 system-ui, sans-serif;
+}
+
+.zp-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .38;
+  pointer-events: none;
+  background: url('zupotsu-team-collage-transparent.webp') center calc(100% + 120px) / min(1250px, 96vw) auto no-repeat;
+  filter: sepia(1) saturate(7) hue-rotate(322deg) brightness(1.16) contrast(.72);
+}
+
+.zp-footer__inner {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.zp-footer__main {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.45fr) repeat(4, minmax(82px, .7fr)) 104px;
+  gap: clamp(20px, 3.5vw, 56px);
+  padding: clamp(34px, 5vw, 68px) 0 clamp(34px, 5vw, 68px);
+  border-top: 1px solid rgb(255 255 255 / 26%);
+}
+
+.zp-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.zp-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.zp-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.zp-footer__mark {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.zp-footer__brand p {
+  max-width: 30ch;
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+
+.zp-footer__column {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+}
+
+.zp-footer__column b { font-size: 14px; }
+
+.zp-footer__qr {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.zp-footer__qr img {
+  box-sizing: border-box;
+  display: block;
+  width: 88px;
+  height: 88px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.zp-footer__bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding: 20px 0 max(20px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(255 255 255 / 26%);
+  font-size: 12px;
+}
+
+.zp-footer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zp-footer__status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e20b18;
+}
+
+.zp-footer__socials {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.zp-footer__socials a {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+}
+
+.zp-footer__socials a:hover {
+  border-color: #f64e58;
+  color: #f64e58;
+}
+
+.zp-footer__socials svg { width: 16px; height: 16px; fill: currentColor; }
+
+.zp-footer__socials a[aria-label*="Instagram"] svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+@media (max-width: 980px) {
+  .zp-footer__main { grid-template-columns: minmax(138px, 1.2fr) repeat(3, minmax(0, 1fr)); }
+  .zp-footer__brand { grid-row: span 2; }
+}
+
+@media (max-width: 650px) {
+  .zp-footer { padding-top: 38px; }
+  .zp-footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; padding: 28px 0; }
+  .zp-footer__brand { grid-row: auto; grid-column: 1 / -1; }
+  .zp-footer__brand p { margin-top: 12px; }
+  .zp-footer__qr { justify-items: start; text-align: left; }
+  .zp-footer__qr img { width: 76px; height: 76px; }
+  .zp-footer__column a { display: inline-flex; align-items: center; min-height: 34px; }
+  .zp-footer__column { gap: 4px; }
+  .zp-footer__socials { flex-basis: 100%; margin-left: 0; }
+}

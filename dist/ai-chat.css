@@ -10,7 +10,9 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); }
+body { margin: 0; background: var(--canvas); color: var(--ink); }
+.chat-shell { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.composer-note a { margin-inline-start: 8px; text-underline-offset: .18em; }
 button, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }

@@ -42,15 +42,10 @@ a{color:inherit;text-decoration:none}
   .contact-copy p{margin:12px 0}
   .contact-links{gap:0 20px}
 }
-.footer{position:relative;overflow:hidden;padding:64px clamp(24px,6vw,100px) 24px;background:#000;color:#fff}.footer:before{content:"";position:absolute;inset:0;opacity:.32;background:transparent url('zupotsu-team-collage-transparent.webp') center calc(100% + 180px)/min(1100px,92vw) auto no-repeat;filter:sepia(1) saturate(7) hue-rotate(322deg) brightness(1.12) contrast(.75);pointer-events:none}.footer-inner,.footer-bottom{position:relative;z-index:1;max-width:1320px;margin:auto}.footer-inner{display:grid;grid-template-columns:1.5fr repeat(3,1fr) 96px;gap:32px;padding-bottom:48px}.footer-brand img{width:58px;height:58px}.footer-brand p{max-width:290px;margin:20px 0;font-size:14px;line-height:1.5}.footer-brand a{font-size:13px;font-weight:700}.footer-column{display:grid;align-content:start;gap:13px;font-size:13px}.footer-column b{font:800 14px Manrope,sans-serif}.footer-column a:hover{color:var(--red)}.footer-qr{display:grid;justify-items:center;gap:10px;text-align:center;font-size:11px}.footer-qr img{width:88px;height:88px;padding:4px;border-radius:12px;background:#fff}.footer-bottom{display:flex;align-items:center;gap:18px;padding-top:22px;border-top:1px solid rgba(255,255,255,.3);font-size:12px}.footer-bottom i{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--red)}.footer-socials{display:flex;gap:10px;margin-left:auto}.footer-socials a{display:grid;place-items:center;width:31px;height:31px;border:1px solid rgba(255,255,255,.75);border-radius:50%;font-size:11px;font-weight:800}
-@media(max-width:760px){
-  .footer-inner{grid-template-columns:repeat(2,1fr);gap:32px 22px}
-  .footer-brand{grid-column:1/-1}
-  .footer-qr{justify-items:start;text-align:left}
-  .footer-bottom{flex-wrap:wrap}
-}
-.footer{padding-top:38px;padding-bottom:16px}.footer-inner{gap:22px;padding-bottom:28px}.footer-brand p{margin:12px 0;font-size:12px}.footer-column{gap:9px;font-size:11px}.footer-column b{font-size:12px}.footer-qr{gap:6px;font-size:10px}.footer-qr img{width:88px;height:88px}.footer-bottom{padding-top:14px;font-size:11px}
+
 </style><link rel="stylesheet" href="site-nav.css?v=4">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <script src="site-footer.js?v=1" defer></script>
 </head>
 <body>
 <a class="zp-skip" href="#main-content">Skip to content</a>
@@ -104,6 +99,7 @@ a{color:inherit;text-decoration:none}
     <div class="form-actions"><button class="submit" type="submit">Open email app ↗</button><p class="form-note">Review and send your message in your email app.</p></div>
   </form>
 </main>
-<footer class="footer"><div class="footer-inner"><div class="footer-brand"><img loading="lazy" decoding="async" src="zupotsu-short-mark-transparent.webp" alt="Zupotsu"><p>The platform that turns sports opportunity into brand momentum.</p><a href="mailto:hello@zupotsu.com">hello@zupotsu.com</a></div><div class="footer-column"><b>Explore</b><a href="index.html">Home</a><a href="index.html#capabilities">Ecosystem</a><a href="catalogue.html">Catalogue</a></div><div class="footer-column"><b>Company</b><a href="team.html">Our team</a><a href="faq.html">FAQ</a></div><div class="footer-column"><b>Platform</b><a href="ai.html">Ask Zupotsu</a><a href="https://wa.me/919987831843?text=Hi%20Zupotsu%2C%20I%27d%20like%20to%20connect." target="_blank" rel="noopener noreferrer">WhatsApp us</a></div><div class="footer-qr"><img src="zupotsu-whatsapp-qr.png" alt="Scan to chat on WhatsApp"><span>Scan to chat<br>on WhatsApp</span></div></div><div class="footer-bottom"><span>© Zupotsu 2026</span><span><i></i>Building sports momentum</span><div class="footer-socials"><a href="https://x.com/zupotsu">X</a><a href="https://www.instagram.com/zupotsu/">IG</a><a href="https://www.linkedin.com/company/zupotsu/posts/">in</a><a href="https://www.youtube.com/@zupotsu">▶</a></div></div></footer>
+  <footer class="zp-footer" id="site-footer" data-site-footer></footer>
+
 <script>document.querySelector('#contact-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('Zupotsu enquiry — '+f.get('topic'));const body=encodeURIComponent(`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nCompany: ${f.get('company')||'—'}\n\n${f.get('message')}`);location.href=`mailto:hello@zupotsu.com?subject=${subject}&body=${body}`});</script>
 </body></html>

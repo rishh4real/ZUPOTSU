@@ -48,6 +48,8 @@
   </style>
 <link rel="stylesheet" href="site-nav.css?v=4">
 <link rel="stylesheet" href="catalogue-brief.css">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <script src="site-footer.js?v=1" defer></script>
 </head>
 <style>
   /* Simplified catalogue presentation: show the complete catalogue without extra controls/artwork. */
@@ -151,6 +153,7 @@
       </form>
     </section>
   </main>
+  <footer class="zp-footer" id="site-footer" data-site-footer></footer>
   <dialog class="modal" id="modal" aria-labelledby="modal-name"><article class="modal-card" id="modal-card"><div class="modal-pic" id="modal-pic"><button class="close" id="close" type="button" autofocus aria-label="Close profile">×</button></div><div class="modal-body"><h2 id="modal-name"></h2><div class="type" id="modal-type"></div><p class="desc" id="modal-desc"></p><div class="facts" id="facts"></div><div class="modal-actions"><div class="profile-socials" id="profile-socials"></div><a class="zuai" id="modal-ai" href="ai.html">Ask Zupotsu →</a></div></div></article></dialog>
   <div class="compare-bar" id="compare-bar" aria-live="polite"><div class="compare-names" id="compare-names">Select up to three profiles to compare.</div><button id="compare-open" type="button">Compare</button><button class="clear-compare" id="compare-clear" type="button">Clear</button></div>
   <div class="compare-modal" id="compare-modal" role="dialog" aria-modal="true" aria-label="Compare athlete profiles"><div class="compare-panel"><div class="compare-head"><h2>Compare profiles</h2><button type="button" id="compare-close" aria-label="Close comparison">×</button></div><div class="compare-table" id="compare-table"></div></div></div>
