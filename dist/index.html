@@ -294,7 +294,6 @@
     </style>
   <link rel="stylesheet" href="site-nav.css?v=6">
   <script src="section-stack.js" defer></script>
-  <script src="hero-pointer.js?v=2" defer></script>
   <style>
     .recent-collabs {
       scroll-margin-top: 80px;
@@ -327,19 +326,6 @@
     }
     @media (max-width: 720px) {
       .recent-collabs-grid { grid-template-columns: 1fr; }
-    }
-
-    .hero-motion-trail {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .hero-motion-trail { display: block; }
     }
 
     body:has(.section-stack) { overflow-x: clip; }
@@ -397,39 +383,30 @@
     .what-we-do h2 { margin-top: 0; }
 
     .partnership-steps {
-      position: relative;
-      z-index: 4;
       display: grid;
-      justify-self: end;
-      width: min(100%, 390px);
-      gap: 12px;
-      margin: 0;
-      padding: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(20px, 4vw, 64px);
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(26px, 4vw, 54px) 0 clamp(42px, 6vw, 80px);
+      border-top: 1px solid #14131226;
       list-style: none;
       scroll-margin-top: 86px;
     }
     .partnership-step {
       display: grid;
       grid-template-columns: auto 1fr;
-      align-items: center;
+      align-items: start;
       gap: 16px;
-      padding: 20px;
-      border: 1px solid #ffffff40;
-      border-radius: 16px;
-      background: linear-gradient(110deg, #ffffff14, transparent), #13100f9e;
-      color: white;
-      box-shadow: 0 10px 26px #0002;
-      backdrop-filter: blur(12px);
     }
     .partnership-step-icon {
       display: grid;
       place-items: center;
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: #ffffff12;
-      border: 1px solid #ffffff33;
-      color: #ff646b;
+      background: #fff;
+      color: var(--red);
     }
     .partnership-step-icon svg {
       width: 24px;
@@ -445,9 +422,10 @@
       font: 700 clamp(18px, 1.45vw, 24px)/1.25 Manrope, sans-serif;
       letter-spacing: -.045em;
     }
-    .partnership-step p { margin: 0; color: #f4efe9; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; }
+    .partnership-step p { margin: 0; color: #54534f; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; }
     @media (max-width: 800px) {
       .partnership-overview { padding-inline: 24px; }
+      .partnership-steps { grid-template-columns: 1fr; }
     }
   </style>
   <link rel="stylesheet" href="site-footer.css?v=2">
@@ -475,30 +453,17 @@
 <script src="site-nav.js?v=4" defer></script>
     <main id="main-content" tabindex="-1">
       <section class="hero" id="home">
-        <div class="hero-film">
-          <video src="home-cricket-stadium.mp4" poster="home-cricket-stadium.webp" width="1664" height="936"
-            preload="none" muted playsinline loop aria-label="Aerial view of a cricket pitch and stadium"></video>
+        <div class="hero-art" aria-hidden="true">
+          <img src="zupotsu-team-collage-transparent.webp" width="1200" height="704" alt="" fetchpriority="high">
         </div>
-        <canvas class="hero-motion-trail" aria-hidden="true"></canvas>
         <div class="hero-overlay-copy">
           <h1>Digitising <span>sports marketing.</span></h1>
-          <p>We help brands find the right sports partners, bring fans into the action and measure what works.</p>
-          <a href="https://wa.me/919987831843" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path id="whatsapp-mark" d="M16 3.5a12.5 12.5 0 0 0-10.7 19l-1.4 5 5.1-1.34A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.54-5.55-1.55l-.4-.24-3.02.8.81-2.95-.26-.42A10.22 10.22 0 1 1 16 26.2Zm5.6-7.62c-.3-.16-1.75-.86-2.02-.96-.27-.1-.47-.16-.67.16-.2.3-.76.96-.94 1.16-.17.2-.35.22-.65.08a8.16 8.16 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.08c-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.13-.27-.2-.57-.35Z"/></svg>Connect via WhatsApp <span aria-hidden="true">↗</span></a>
+          <p>Zupotsu helps brands find sports partners, create fan experiences and measure campaign results.</p>
+          <div class="hero-actions">
+            <a class="hero-catalogue" href="catalogue.html">Explore catalogue <span aria-hidden="true">↗</span></a>
+            <a href="https://wa.me/919987831843" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path id="whatsapp-mark" d="M16 3.5a12.5 12.5 0 0 0-10.7 19l-1.4 5 5.1-1.34A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.54-5.55-1.55l-.4-.24-3.02.8.81-2.95-.26-.42A10.22 10.22 0 1 1 16 26.2Zm5.6-7.62c-.3-.16-1.75-.86-2.02-.96-.27-.1-.47-.16-.67.16-.2.3-.76.96-.94 1.16-.17.2-.35.22-.65.08a8.16 8.16 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.08c-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.13-.27-.2-.57-.35Z"/></svg>WhatsApp us</a>
+          </div>
         </div>
-        <ol class="partnership-steps" id="how-it-works" aria-label="How we work" role="list">
-          <li class="partnership-step">
-            <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></span>
-            <div><h3>Discover</h3><p>Find the right athlete, team or event for your brand.</p></div>
-          </li>
-          <li class="partnership-step">
-            <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a3 3 0 0 0 4.2 0l3.7-3.7a3 3 0 0 0-4.2-4.2L12 7.8m2 2.2a3 3 0 0 0-4.2 0l-3.7 3.7a3 3 0 0 0 4.2 4.2l1.7-1.7"/></svg></span>
-            <div><h3>Engage</h3><p>Bring fans closer through live events and original content.</p></div>
-          </li>
-          <li class="partnership-step">
-            <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5v14h14M9 15v-3m4 3V9m4 6V6"/></svg></span>
-            <div><h3>Evaluate</h3><p>See who you reached and how fans responded.</p></div>
-          </li>
-        </ol>
       </section>
       <div class="section-stack" id="what-we-do">
         <div class="partnership-overview stack-panel">
@@ -511,6 +476,20 @@
               </div>
             </div>
           </section>
+          <ol class="partnership-steps" id="how-it-works" aria-label="How we work" role="list">
+            <li class="partnership-step">
+              <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></span>
+              <div><h3>Discover</h3><p>Find the right athlete, team or event for your brand.</p></div>
+            </li>
+            <li class="partnership-step">
+              <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a3 3 0 0 0 4.2 0l3.7-3.7a3 3 0 0 0-4.2-4.2L12 7.8m2 2.2a3 3 0 0 0-4.2 0l-3.7 3.7a3 3 0 0 0 4.2 4.2l1.7-1.7"/></svg></span>
+              <div><h3>Engage</h3><p>Bring fans closer through live events and original content.</p></div>
+            </li>
+            <li class="partnership-step">
+              <span class="partnership-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5v14h14M9 15v-3m4 3V9m4 6V6"/></svg></span>
+              <div><h3>Evaluate</h3><p>See who you reached and how fans responded.</p></div>
+            </li>
+          </ol>
         </div>
         <section class="intro stack-panel" id="team"><div class="intro-cursor-glow" aria-hidden="true"></div>
           <div class="intro-grid reveal"><div><div class="eyebrow">Who we are</div><h2>Built by sport.<br />Made for <span>momentum.</span></h2></div><div class="intro-copy-wrap"><p class="intro-copy">Zupotsu is built by sports and technology enthusiasts with experience across media, sales, marketing, sponsorship, product, systems and operations. We work with brands and rights holders to take a partnership from the first conversation through to campaign reporting.</p><a class="intro-team-link" href="team.html">Know our team <span>↗</span></a></div></div>
@@ -598,28 +577,8 @@
     <script>
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('show')}),{threshold:.15});
       document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-      const heroVideo = document.querySelector('.hero-film video');
-      const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
-      let heroVisible = false;
-      function updateHeroPlayback() {
-        if (heroVisible && motionPreference.matches && !document.hidden) {
-          heroVideo.play().catch(() => {
-            // The poster remains visible if autoplay is unavailable.
-          });
-        } else {
-          heroVideo.pause();
-        }
-      }
-      motionPreference.addEventListener('change', updateHeroPlayback);
-      document.addEventListener('visibilitychange', updateHeroPlayback);
       const motionObserver = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          entry.target.classList.toggle('offscreen', !entry.isIntersecting);
-          if (entry.target.contains(heroVideo)) {
-            heroVisible = entry.isIntersecting;
-            updateHeroPlayback();
-          }
-        }
+        for (const entry of entries) entry.target.classList.toggle('offscreen', !entry.isIntersecting);
       });
       document.querySelectorAll('.hero, .ecosystem, .marquee').forEach(el => motionObserver.observe(el));
       const canUsePointerEffects=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
@@ -681,123 +640,132 @@
       .hero {
         position: relative;
         isolation: isolate;
+        overflow: hidden;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(290px, 32%);
-        gap: 4%;
         align-items: center;
         min-height: calc(100svh - 70px);
-        padding: 40px max(80px, 6vw) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-        background: #211a15;
+        padding: 56px clamp(24px, 5vw, 90px);
+        background: var(--cream);
+        color: var(--ink);
       }
-      .hero-film {
+      .hero::before {
+        content: "";
+        display: block;
         position: absolute;
         inset: 0;
-        isolation: isolate;
-        overflow: hidden;
-        background: #211a15;
+        z-index: -1;
+        background: linear-gradient(90deg, var(--cream) 5%, transparent 85%),
+          url("zupotsu-court-texture.webp") center / cover;
+        opacity: .24;
       }
-      .hero-film video {
+      .hero-art {
+        position: absolute;
+        right: -4%;
+        bottom: 0;
+        width: min(60%, 105svh);
+        pointer-events: none;
+      }
+      .hero-art::before, .hero-art::after {
+        content: "";
+        position: absolute;
+        left: 52%;
+        bottom: 5%;
+        width: 76%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+      .hero-art::before {
+        background: radial-gradient(circle at 30% 26%, #ff4046, var(--red) 65%, #b6000b);
+        box-shadow: 0 0 92px #ed071624;
+      }
+      .hero-art::after {
+        width: 84%;
+        bottom: -2%;
+        border: 1px solid #e20b184d;
+      }
+      .hero-art img {
+        position: relative;
+        z-index: 1;
         display: block;
         width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        filter: brightness(.84);
+        height: auto;
+        filter: drop-shadow(0 14px 24px #420b0c26);
       }
-      .hero-film::before, .hero-film::after {
-        content:""; position:absolute; inset:0; pointer-events:none;
-      }
-      .hero-film::before {
-        z-index: 1;
-        background:
-          linear-gradient(0deg, #100b08ed, #100b0880 27%, transparent 65%),
-          radial-gradient(ellipse at 88% 55%, #de132c59, transparent 46%),
-          linear-gradient(90deg, #120e0b66, transparent 54%, #120e0b47);
-      }
-      .hero-film::after {
-        inset: -16px;
-        opacity: .42;
-        mix-blend-mode: overlay;
-        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0.6 0.3 0.1 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-      }
-      .hero-overlay-copy {
-        position: relative;
-        z-index: 4;
-        align-self: end;
-        color: white;
-        text-shadow: 0 3px 18px #0008;
-      }
+      .hero-overlay-copy { position: relative; width: 52%; }
       .hero-overlay-copy h1 {
         margin: 0;
-        font: 700 clamp(40px, 6.25vw, 104px)/.98 Manrope, sans-serif;
-        letter-spacing: -.075em;
+        font: 700 clamp(44px, 6.5vw, 112px)/.98 Manrope, sans-serif;
+        letter-spacing: -.078em;
       }
-      .hero-overlay-copy h1 span {
-        display: block;
-        color: #ff424b;
-        text-shadow: 0 0 24px #ff18254d, 0 3px 16px #0009;
-      }
+      .hero-overlay-copy h1 span { display: block; color: var(--red); }
       .hero-overlay-copy p {
-        max-width: 54ch;
-        margin: 16px 0 8px;
-        font-size: clamp(16px, 1.35vw, 21px);
+        max-width: 42ch;
+        margin: 24px 0 32px;
+        color: #4b4946;
+        font-size: clamp(17px, 1.45vw, 23px);
         line-height: 1.5;
       }
-      .hero-overlay-copy a {
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+      .hero-actions a {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
-        min-height: 44px;
+        gap: 10px;
+        min-height: 50px;
+        font-size: 15px;
         font-weight: 700;
-        text-decoration: underline;
-        text-underline-offset: 5px;
       }
-      .hero-overlay-copy a svg { width: 24px; height: 24px; fill: currentColor; }
-      .hero-overlay-copy a:hover { color: #ffb6bb; }
+      .hero-actions .hero-catalogue { padding: 0 22px; background: var(--red); color: white; }
+      .hero-catalogue span { font-size: 19px; }
+      .hero-actions a svg { width: 23px; height: 23px; fill: var(--red); }
+      .hero-actions a:hover { color: var(--red); }
+      .hero-actions .hero-catalogue:hover { background: #bd0711; color: white; }
       @media (prefers-reduced-motion: no-preference) {
-        .hero-film::after { animation: film-grain .85s steps(1) infinite; }
-        .hero-overlay-copy h1 span { animation: headline-glow 5s ease-in-out infinite; }
-        .partnership-step { transition: transform .3s ease, border-color .3s ease; }
-        .partnership-step:hover { transform: translateX(-6px); border-color: #ff777e; }
+        .hero-art img { animation: hero-arrival .75s ease-out both; }
+        .hero-art::after { animation: hero-ring 5s ease-in-out infinite; }
+        .hero-catalogue span { transition: transform .2s ease; }
+        .hero-catalogue:hover span { transform: translate(3px, -3px); }
       }
       .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
-      @keyframes film-grain {
-        0%, 100% { transform: translate(0, 0); }
-        12% { transform: translate(-8px, 6px); }
-        25% { transform: translate(10px, -12px); }
-        39% { transform: translate(-14px, -5px); }
-        50% { transform: translate(4px, 11px); }
-        64% { transform: translate(12px, 2px); }
-        75% { transform: translate(-4px, -10px); }
-        87% { transform: translate(-10px, 14px); }
+      @keyframes hero-arrival {
+        from { transform: translateY(24px); opacity: 0; }
       }
-      @keyframes headline-glow {
-        50% { text-shadow: 0 0 34px #ff18258c, 0 3px 16px #0009; }
+      @keyframes hero-ring {
+        50% { transform: translateX(-50%) scale(1.06); opacity: .5; }
       }
       @media (max-width: 900px) {
-        .partnership-step { padding: 15px; gap: 12px; }
-        .partnership-step-icon { width: 38px; height: 38px; }
+        .hero { min-height: min(680px, calc(100svh - 70px)); }
+        .hero-art { width: 57%; }
+        .hero-actions { gap: 8px 16px; }
+        .hero-actions a { font-size: 14px; }
+        .hero-actions .hero-catalogue { padding: 0 15px; }
       }
       @media (max-width: 760px) {
         .hero {
-          grid-template-columns: 1fr;
-          align-content: end;
-          gap: 20px;
-          padding: 40px 16px 24px 12px;
+          align-content: space-between;
+          gap: 56px;
+          min-height: min(700px, calc(100svh - 70px));
+          padding: clamp(40px, 9svh, 82px) 22px 0;
         }
-        .hero-film::before {
-          background: linear-gradient(0deg, #100b08e6, #100b0899 54%, transparent 84%),
-            radial-gradient(ellipse at 100% 74%, #de132c59, transparent 48%);
+        .hero-overlay-copy { width: 100%; grid-row: 1; }
+        .hero-overlay-copy h1 { font-size: clamp(36px, 11.5vw, 68px); }
+        .hero-overlay-copy p { font-size: 16px; margin: 18px 0 22px; }
+        .hero-art {
+          position: relative;
+          right: auto;
+          justify-self: center;
+          width: min(116%, 520px);
+          grid-row: 2;
         }
-        .hero-overlay-copy h1 { font-size: clamp(32px, 10.5vw, 64px); }
-        .hero-overlay-copy p { font-size: 15px; margin: 12px 0 4px; }
-        .partnership-steps { width: min(100%, 440px); padding-right: 50px; gap: 8px; }
-        .partnership-step { padding: 12px; border-radius: 12px; }
-        .partnership-step h3 { margin-bottom: 2px; font-size: 16px; }
-        .partnership-step p { font-size: 13px; }
+        .hero-art::before { width: 74%; bottom: -4%; }
+        .hero-art::after { width: 82%; bottom: -11%; }
       }
-      @media (max-width: 360px) {
-        .partnership-step { gap: 8px; padding: 10px; }
+      @media (max-width: 380px) {
+        .hero { padding-inline: 16px; }
+        .hero-actions { gap: 8px 12px; }
+        .hero-actions a { gap: 6px; font-size: 13px; }
+        .hero-actions a svg { width: 18px; height: 18px; }
+        .hero-actions .hero-catalogue { padding: 0 8px; }
       }
     </style>
   </body>
