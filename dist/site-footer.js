@@ -13,6 +13,7 @@ if (siteFooter) {
         <a href="index.html">Home</a>
         <a href="index.html#capabilities">Ecosystem</a>
         <a href="catalogue.html">Catalogue</a>
+        <a href="blogs.html">Blogs</a>
       </div>
       <div class="zp-footer__column">
         <b>Company</b>
@@ -26,8 +27,8 @@ if (siteFooter) {
         <a href="faq.html">FAQ</a>
       </div>
       <div class="zp-footer__column">
-        <b>Contact</b>
-        <a href="contact.html">Get in touch</a>
+        <b>Get in touch</b>
+        <a href="contact.html">Contact</a>
         <a href="https://wa.me/919987831843">WhatsApp us</a>
         <a href="#">Back to top</a>
       </div>

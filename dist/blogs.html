@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blogs | Zupotsu</title>
+  <link rel="stylesheet" href="fonts/site-fonts.css">
+  <link rel="stylesheet" href="site-nav.css?v=5">
+  <link rel="stylesheet" href="site-footer.css?v=2">
+  <script src="site-footer.js?v=2" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #17181a; font: 17px/1.6 "DM Sans", sans-serif; }
+    main { width: min(90%, 1180px); margin: auto; padding: clamp(40px, 6vw, 88px) 0; }
+    h1, h2 { font-family: Manrope, sans-serif; letter-spacing: -.065em; line-height: 1.05; }
+    h1 { font-size: clamp(56px, 8vw, 112px); margin: 0 0 .55em; }
+    h1 span, .topic { color: #e20b18; }
+    article { border-top: 1px solid #ddd; padding: 32px 0; }
+    article summary { display: grid; grid-template-columns: 32% 1fr auto; gap: 4%; align-items: center; cursor: pointer; }
+    article summary::-webkit-details-marker { display: none; }
+    article summary img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .topic { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    h2 { font-size: clamp(26px, 3vw, 44px); margin: 10px 0 0; text-wrap: balance; }
+    article summary::after { content: "+"; color: #e20b18; font-size: 32px; }
+    details[open] article summary::after { content: "−"; }
+    .story { margin: 24px 0 0 36%; max-width: 65ch; }
+    .story a { color: #bf0011; font-weight: 700; }
+    @media (max-width: 680px) {
+      article summary { grid-template-columns: 1fr auto; gap: 16px; }
+      article summary img { grid-column: 1 / -1; }
+      .story { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+<a class="zp-skip" href="#main-content">Skip to content</a>
+<header class="zp-header">
+  <a class="zp-logo" href="index.html"><img src="nav-zupotsu.webp" alt="Zupotsu" width="106" height="46"></a>
+  <button class="zp-menu" type="button" aria-label="Menu" aria-controls="site-links" aria-expanded="false" hidden>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+  <nav class="zp-links" id="site-links" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="team.html">Team</a>
+    <a href="blogs.html" aria-current="page">Blogs</a>
+    <details class="zp-ask">
+      <summary><img src="nav-ai.webp" width="28" height="28" alt="">Ask Zupotsu</summary>
+      <div class="zp-ask-options">
+        <a href="ai.html"><img src="nav-ai.webp" width="28" height="28" alt="">Chat with AI</a>
+        <a href="https://wa.me/919987831843" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span><span class="zp-number">+91 99878 31843</span>
+        </a>
+      </div>
+    </details>
+  </nav>
+</header>
+<script src="site-nav.js?v=3" defer></script>
+  <main id="main-content" tabindex="-1">
+    <h1>Blogs<span>.</span></h1>
+    <article>
+      <details>
+        <summary>
+          <img src="catalogue-cricket.webp" alt="">
+          <div><span class="topic">Sponsorship</span><h2>How to choose a cricket partner for your brand</h2></div>
+        </summary>
+        <div class="story">
+          <p>Start with the fans you want to reach. If you’re opening stores in one city, a local team with a loyal following could give you more opportunities to meet shoppers than a national campaign.</p>
+          <p>Ask each potential partner for a breakdown of their audience by location. Then check what the package includes. If you’re planning a store visit, confirm the player’s availability and whether you can share photos from the event on your own channels.</p>
+          <a href="catalogue.html">Explore the catalogue ↗</a>
+        </div>
+      </details>
+    </article>
+    <article>
+      <details>
+        <summary>
+          <img src="catalogue-football.webp" alt="" loading="lazy">
+          <div><span class="topic">Activation &amp; content</span><h2>Bring a matchday challenge to fans at home</h2></div>
+        </summary>
+        <div class="story">
+          <p>Set up a target challenge outside the stadium. Give each fan three shots and let them choose which corner to aim for. A simple scoreboard gives people waiting in line a reason to cheer.</p>
+          <p>Before kick-off, share a short video of a player attempting the same challenge. Invite fans at home to try it with a ball and two markers. Agree on filming rights and get permission from participants before sharing their clips.</p>
+          <a href="ai.html">Ask Zupotsu for campaign ideas ↗</a>
+        </div>
+      </details>
+    </article>
+    <article>
+      <details>
+        <summary>
+          <img src="catalogue-golf.webp" alt="" loading="lazy">
+          <div><span class="topic">Analytics</span><h2>What to measure after a golf hospitality event</h2></div>
+        </summary>
+        <div class="story">
+          <p>If the goal is to build client relationships, decide what a successful follow-up looks like before sending invitations. For example, you might aim to book five product demonstrations in the two weeks after the tournament.</p>
+          <p>Record who attended, who requested a meeting and which meetings took place. Comparing those figures helps you see where guests lost interest and what to change before your next event.</p>
+          <a href="contact.html">Contact Zupotsu ↗</a>
+        </div>
+      </details>
+    </article>
+  </main>
+  <footer class="zp-footer" data-site-footer></footer>
+</body>
+</html>
