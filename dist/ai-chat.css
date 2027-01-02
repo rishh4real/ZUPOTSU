@@ -5,7 +5,7 @@
   --border: #d5d5d9;
   --ink: #19191d;
   --muted: #5e5e67;
-  --red: #cb1426;
+  --red: #e20b18;
   font-family: Inter, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -55,7 +55,7 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
 }
 .chat-scroll { min-height: 0; flex: 1; overflow: auto; overscroll-behavior-y: contain; display: flex; flex-direction: column; padding: 28px 18px; scrollbar-color: #a2a2ab transparent; }
 .welcome { margin: auto; max-width: 760px; text-align: center; padding: clamp(8px, 3.5vh, 40px) 0; animation: arrive .45s ease-out both; }
-.welcome-mark { position: relative; width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 18px; border: 1px solid #dedee2; background: #fafafa; box-shadow: 0 0 46px #cb14260a; }
+.welcome-mark { position: relative; width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 18px; border: 1px solid #dedee2; background: #fafafa; box-shadow: 0 0 46px #e20b180a; }
 .welcome-mark::before,
 .welcome-mark::after {
   content: "";
@@ -97,7 +97,7 @@ textarea::placeholder { color: var(--muted); }
 .voice-status { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .voice-status:empty { display: none; }
 .voice-control { width: 43px; height: 43px; border-radius: 12px; }
-.voice-control.is-recording { color: #a81425; background: #fff1f2; border-color: #db9ea5; }
+.voice-control.is-recording { color: #e20b18; background: #fff1f2; border-color: #db9ea5; }
 .voice-control .voice-stop { fill: currentColor; stroke: none; }
 .send { width: 43px; height: 43px; display: grid; place-items: center; border: 0; border-radius: 12px; background: var(--ink); color: #fff; }
 .send:hover:not(:disabled) { background: #343439; }

@@ -27,7 +27,7 @@
   border-radius: 4px;
 }
 .brief-intro p { max-width: 32ch; margin: 16px 0 22px; color: #56575a; line-height: 1.6; }
-.brief-intro a { color: #bd101c; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.brief-intro a { color: #e20b18; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
 .brief-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -52,13 +52,13 @@
   line-height: 1.5;
 }
 .brief-form textarea { resize: vertical; }
-.brief-form :focus-visible, .brief-intro a:focus-visible { outline: 2px solid #bd101c; outline-offset: 3px; }
+.brief-form :focus-visible, .brief-intro a:focus-visible { outline: 2px solid #e20b18; outline-offset: 3px; }
 .brief-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .brief-submit button {
   padding: 12px 18px;
   border: 0;
   border-radius: 9px;
-  background: #c81020;
+  background: #e20b18;
   color: #fff;
   font-weight: 750;
 }

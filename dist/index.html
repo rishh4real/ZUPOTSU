@@ -62,7 +62,7 @@
       .section { padding:clamp(74px,9vw,130px) clamp(24px,5vw,80px); }.section-head { display:flex; justify-content:space-between; gap:32px; max-width:1320px; margin:0 auto 48px; }.section-head p { max-width:380px; color:#c6c4bd; line-height:1.6; margin:28px 0 0; font-size:14px; }
       .playbook-section { position:relative; overflow:hidden; background:radial-gradient(circle at 88% 105%,rgba(132,14,18,.19),transparent 38%),linear-gradient(125deg,#0a0b0d 0%,#120b0b 100%); }.playbook-section::before { content:""; position:absolute; width:560px; height:560px; border:1px solid rgba(226,11,24,.09); border-radius:50%; right:-210px; top:-300px; pointer-events:none; }.playbook-section .section-head { position:relative; z-index:1; }.playbook-section .section-head p { max-width:410px; color:#b7b4b2; font-size:16px; }
       .playbook-section::after { content:""; position:absolute; z-index:0; inset:0; pointer-events:none; opacity:.11; background:url('zupotsu-team-collage-transparent.webp') right -10% bottom -7%/min(78vw,1120px) auto no-repeat; }
-      .playbook { position:relative; z-index:1; max-width:1320px; margin:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }.play { min-height:178px; padding:24px 25px; border:1px solid rgba(255,255,255,.12); border-radius:19px; background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); position:relative; display:grid; grid-template-columns:66px 1fr auto; align-items:center; gap:18px; overflow:visible; transition:transform .25s ease,border-color .25s ease,background .25s ease; }.play:last-child { grid-template-columns:66px 1fr; }.play::after { content:""; position:absolute; inset:auto -22% -88% 38%; height:170px; border-radius:50%; background:radial-gradient(ellipse,rgba(226,11,24,.14),transparent 70%); pointer-events:none; }.play:hover { transform:translateY(-5px); border-color:rgba(226,11,24,.55); background:linear-gradient(135deg,rgba(170,20,24,.18),rgba(255,255,255,.035)); }.play-icon { position:relative; z-index:1; display:grid; place-items:center; width:62px; height:62px; border:1px solid rgba(226,11,24,.48); border-radius:17px; background:linear-gradient(145deg,rgba(226,11,24,.4),rgba(94,5,9,.46)); color:#fff; box-shadow:inset 0 1px rgba(255,255,255,.1); }.play-icon svg { width:29px; height:29px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }.play-copy { position:relative; z-index:1; }.play h3 { font-family:"Manrope",sans-serif; font-size:26px; font-weight:600; text-transform:none; letter-spacing:-.06em; margin:0 0 7px; line-height:1; }.play p { max-width:255px; color:#c4c1bf; font-size:13px; line-height:1.52; margin:0; }.play-arrow { position:absolute; z-index:3; display:grid; place-items:center; width:28px; height:28px; top:50%; right:-25px; transform:translateY(-50%); color:#ece9e7; font-size:25px; font-weight:300; transition:transform .25s ease,color .25s ease; }.play:hover .play-arrow { transform:translate(4px,-50%); color:#ff4b55; }
+      .playbook { position:relative; z-index:1; max-width:1320px; margin:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }.play { min-height:178px; padding:24px 25px; border:1px solid rgba(255,255,255,.12); border-radius:19px; background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); position:relative; display:grid; grid-template-columns:66px 1fr auto; align-items:center; gap:18px; overflow:visible; transition:transform .25s ease,border-color .25s ease,background .25s ease; }.play:last-child { grid-template-columns:66px 1fr; }.play::after { content:""; position:absolute; inset:auto -22% -88% 38%; height:170px; border-radius:50%; background:radial-gradient(ellipse,rgba(226,11,24,.14),transparent 70%); pointer-events:none; }.play:hover { transform:translateY(-5px); border-color:rgba(226,11,24,.55); background:linear-gradient(135deg,rgba(170,20,24,.18),rgba(255,255,255,.035)); }.play-icon { position:relative; z-index:1; display:grid; place-items:center; width:62px; height:62px; border:1px solid rgba(226,11,24,.48); border-radius:17px; background:linear-gradient(145deg,rgba(226,11,24,.4),rgba(94,5,9,.46)); color:#fff; box-shadow:inset 0 1px rgba(255,255,255,.1); }.play-icon svg { width:29px; height:29px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }.play-copy { position:relative; z-index:1; }.play h3 { font-family:"Manrope",sans-serif; font-size:26px; font-weight:600; text-transform:none; letter-spacing:-.06em; margin:0 0 7px; line-height:1; }.play p { max-width:255px; color:#c4c1bf; font-size:13px; line-height:1.52; margin:0; }.play-arrow { position:absolute; z-index:3; display:grid; place-items:center; width:28px; height:28px; top:50%; right:-25px; transform:translateY(-50%); color:#ece9e7; font-size:25px; font-weight:300; transition:transform .25s ease,color .25s ease; }.play:hover .play-arrow { transform:translate(4px,-50%); color:var(--red); }
       .ecosystem {
         position: relative;
         overflow: hidden;
@@ -291,7 +291,7 @@
       @media (max-width:650px) { .nav { height:68px; }.nav-links { display:none; }.nav-actions { margin-left:auto; }.nav-ai { min-height:38px; padding:0 10px; font-size:9px; }.nav-contact { display:none; }.quick-actions { bottom:26px; gap:9px; }.quick-action,.quick-action.ai { width:50px; min-width:50px; height:50px; }.quick-action svg,.quick-action.ai img { width:29px; height:29px; } }
 
     </style>
-  <link rel="stylesheet" href="site-nav.css?v=6">
+  <link rel="stylesheet" href="site-nav.css?v=7">
   <style>
     .recent-collabs {
       scroll-margin-top: 80px;
@@ -423,7 +423,7 @@
     }
     .partnership-step p { margin: 0; color: #54534f; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; }
   </style>
-  <link rel="stylesheet" href="site-footer.css?v=2">
+  <link rel="stylesheet" href="site-footer.css?v=3">
   <script src="site-footer.js?v=3" defer></script>
 </head>
   <body>
@@ -631,7 +631,7 @@
       .quick-action:not(.ai) svg{width:24px;height:24px}.quick-action.ai{background:#161316!important}
       .quick-action .quick-ai-mark{position:relative;display:grid;width:34px;height:34px;place-items:center}
       .quick-action .quick-ai-mark img{display:block;width:28px;height:28px;transform:translate(-3px,-3px);filter:brightness(0) invert(1)}
-      .quick-action .quick-ai-mark b{display:block;position:absolute;inset:auto 0 0 auto;transform:none;padding:3px 4px;border-radius:4px;background:#bd0c1b;color:#fff;font:800 10px/1 system-ui,sans-serif;letter-spacing:0}
+      .quick-action .quick-ai-mark b{display:block;position:absolute;inset:auto 0 0 auto;transform:none;padding:3px 4px;border-radius:4px;background:var(--red);color:#fff;font:800 10px/1 system-ui,sans-serif;letter-spacing:0}
     </style>
     <style>
       /* Match the FAQ page navigation: black links, red only for the active page. */

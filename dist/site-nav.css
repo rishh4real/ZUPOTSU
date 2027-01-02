@@ -52,7 +52,7 @@
   border-radius: 50%;
   background: #e20b18;
 }
-.zp-ask:hover, .zp-ask:focus-visible { color: #c81020; background: #fff5f5; }
+.zp-ask:hover, .zp-ask:focus-visible { color: #e20b18; background: #fff5f5; }
 .zp-ask:focus-visible { outline: 2px solid #e20b18; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .zp-ask img { animation: zp-ask-pulse 2.4s ease-in-out infinite; }
@@ -133,7 +133,7 @@ body:has(.zp-drawer[open]) { overflow: hidden; }
   font-size: clamp(19px, 5vw, 24px);
   text-decoration: none;
 }
-.zp-drawer-links a[aria-current="page"] { color: #c81020; }
+.zp-drawer-links a[aria-current="page"] { color: #e20b18; }
 .zp-drawer-links .zp-ask {
   margin-top: 22px;
   min-height: 48px;
