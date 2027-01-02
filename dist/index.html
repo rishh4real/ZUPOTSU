@@ -81,6 +81,7 @@
       .ecosystem .section-head p { color: #65615f; }
       .ecosystem-map {
         --hub: clamp(176px, 17vw, 232px);
+        --connector: calc(var(--gap) + var(--hub) * .08 - 10px);
         --gap: clamp(30px, 5vw, 88px);
         max-width: 1100px;
         margin: auto;
@@ -109,7 +110,7 @@
         position: absolute;
         top: 50%;
         right: calc(100% + 10px);
-        width: calc(var(--gap) + var(--hub) * .08 - 10px);
+        width: var(--connector);
         height: 1px;
         background: linear-gradient(90deg, #e8a19f, #efc5c1);
       }
@@ -175,7 +176,7 @@
         .ecosystem-map { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 24px; }
         .ecosystem-core { grid-area: 1 / 1 / 2 / 3; width: 142px; justify-self: center; margin-bottom: 18px; }
         .ecosystem-node:nth-child(n) { grid-area: auto; flex-direction: row; text-align: left; align-items: start; }
-        .ecosystem-node::after { display: none; }
+        .ecosystem-node::before, .ecosystem-node::after { display: none; }
         .node-copy p { max-width: none; }
       }
       @media (max-width: 580px) {
@@ -194,12 +195,50 @@
     <style>
       @media (prefers-reduced-motion: no-preference) {
         .ecosystem-core::before, .ecosystem-core::after {
-          animation: ecosystemPulse 4.8s ease-out infinite;
+          animation: ecosystemPulse 2.6s ease-out infinite;
         }
-        .ecosystem-core::after { animation-delay: .6s; }
+        .ecosystem-core::after { animation-delay: .18s; }
+        .ecosystem-core img { animation: ecosystemBeat 2.6s ease-in-out infinite; }
+        .ecosystem-node:nth-of-type(even) { --delay: 1.3s; }
+        .ecosystem-node .node-icon {
+          animation: ecosystemGlow 2.6s ease-in-out var(--delay, 0s) infinite;
+        }
+        .ecosystem-node::before {
+          content: "";
+          position: absolute;
+          z-index: 1;
+          top: calc(50% - 2px);
+          right: calc(100% + 10px);
+          width: 36px;
+          height: 5px;
+          border-radius: 50%;
+          background: linear-gradient(90deg, transparent, var(--red) 85%, transparent);
+          --travel: calc(36px - var(--connector));
+          animation: ecosystemSignal 2.6s ease-in-out var(--delay, 0s) infinite;
+        }
+        .ecosystem-node:nth-of-type(-n+2)::before {
+          right: auto;
+          left: calc(100% + 10px);
+          --travel: calc(var(--connector) - 36px);
+          background: linear-gradient(270deg, transparent, var(--red) 85%, transparent);
+        }
+        @keyframes ecosystemSignal {
+          0%, 100% { opacity: 0; transform: translateX(var(--travel)); }
+          8% { opacity: 1; }
+          27% { opacity: 1; transform: translateX(0); }
+          34%, 99% { opacity: 0; transform: translateX(0); }
+        }
+        @keyframes ecosystemGlow {
+          0%, 20%, 50%, 100% { box-shadow: none; border-color: #edc2bf; }
+          29%, 34% { box-shadow: 0 0 0 6px #e20b1814, 0 4px 20px #e20b1833; border-color: var(--red); }
+        }
+        @keyframes ecosystemBeat {
+          0%, 16%, 50%, 66%, 100% { transform: scale(1); }
+          6%, 56% { transform: scale(1.09); }
+        }
         @keyframes ecosystemPulse {
-          0%, 100% { opacity: .35; transform: scale(1); }
-          40% { opacity: .85; transform: scale(1.04); }
+          0%, 50%, 100% { opacity: .8; transform: scale(1); }
+          35%, 85% { opacity: 0; transform: scale(1.22); }
         }
       }
       /* Simple, equal-size testimonial cards—everything is visible at once. */
