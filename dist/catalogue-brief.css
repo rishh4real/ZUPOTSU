@@ -14,8 +14,8 @@
 .brief-intro { padding-block: clamp(6px, 2vw, 28px); }
 .brief-intro h2 {
   margin: 0;
-  font: 800 clamp(32px, 4vw, 56px)/1.05 "Manrope", sans-serif;
-  letter-spacing: -.06em;
+  font: 800 clamp(32px, 4vw, 56px)/1.05 var(--site-font);
+  letter-spacing: 0;
 }
 .brief-intro h2::before {
   content: "";

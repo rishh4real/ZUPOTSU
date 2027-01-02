@@ -3,7 +3,7 @@ body {
   margin: 0;
   background: #fff;
   color: #17181a;
-  font: 400 18px/1.72 "DM Sans", sans-serif;
+  font: 400 18px/1.72 var(--site-font);
 }
 .insight {
   width: min(90%, 1180px);
@@ -32,9 +32,9 @@ body {
 }
 .category::before { content: ""; width: 32px; height: 2px; background: currentColor; }
 .insight h1, .insight h2, .insight blockquote {
-  font-family: Manrope, sans-serif;
+  font-family: var(--site-font);
   font-weight: 700;
-  letter-spacing: -.055em;
+  letter-spacing: 0;
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -60,7 +60,7 @@ figcaption span { display: inline-block; margin-left: 6px; }
   border-left: 4px solid var(--accent);
   font-size: clamp(25px, 3vw, 38px);
   line-height: 1.23;
-  letter-spacing: -.045em;
+  letter-spacing: 0;
 }
 .reading > figure, .pair {
   width: min(90vw, 1040px);
@@ -112,8 +112,8 @@ figcaption span { display: inline-block; margin-left: 6px; }
 .related strong {
   display: block;
   color: #17181a;
-  font: 700 clamp(18px, 2vw, 25px)/1.2 Manrope, sans-serif;
-  letter-spacing: -.04em;
+  font: 700 clamp(18px, 2vw, 25px)/1.2 var(--site-font);
+  letter-spacing: 0;
   margin-top: 6px;
 }
 .related:hover strong { color: var(--accent); }
@@ -141,7 +141,7 @@ figcaption span { display: inline-block; margin-left: 6px; }
 .pair.fashion { max-width: 800px; }
 .revenue-mix h3 {
   margin: 0 0 16px;
-  font: 700 clamp(18px, 3vw, 24px)/1.2 Manrope, sans-serif;
+  font: 700 clamp(18px, 3vw, 24px)/1.2 var(--site-font);
 }
 .revenue-bar {
   display: grid;
@@ -191,7 +191,7 @@ figcaption span { display: inline-block; margin-left: 6px; }
   border-radius: 8px;
   background: white;
   color: inherit;
-  font: 700 14px Manrope, sans-serif;
+  font: 700 14px var(--site-font);
   cursor: pointer;
 }
 .share-insight button:hover { color: var(--accent); border-color: var(--accent); }

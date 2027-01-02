@@ -18,8 +18,8 @@
 
 .insights-ask h2 {
   margin: 0;
-  font: 700 clamp(26px, 3vw, 38px)/1.1 Manrope, sans-serif;
-  letter-spacing: -.055em;
+  font: 700 clamp(26px, 3vw, 38px)/1.1 var(--site-font);
+  letter-spacing: 0;
 }
 
 .insights-ask p {

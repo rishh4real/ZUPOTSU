@@ -6,7 +6,7 @@
   --ink: #19191d;
   --muted: #5e5e67;
   --red: #e20b18;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--site-font);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -69,7 +69,7 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
   animation: welcome-ripple 4s ease-out infinite;
 }
 .welcome-mark::after { animation-delay: .65s; }
-.welcome h1 { margin: 0; font-size: clamp(44px, 7vw, 92px); line-height: .98; letter-spacing: -.065em; font-weight: 740; }
+.welcome h1 { margin: 0; font-size: clamp(44px, 7vw, 92px); line-height: .98; letter-spacing: 0; font-weight: 740; }
 .welcome h1 em { font-style: normal; color: #3b3b40; }
 .welcome p { margin: 18px auto 24px; max-width: 37ch; color: var(--muted); font-size: clamp(14px, 2vw, 17px); line-height: 1.5; }
 .starters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -139,7 +139,7 @@ textarea::placeholder { color: var(--muted); }
 .history-panel::backdrop { background: #20203250; }
 .history-inner { min-height: 100%; padding: 20px; display: flex; flex-direction: column; }
 .history-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.history-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.035em; }
+.history-heading h2 { margin: 0; font-size: 23px; letter-spacing: 0; }
 .close-history { font-size: 24px; }
 .history-inner p { color: var(--muted); font-size: 13px; }
 .new-chat { width: 100%; min-height: 44px; margin: 5px 0 14px; background: #f3f3f3; color: #26262a; border: 1px solid #d4d4d9; border-radius: 10px; text-align: left; padding: 8px 12px; }

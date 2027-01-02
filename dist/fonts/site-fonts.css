@@ -1,14 +1,15 @@
 @font-face {
-  font-family: "DM Sans";
+  font-family: "Bebas Neue";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400;
   font-display: swap;
-  src: url("dm-sans.woff2") format("woff2");
+  src: url("bebas-neue-regular.ttf") format("truetype");
 }
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("manrope.woff2") format("woff2");
+
+:root {
+  --site-font: "Bebas Neue", "Arial Narrow", sans-serif;
+}
+
+body, button, input, select, textarea {
+  font-family: var(--site-font);
 }

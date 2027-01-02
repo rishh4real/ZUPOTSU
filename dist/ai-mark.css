@@ -5,7 +5,7 @@
   flex: none;
   width: 3.4em;
   height: 3.4em;
-  font: 800 10px/1 system-ui, sans-serif;
+  font: 800 10px/1 var(--site-font);
   letter-spacing: 0;
   vertical-align: middle;
   border-radius: .75em;
