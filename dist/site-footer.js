@@ -13,7 +13,7 @@ if (siteFooter) {
         <a href="index.html">Home</a>
         <a href="index.html#capabilities">Ecosystem</a>
         <a href="catalogue.html">Catalogue</a>
-        <a href="blogs.html">Blogs</a>
+        <a href="blogs.html">Insights</a>
       </div>
       <div class="zp-footer__column">
         <b>Company</b>
