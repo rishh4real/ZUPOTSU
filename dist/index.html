@@ -330,14 +330,12 @@
     .about {
       display: grid;
       align-items: center;
-      min-height: calc(96.5svh - 70px);
-      padding: clamp(56px, 7vw, 110px) clamp(24px, 6vw, 100px);
+      padding: clamp(48px, 5vw, 86px) clamp(24px, 6vw, 100px);
       scroll-margin-top: 70px;
     }
     .about::before {
-      background: linear-gradient(90deg, transparent, var(--cream) 80%),
-        url('zupotsu-court-texture.webp') center / cover no-repeat;
-      opacity: .36;
+      background: url('zupotsu-sports-equipment.webp') center / cover no-repeat;
+      opacity: .16;
     }
     .about-layout {
       display: grid;
@@ -355,7 +353,7 @@
     }
     .about h2 span { display: block; }
     .about-detail { scroll-margin-top: 94px; }
-    .about-detail + .about-detail { margin-top: clamp(36px, 4vw, 64px); }
+    .about-detail + .about-detail { margin-top: clamp(30px, 3vw, 48px); }
     .about-detail h3 {
       display: flex;
       align-items: center;
@@ -377,10 +375,10 @@
     .about .intro-team-link { gap: 10px; margin-top: 16px; }
     .about .intro-team-link::after { content: "↗"; font-size: 17px; }
     @media (max-width: 760px) {
-      .about { min-height: 0; padding: 56px 24px; }
+      .about { padding: 42px 24px; }
       .about-layout { grid-template-columns: 1fr; }
       .about h2 { font-size: clamp(36px, 10.8vw, 58px); }
-      .about::before { background-position: 70% center; opacity: .2; }
+      .about::before { background-position: 72% center; opacity: .1; }
     }
 
     .partnership-steps {
@@ -487,7 +485,7 @@
           <div>
             <div class="about-detail">
               <h3>What we do</h3>
-              <p class="intro-copy">Tell us who you want to reach. Our team will shortlist sports partners, negotiate sponsorship rights and build a campaign around the moments your audience cares about.</p>
+              <p class="intro-copy">We connect you with athletes, teams and events that your audience follows. We negotiate sponsorship rights, create experiences for fans and measure how they respond.</p>
               <a class="intro-team-link" href="catalogue.html">Explore the catalogue</a>
             </div>
             <div class="about-detail" id="team">
