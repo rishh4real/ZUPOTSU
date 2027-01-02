@@ -29,6 +29,7 @@ if (siteFooter) {
       <div class="zp-footer__column">
         <b>Get in touch</b>
         <a href="contact.html">Contact</a>
+        <a href="mailto:marketing@zupotsu.com">marketing@zupotsu.com</a>
         <a href="https://wa.me/919987831843">WhatsApp us</a>
         <a href="#">Back to top</a>
       </div>

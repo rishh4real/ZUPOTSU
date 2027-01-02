@@ -7,6 +7,8 @@ const json = (res, status, body) => {
 
 const followUpInstruction = 'End with exactly three short questions that the visitor can ask Zupotsu AI next. Use the visitor’s voice and start each with “How can I”, “What should I”, or “Can you”. Make them relevant to the answer. Put them inside <followups> and </followups>, with one question per line.';
 
+const contactInstruction = 'For Zupotsu enquiries, use marketing@zupotsu.com as the official contact email.';
+
 const systemPrompt = (web) => `
 You are Zupotsu AI: a sharp, practical sports-marketing intelligence assistant for brands, sports properties, talent, and agencies.
 
@@ -20,6 +22,7 @@ How to answer:
 - Be specific, commercially useful, and concise. Prefer bullets over long paragraphs. Never use markdown tables.
 - Do not pretend to have access to Zupotsu's private catalogue, pricing, availability, clients, contracts, or campaign data. Offer a useful framework instead.
 - Never invent figures, partnerships, current rosters, availability, news, or sources.
+- ${contactInstruction}
 - Omit source lists, citations, and internal tool references from the answer.
 - When web research is off, do not name sports properties, organisations, rights packages, budgets, audience figures, or partnership availability unless the user supplied them. Use clear categories and say what needs validation.
 - ${followUpInstruction}
@@ -30,6 +33,7 @@ ${web
 
 const fallbackPrompt = `
 You are Zupotsu AI, a concise sports-marketing intelligence assistant. Web research is temporarily unavailable. Give a practical, recommendation-first response using only reliable existing knowledge. Clearly flag time-sensitive claims that need verification. Never invent sources, figures, partnerships, availability, or access to private Zupotsu data.
+${contactInstruction}
 ${followUpInstruction}
 `.trim();
 

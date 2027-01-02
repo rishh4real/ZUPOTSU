@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="site-nav.css?v=8">
   <link rel="stylesheet" href="ai-mark.css">
   <link rel="stylesheet" href="site-footer.css?v=3">
-  <script src="site-footer.js?v=6" defer></script>
+  <script src="site-footer.js?v=7" defer></script>
 </head>
 <body>
   <a class="zp-skip" href="#main-content">Skip to content</a>
@@ -44,7 +44,7 @@
   </main>
   <footer class="zp-footer" id="site-footer" data-site-footer></footer>
 
-  <script src="faq-data.js"></script>
+  <script src="faq-data.js?v=2"></script>
   <script>
     (()=>{const categories=['About Zupotsu','Zupotsu AI Support','Buyers, Opportunities & Proposals','Careers'];const root=document.querySelector('#faq-results'),empty=document.querySelector('#empty');const esc=value=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));const render=()=>{const found=window.ZUPOTSU_FAQS;root.innerHTML=categories.map(category=>{const entries=found.filter(item=>item.category===category);if(!entries.length)return '';return `<section class="faq-group" aria-labelledby="group-${category.replace(/[^a-z0-9]/gi,'').toLowerCase()}"><h2 id="group-${category.replace(/[^a-z0-9]/gi,'').toLowerCase()}">${esc(category)}<span>.</span></h2><div class="accordion">${entries.map(item=>`<article class="item"><button type="button" id="button-${item.id}" aria-expanded="false" aria-controls="answer-${item.id}"><span>${esc(item.question)}</span><span aria-hidden="true">+</span></button><div class="answer" id="answer-${item.id}" role="region" aria-labelledby="button-${item.id}"><div>${item.answer.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</div></div></article>`).join('')}</div></section>`}).join('');empty.classList.toggle('show',!found.length)};root.addEventListener('click',event=>{const button=event.target.closest('.item button');if(!button)return;button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'))});render();})();
   </script>

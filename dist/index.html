@@ -420,11 +420,11 @@
       font: 700 clamp(24px, 2.1vw, 36px)/1.15 Manrope, sans-serif;
       letter-spacing: -.045em;
     }
-    .partnership-step p { margin: 0; color: #54534f; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; }
+    .partnership-step p { margin: 0; color: var(--ink); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; }
   </style>
   <link rel="stylesheet" href="ai-mark.css">
   <link rel="stylesheet" href="site-footer.css?v=3">
-  <script src="site-footer.js?v=6" defer></script>
+  <script src="site-footer.js?v=7" defer></script>
 </head>
   <body>
 <a class="zp-skip" href="#main-content">Skip to content</a>
@@ -649,8 +649,10 @@
         width: 62vw;
         aspect-ratio: 1;
         border-radius: 50%;
-        border: 1px solid #e20b1840;
-        box-shadow: 0 0 0 5vw #e20b181c, 0 0 0 10vw #e20b180e;
+        border: 1px solid var(--red);
+        box-shadow:
+          0 0 0 5vw color-mix(in srgb, var(--red) 48%, transparent),
+          0 0 0 10vw color-mix(in srgb, var(--red) 28%, transparent);
         z-index: -1;
         pointer-events: none;
         background: none;
@@ -703,13 +705,6 @@
       .hero-actions a:hover { color: var(--red); }
       .hero-actions .hero-catalogue:hover { background: #bd0711; color: white; }
       @media (prefers-reduced-motion: no-preference) {
-        .hero::after { animation: heroBeat 4.8s ease-in-out infinite; }
-        @keyframes heroBeat {
-          0%, 100% { transform: scale(1); opacity: .85; }
-          18% { transform: scale(1.045); opacity: 1; }
-          32% { transform: scale(1.018); opacity: .9; }
-          52% { transform: scale(1.065); opacity: 1; }
-        }
         .hero-ask .zp-ai-mark { animation: ask-shine 3s ease-in-out infinite; }
         .ask-arrow, .hero-catalogue span { transition: transform .2s ease; }
         .hero-ask:hover .ask-arrow, .hero-catalogue:hover span { transform: translate(3px, -3px); }
