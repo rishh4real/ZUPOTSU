@@ -448,7 +448,6 @@
 <script src="site-nav.js?v=4" defer></script>
     <main id="main-content" tabindex="-1">
       <section class="hero" id="home">
-        <div class="hero-ripples" aria-hidden="true"></div>
         <div class="hero-overlay-copy">
           <h1>Digitising <span>sports marketing.</span></h1>
           <p>We connect brands with athletes, teams and events, then help them turn those partnerships into campaigns.</p>
@@ -642,7 +641,7 @@
         z-index: -1;
         background: radial-gradient(ellipse at 85% 46%, #e20b1817, transparent 58%);
       }
-      .hero::after, .hero-ripples::before, .hero-ripples::after {
+      .hero::after {
         content: "";
         display: block;
         position: absolute;
@@ -650,14 +649,12 @@
         width: 62vw;
         aspect-ratio: 1;
         border-radius: 50%;
-        border: 1px solid var(--red);
-        opacity: .2;
+        border: 1px solid #e20b1840;
+        box-shadow: 0 0 0 5vw #e20b181c, 0 0 0 10vw #e20b180e;
         z-index: -1;
         pointer-events: none;
         background: none;
       }
-      .hero-ripples { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
-      .hero-ripples::before, .hero-ripples::after { opacity: 0; }
       .hero-process { width: 100%; max-width: 520px; justify-self: end; }
       .hero-ask {
         display: grid;
@@ -706,14 +703,12 @@
       .hero-actions a:hover { color: var(--red); }
       .hero-actions .hero-catalogue:hover { background: #bd0711; color: white; }
       @media (prefers-reduced-motion: no-preference) {
-        .hero-ripples::before, .hero-ripples::after {
-          animation: heroWave 3.8s ease-out infinite;
-        }
-        .hero-ripples::after { animation-delay: 1.9s; }
-        @keyframes heroWave {
-          0% { opacity: 0; transform: translateY(5vw) scale(.92); }
-          18% { opacity: .42; }
-          100% { opacity: 0; transform: translateY(-15vw) scale(1.28); }
+        .hero::after { animation: heroBeat 4.8s ease-in-out infinite; }
+        @keyframes heroBeat {
+          0%, 100% { transform: scale(1); opacity: .85; }
+          18% { transform: scale(1.045); opacity: 1; }
+          32% { transform: scale(1.018); opacity: .9; }
+          52% { transform: scale(1.065); opacity: 1; }
         }
         .hero-ask .zp-ai-mark { animation: ask-shine 3s ease-in-out infinite; }
         .ask-arrow, .hero-catalogue span { transition: transform .2s ease; }
@@ -747,7 +742,7 @@
         .partnership-step h3 { font-size: 20px; }
         .hero-ask { margin-top: 20px; font-size: 14px; }
         .hero-ask strong { font-size: 17px; }
-        .hero::after, .hero-ripples::before, .hero-ripples::after { width: 120vw; }
+        .hero::after { width: 120vw; }
       }
       @media (max-width: 380px) {
         .hero { padding-inline: 16px; }
