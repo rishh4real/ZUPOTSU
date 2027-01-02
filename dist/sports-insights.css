@@ -129,3 +129,39 @@ figcaption span { display: inline-block; margin-left: 6px; }
   .byline { font-size: 13px; gap: 5px 9px; }
   .byline > :not(:first-child)::before { margin-right: 9px; }
 }
+
+.ipl-cover img { aspect-ratio: 4217/2811; }
+.reading > .commerce-visual,
+.reading > .revenue-mix {
+  width: 100%;
+  margin-inline: 0;
+  transform: none;
+}
+.commerce-visual { max-width: 750px; }
+.pair.fashion { max-width: 800px; }
+.revenue-mix h3 {
+  margin: 0 0 16px;
+  font: 700 clamp(18px, 3vw, 24px)/1.2 Manrope, sans-serif;
+}
+.revenue-bar {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  overflow: hidden;
+  border-radius: 5px;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+}
+.revenue-bar span { padding: 8px; text-align: center; background: var(--accent); }
+.revenue-bar span + span { background: #343539; }
+.revenue-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.revenue-labels strong { display: block; }
+.insight .activity-calendar thead th:first-child { width: 27%; }
