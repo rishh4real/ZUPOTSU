@@ -24,7 +24,7 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
 .chat-header { display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 8px clamp(14px, 4vw, 58px); gap: 12px; border-bottom: 1px solid var(--border); }
 .chat-brand { display: block; line-height: 0; }
 .chat-brand img { width: clamp(80px, 24vw, 106px); height: 46px; }
-.chat-brand img, .welcome-mark img, .assistant-mark { object-fit: contain; }
+.chat-brand img { object-fit: contain; }
 .chat-header nav { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
 .header-link, .back-site { text-decoration: none; color: var(--muted); font-size: 13px; }
 .header-link { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -56,6 +56,7 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
 .chat-scroll { min-height: 0; flex: 1; overflow: auto; overscroll-behavior-y: contain; display: flex; flex-direction: column; padding: 28px 18px; scrollbar-color: #a2a2ab transparent; }
 .welcome { margin: auto; max-width: 760px; text-align: center; padding: clamp(8px, 3.5vh, 40px) 0; animation: arrive .45s ease-out both; }
 .welcome-mark { position: relative; width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 18px; border: 1px solid #dedee2; background: #fafafa; box-shadow: 0 0 46px #e20b180a; }
+.welcome-mark .zp-ai-mark { font-size: 14px; }
 .welcome-mark::before,
 .welcome-mark::after {
   content: "";
@@ -169,7 +170,7 @@ textarea::placeholder { color: var(--muted); }
   .chat-scroll { padding: 16px 12px; }
   .dock { padding-inline: 10px; }
   .welcome-mark { width: 52px; height: 52px; margin-bottom: 12px; }
-  .welcome-mark img { width: 34px; height: 34px; }
+  .welcome-mark .zp-ai-mark { font-size: 11px; }
   .welcome p { margin-block: 13px 17px; }
   .composer { padding: 8px; }
   .composer-options { gap: 4px; }

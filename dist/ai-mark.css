@@ -1,0 +1,34 @@
+/* The floating Ask Zupotsu button is the reference for this mark. */
+.zp-ai-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 3.4em;
+  height: 3.4em;
+  font: 800 10px/1 system-ui, sans-serif;
+  letter-spacing: 0;
+  vertical-align: middle;
+  border-radius: .75em;
+  background: #161316;
+}
+
+.zp-ai-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0 .6em .6em 0;
+  background: url("zupotsu-short-mark-transparent.webp") center / contain no-repeat;
+  filter: brightness(0) invert(1);
+}
+
+.zp-ai-mark::after {
+  content: "AI";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: .3em .4em;
+  border-radius: .4em;
+  color: white;
+  background: #e20b18;
+}
+
+.zp-ask .zp-ai-mark { font-size: 9px; }

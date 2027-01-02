@@ -29,7 +29,7 @@
 }
 .zp-header a { color: inherit; text-decoration: none; }
 .zp-logo { line-height: 0; }
-.zp-logo img, .zp-ask img { object-fit: contain; display: block; }
+.zp-logo img { object-fit: contain; display: block; }
 .zp-links { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); margin-left: auto; }
 .zp-links a { padding: 10px 0; border-bottom: 2px solid transparent; }
 .zp-header a:hover, .zp-header a[aria-current="page"] { color: #e20b18; }
@@ -55,7 +55,7 @@
 .zp-ask:hover, .zp-ask:focus-visible { color: #e20b18; background: #fff5f5; }
 .zp-ask:focus-visible { outline: 2px solid #e20b18; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
-  .zp-ask img { animation: zp-ask-pulse 2.4s ease-in-out infinite; }
+  .zp-ask .zp-ai-mark { animation: zp-ask-pulse 2.4s ease-in-out infinite; }
   .zp-ask::after { animation: zp-ask-live 2.4s ease-out infinite; }
 }
 @keyframes zp-ask-pulse {

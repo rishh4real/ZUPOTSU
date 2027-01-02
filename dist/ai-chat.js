@@ -170,7 +170,7 @@ function renderMessage(turn, index) {
     return message;
   }
   message.innerHTML = `
-    <div class="answer-title"><img class="assistant-mark" src="nav-ai.webp" alt="" width="24" height="24"> Zupotsu AI</div>
+    <div class="answer-title"><span class="zp-ai-mark" aria-hidden="true"></span> Zupotsu AI</div>
     <div class="answer-content">${formatAnswer(cleanAnswer(turn.content))}</div>
     <div class="answer-actions" role="group" aria-label="Answer actions">
       <button type="button" data-action="rethink" aria-label="Rethink" title="Rethink">
