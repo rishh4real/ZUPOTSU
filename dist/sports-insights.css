@@ -165,3 +165,36 @@ figcaption span { display: inline-block; margin-left: 6px; }
 }
 .revenue-labels strong { display: block; }
 .insight .activity-calendar thead th:first-child { width: 27%; }
+
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 24px;
+}
+.story-meta .byline { margin-top: 0; }
+.share-insight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.share-insight button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: 700 14px Manrope, sans-serif;
+  cursor: pointer;
+}
+.share-insight button:hover { color: var(--accent); border-color: var(--accent); }
+.share-insight button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.share-insight svg { width: 17px; height: 17px; color: var(--accent); }
+.share-insight [role="status"] { color: #55565a; font-size: 14px; }

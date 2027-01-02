@@ -31,6 +31,8 @@
     .feature h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1.06; }
     .feature p { color: #45464b; margin: 18px 0; }
     .feature-meta { color: #55565a; font-size: 14px; }
+    .insight-views:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; white-space: nowrap; }
+    .insight-views svg { width: 16px; height: 16px; }
     .read-story {
       display: inline-block;
       color: #e20b18;
@@ -75,7 +77,9 @@
           <span class="topic">Sports Marketing</span>
           <h2>The Match Ends. The Opportunity Doesn't.</h2>
           <p>Sport creates extraordinary moments. The opportunity for brands is to turn those moments into relationships that last long after the final whistle.</p>
-          <div class="feature-meta"><time datetime="2027-01-02">2 January 2027</time> · 5 min read</div>
+          <div class="feature-meta"><time datetime="2027-01-02">2 January 2027</time> · 5 min read <span class="insight-views" data-insight-views="the-match-ends-the-opportunity-doesnt" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span></span>
+          </span></div>
           <span class="read-story">Read article ↗</span>
         </div>
       </a>
@@ -87,7 +91,9 @@
           <span class="topic">Emerging Sports</span>
           <h2>Beyond Cricket: India's Next Sporting Obsession</h2>
           <p>Two seasons of the World Pickleball League have given a growing sport city rivalries, international talent and a stage of its own. What comes next may be even more important: turning spectators into participants.</p>
-          <div class="feature-meta"><time datetime="2027-01-02">2 January 2027</time> · 5 min read</div>
+          <div class="feature-meta"><time datetime="2027-01-02">2 January 2027</time> · 5 min read <span class="insight-views" data-insight-views="beyond-cricket-indias-pickleball-moment" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span></span>
+          </span></div>
           <span class="read-story">Read article ↗</span>
         </div>
       </a>
@@ -99,12 +105,15 @@
           <span class="topic">Sports Business</span>
           <h2>60 Days of Cricket. 365 Days of Business.</h2>
           <p>An IPL season lasts roughly two months. But the business built around its franchises does not stop when the trophy is lifted. Explore the revenue model behind India's biggest cricket league and the opportunities emerging beyond matchday.</p>
-          <div class="feature-meta"><time datetime="2027-01-02">2 January 2027</time> · 6 min read</div>
+          <div class="feature-meta"><time datetime="2027-01-02">2 January 2027</time> · 6 min read <span class="insight-views" data-insight-views="ipl-60-days-of-cricket-365-days-of-business" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span></span>
+          </span></div>
           <span class="read-story">Read article ↗</span>
         </div>
       </a>
     </article>
   </main>
   <footer class="zp-footer" data-site-footer></footer>
+  <script src="insight-views.js" defer></script>
 </body>
 </html>
